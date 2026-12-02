@@ -25,6 +25,11 @@
 	# Presentations area: reachable only by link, never indexed.
 	header /presentations/* X-Robots-Tag "noindex, nofollow"
 
+	# Latest news: the QR code on the last slide of the Hugging Face London talk (3 Dec 2026)
+	# encodes /latest-news/. The page is a flat latest-news.html (relative asset paths), so redirect.
+	redir /latest-news /latest-news.html
+	redir /latest-news/ /latest-news.html
+
 	# Infrastructure files aren't content - don't serve them.
 	@infra path /server/* /site-src/* /start.sh /Caddyfile /railpack.json /nixpacks.toml /README.md /CLAUDE.md /.gitignore
 	respond @infra 404
