@@ -218,6 +218,18 @@ a.ldr-card:focus-visible{outline:2px solid var(--navy,#101638);outline-offset:3p
 }
 @media (prefers-reduced-motion:reduce){.ldr-grid,.ldr-box,.ldr-d,.ldr-ico{transition:none}.ldr-off{animation:none}}
 
+/* no intro box and no pills (3 Dec, 13:30): closed list runs full width */
+@media (min-width:960px){
+ .ldr-grid:not(.is-open){grid-template-columns:minmax(0,1fr) minmax(0,0fr);gap:0}
+}
+.ldr-box{grid-template-columns:52px minmax(0,1fr)}
+@media (max-width:959px){.ldr-box{grid-template-columns:40px minmax(0,1fr)}}
+.is-open .ldr-box{grid-template-columns:30px minmax(0,1fr)}
+@media (max-width:959px){.is-open .ldr-box{grid-template-columns:40px minmax(0,1fr)}}
+.ldr-grid:not(.is-open) .ldr-d{max-height:14em}
+/* less empty space between the offers and Keep up to date (3 Dec, 13:32) */
+#offers.ldr{padding-bottom:48px}
+#keep-up .bl{margin-top:0}
 /* one intro, aligned step cards, plain links (3 Dec, 09:25) */
 .ldr-hero{padding-bottom:0!important;margin-bottom:0!important;padding-top:clamp(40px,4vw,64px)!important}
 .ldr-hero h1{margin-bottom:0!important}
@@ -243,37 +255,22 @@ a.ldr-link:hover{background-size:100% 2px}
     <ol class="ldr-stack" id="ldr-stack">
       <li data-for="new tech"><button type="button" class="ldr-box" data-key="upcoming" aria-expanded="false" aria-controls="ldr-panel">
         <span class="ldr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
-        <span><span class="ldr-t">Free Lightning Lessons</span><span class="ldr-d">Short live sessions with time for your questions, for people new to AI and for product, design and engineering teams.</span></span>
-        <span class="ldr-tag free">Free</span></button></li>
+        <span><span class="ldr-t">Free Lightning Lessons</span><span class="ldr-d">Short live sessions with time for your questions, for people new to AI and for product, design and engineering teams.</span></span></button></li>
       <li data-for="tech"><button type="button" class="ldr-box" data-key="course" aria-expanded="false" aria-controls="ldr-panel">
         <span class="ldr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span>
-        <span><span class="ldr-t">In-depth courses</span><span class="ldr-d">Live online courses for engineering and product teams. Next: Design a robust software factory for your team, from 11 January.</span></span>
-        <span class="ldr-tag">Live online</span></button></li>
+        <span><span class="ldr-t">In-depth courses</span><span class="ldr-d">Live online courses for engineering and product teams. Next: Design a robust software factory for your team, from 11 January.</span></span></button></li>
       <li data-for="new lead"><button type="button" class="ldr-box" data-key="team" aria-expanded="false" aria-controls="ldr-panel">
         <span class="ldr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg></span>
-        <span><span class="ldr-t">Training and coaching for your organisation</span><span class="ldr-d">Private sessions and one-to-one coaching, built around your own work.</span></span>
-        <span class="ldr-tag">Private</span></button></li>
+        <span><span class="ldr-t">Training and coaching for your organisation</span><span class="ldr-d">Private sessions and one-to-one coaching, built around your own work.</span></span></button></li>
       <li data-for="lead"><button type="button" class="ldr-box" data-key="consultancy" aria-expanded="false" aria-controls="ldr-panel">
         <span class="ldr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
-        <span><span class="ldr-t">Strategy and governance</span><span class="ldr-d">Work out where AI belongs, agree the rules, and get it funded.</span></span>
-        <span class="ldr-tag">Scoped with you</span></button></li>
+        <span><span class="ldr-t">Strategy and governance</span><span class="ldr-d">Work out where AI belongs, agree the rules, and get it funded.</span></span></button></li>
       <li data-for="tech lead"><button type="button" class="ldr-box" data-key="build" aria-expanded="false" aria-controls="ldr-panel">
         <span class="ldr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span>
-        <span><span class="ldr-t">Build it with your team</span><span class="ldr-d">Build sprints and software factories, built alongside your people so they can carry on without us.</span></span>
-        <span class="ldr-tag">Scoped with you</span></button></li>
+        <span><span class="ldr-t">Build it with your team</span><span class="ldr-d">Build sprints and software factories, built alongside your people so they can carry on without us.</span></span></button></li>
     </ol>
 
     <div class="ldr-panel" id="ldr-panel" aria-live="polite">
-      <div class="ldr-intro" id="ldr-intro">
-        <h3>How it fits together</h3>
-        <p>Every step builds on the one before. You can start at any of them.</p>
-        <ol class="ldr-steps">
-          <li><b>1</b><span><strong>Try it free.</strong> A short live lesson shows you what good looks like.</span></li>
-          <li><b>2</b><span><strong>Go deeper.</strong> Technical teams spend three weeks building a software factory of their own.</span></li>
-          <li><b>3</b><span><strong>Bring us in.</strong> We train your people, set the direction with your leaders, and build alongside your team.</span></li>
-        </ol>
-      </div>
-
       <article class="ldr-off" data-off="upcoming" hidden aria-labelledby="off-l">
         <button type="button" class="ldr-close" aria-label="Back to all steps"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         <h3 id="off-l">Free Lightning Lessons</h3>
@@ -282,7 +279,7 @@ a.ldr-link:hover{background-size:100% 2px}
           <details class="ldr-col" data-col="new">
             <summary><span><h4>AI for non-techies</h4><span class="ldr-for">For people new to AI who want to understand how ChatGPT, Claude and Copilot work, and use them well at work.</span></span><span class="ldr-pm" aria-hidden="true"></span></summary><div class="ldr-colb"><p class="ldr-rgrp">Live sessions</p><ul class="ldr-rows"><li><a class="ldr-row" href="https://maven.com/p/191673/get-consistently-good-answers-from-ai-for-non-techies?utm_source=website"><span class="ldr-rico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span class="ldr-rtx"><strong>How to get excellent answers from AI</strong><small>Monday 7 December, 5pm UK</small></span><span class="ldr-rgo" aria-hidden="true">&rarr;</span></a></li><li><a class="ldr-row" href="https://maven.com/p/db6e23/find-the-jobs-ai-can-take-off-your-plate-for-non-techies?utm_source=website"><span class="ldr-rico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg></span><span class="ldr-rtx"><strong>Find the jobs AI can take off your plate</strong><small>Monday 14 December, 5pm UK</small></span><span class="ldr-rgo" aria-hidden="true">&rarr;</span></a></li></ul><p class="ldr-rgrp">Watch any time</p><ul class="ldr-rows"><li><a class="ldr-row" href="https://maven.com/p/492942/grasp-ai-for-non-techies-how-chat-gpt-claude-copilot-work?utm_source=website"><span class="ldr-rico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span class="ldr-rtx"><strong>Grasp AI: how ChatGPT, Claude and Copilot work</strong><small>Watch on Maven</small></span><span class="ldr-rgo" aria-hidden="true">&rarr;</span></a></li><li><a class="ldr-row" href="https://maven.com/p/4b60d5/how-to-steer-ai-chatbots-like-chat-gpt-for-non-techies?utm_source=website"><span class="ldr-rico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span class="ldr-rtx"><strong>How to steer AI chatbots like ChatGPT</strong><small>Watch on Maven</small></span><span class="ldr-rgo" aria-hidden="true">&rarr;</span></a></li></ul></div></details>
           <details class="ldr-col" data-col="tech">
-            <summary><span><h4>AI for product, design and engineering teams</h4><span class="ldr-for">For product, design and engineering teams who want AI agents to take on real work for them, safely.</span></span><span class="ldr-pm" aria-hidden="true"></span></summary><div class="ldr-colb"><p class="ldr-rgrp">Live sessions</p><ul class="ldr-rows"><li><div class="ldr-row"><span class="ldr-rico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="ldr-rtx"><strong>Run coding agents unattended without leaking your code</strong><small>Thursday 10 December, 5pm UK</small></span></div></li><li><div class="ldr-row is-ph"><span class="ldr-rico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><span class="ldr-rtx"><strong>Lesson title to follow</strong><small>Thursday 17 December, 5pm UK</small></span></div></li><li><div class="ldr-row is-ph"><span class="ldr-rico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><span class="ldr-rtx"><strong>Lesson title to follow</strong><small>Tuesday 22 December, 11am to 12pm UK</small></span></div></li><li><a class="ldr-row" href="https://maven.com/p/2266d6/building-a-software-factory-that-passes-the-lethal-trifecta?utm_source=website"><span class="ldr-rico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V5h6v16z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg></span><span class="ldr-rtx"><strong>Building a software factory that passes the lethal trifecta</strong><small>Thursday 7 January, 2pm UK</small></span><span class="ldr-rgo" aria-hidden="true">&rarr;</span></a></li></ul></div></details>
+            <summary><span><h4>AI for product, design and engineering teams</h4><span class="ldr-for">For product, design and engineering teams who want AI agents to take on real work for them, safely.</span></span><span class="ldr-pm" aria-hidden="true"></span></summary><div class="ldr-colb"><p class="ldr-rgrp">Live sessions</p><ul class="ldr-rows"><li><div class="ldr-row is-ph"><span class="ldr-rico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><span class="ldr-rtx"><strong>Lesson title to follow</strong><small>Thursday 10 December, 5pm UK</small></span></div></li><li><div class="ldr-row is-ph"><span class="ldr-rico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><span class="ldr-rtx"><strong>Lesson title to follow</strong><small>Thursday 17 December, 5pm UK</small></span></div></li><li><div class="ldr-row is-ph"><span class="ldr-rico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><span class="ldr-rtx"><strong>Lesson title to follow</strong><small>Tuesday 22 December, 11am to 12pm UK</small></span></div></li><li><a class="ldr-row" href="https://maven.com/p/2266d6/building-a-software-factory-that-passes-the-lethal-trifecta?utm_source=website"><span class="ldr-rico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V5h6v16z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg></span><span class="ldr-rtx"><strong>Building a software factory that passes the lethal trifecta</strong><small>Thursday 7 January, 2pm UK</small></span><span class="ldr-rgo" aria-hidden="true">&rarr;</span></a></li></ul></div></details>
         </div>
         
       </article>
@@ -292,7 +289,7 @@ a.ldr-link:hover{background-size:100% 2px}
         <h3 id="off-c">In-depth courses</h3>
         <p class="ldr-lede">Live online courses over several weeks, for engineering and product teams in start-ups and large enterprises who want to work at the cutting edge of AI. You learn the ideas, build them on your own work, and workshop the results together.</p>
         <div class="ldr-course">
-          <div class="ldr-course-h"><h4>Design a robust software factory for your team</h4><span>11 to 29 January 2027</span></div>
+          <div class="ldr-course-h"><h4>Next course: Design a robust software factory for your team</h4><span>11 to 29 January 2027</span></div>
           <p>Master the key ideas behind the modern software factory, and benefit from agents across the entire software development lifecycle.</p>
           <ol class="ldr-weeks">
             <li><b>1</b><strong>Fundamentals of<br>a software factory</strong><span>Leave with a minimal factory that wakes when there&rsquo;s work and knows when to ask for help.</span></li>
@@ -327,7 +324,7 @@ a.ldr-link:hover{background-size:100% 2px}
           <li><strong>Architecture and set-up.</strong> We design how AI connects to your systems and data, and roll out AI agents and coding tools securely.</li>
           <li><strong>Discovery and business case.</strong> We find where AI could help and build the case that gets it funded.</li>
         </ul>
-        <div class="ldr-proof"><b>11 boards</b><span>across the NHS agreed where AI could help with diagnostics. The business case secured funding, and a working prototype followed within weeks.</span><small>&ldquo;Practical, not abstract policy.&rdquo; Roger Todd, London Borough of Merton</small></div>
+        <div class="ldr-proof"><b>11 NHS boards</b><span>We helped them choose, from 41 ideas, where AI should help with diagnostics. Their business case won funding, and a working prototype followed within weeks.</span><small>&ldquo;Practical, not abstract policy.&rdquo; Roger Todd, London Borough of Merton</small></div>
         <p class="ldr-acts"><a class="ldr-link" href="contact.html?topic=consultancy">Talk to us about your strategy <span aria-hidden="true">&rarr;</span></a></p>
       </article>
 
@@ -349,7 +346,7 @@ a.ldr-link:hover{background-size:100% 2px}
 </div></section>
 <script>
 {
-  const grid=document.getElementById('ldr-grid'), stack=document.getElementById('ldr-stack'), panel=document.getElementById('ldr-panel'), intro=document.getElementById('ldr-intro');
+  const grid=document.getElementById('ldr-grid'), stack=document.getElementById('ldr-stack'), panel=document.getElementById('ldr-panel');
   const boxes=[...stack.querySelectorAll('.ldr-box')], offs=[...panel.querySelectorAll('.ldr-off')], doors=[...document.querySelectorAll('[data-door]')];
   const narrow=window.matchMedia('(max-width:959px)');
   let door='all', current=null;
@@ -369,7 +366,6 @@ a.ldr-link:hover{background-size:100% 2px}
     current=key;
     boxes.forEach(b=>b.setAttribute('aria-expanded', String(b.dataset.key===key)));
     offs.forEach(o=>o.hidden = o.dataset.off!==key);
-    intro.hidden = !!key;
     grid.classList.toggle('is-open', !!key);
     place();
     try{ history.replaceState(null,'', key ? '#'+key : location.pathname); }catch(e){}
