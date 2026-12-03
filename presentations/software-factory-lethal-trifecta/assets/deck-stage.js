@@ -550,6 +550,24 @@
         if (this._menu && e.composedPath && e.composedPath().includes(this._menu)) return;
         this._closeMenu();
       };
+      // 3 Dec 2026 (David): a left click anywhere on the slide moves forward, like the right arrow. Bubble phase on
+      // window, so the image zoom (which stops the click at document) and the overview tiles keep their own clicks.
+      // Skipped: modifier clicks, links and form controls, text selections, the overview and lightbox, and this
+      // element's own chrome (tap zones already do it on touch screens; rail, menu, dialogs). Games run in iframes,
+      // whose clicks never reach this page.
+      this._onStageClick = (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const path = e.composedPath ? e.composedPath() : [];
+        const own = [this._tapzones, this._rail, this._resize, this._overlay, this._menu, this._confirm];
+        for (const n of path) {
+          if (!n || n === window || n === document) continue;
+          if (own.includes(n)) return;
+          if (n.matches && n.matches('a[href], button, input, select, textarea, label, summary, video[controls], audio, iframe, [contenteditable=""], [contenteditable="true"], .rz-ov, #ph-lightbox, [data-no-advance]')) return;
+        }
+        const sel = window.getSelection && window.getSelection();
+        if (sel && !sel.isCollapsed && String(sel).trim()) return;
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+      };
     }
 
     get designWidth() {
@@ -572,6 +590,7 @@
       window.addEventListener('mousemove', this._onMouseMove, { passive: true });
       window.addEventListener('message', this._onMessage);
       window.addEventListener('click', this._onDocClick, true);
+      window.addEventListener('click', this._onStageClick);
       // Rail is off until the host posts __omelette_rail_enabled (feature-
       // flagged during soft-launch). Observers and thumbnail DOM are not
       // created until then, so flag-off decks pay only the parse cost of
@@ -744,6 +763,7 @@
       window.removeEventListener('mousemove', this._onMouseMove);
       window.removeEventListener('message', this._onMessage);
       window.removeEventListener('click', this._onDocClick, true);
+      window.removeEventListener('click', this._onStageClick);
       if (this._hideTimer) clearTimeout(this._hideTimer);
       if (this._mouseIdleTimer) clearTimeout(this._mouseIdleTimer);
       if (this._liveTimer) clearTimeout(this._liveTimer);
