@@ -253,6 +253,9 @@ a.ldr-card:focus-visible{outline:2px solid var(--navy,#101638);outline-offset:3p
 .is-open .ldr-new{top:-7px;left:27px;padding:2px 8px;font-size:.6875rem}
 @media (max-width:959px){.ldr-new,.is-open .ldr-new{left:36px}}
 .ldr-course-note{margin:6px 0 0!important;font-size:.9375rem!important;color:var(--muted,#565a70)!important}
+/* "Next course" marker highlight (3 Dec, 16:27) */
+.ldr-course-h h4 .ldr-hl{font-size:inherit;font-weight:inherit;color:inherit;white-space:nowrap}
+.ldr-hl{padding:0 .22em;margin:0 -.2em 0 -.22em;background:linear-gradient(100deg,rgba(248,190,147,0) .2em,rgba(248,190,147,.95) .5em,rgba(248,190,147,.75) calc(100% - .6em),rgba(248,190,147,0) calc(100% - .15em)) 0 70%/100% 72% no-repeat;border-radius:.35em .2em .4em .15em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 /* less empty space between the offers and Keep up to date (3 Dec, 13:32) */
 #offers.ldr{padding-bottom:48px}
 #keep-up .bl{margin-top:0}
@@ -318,7 +321,7 @@ a.ldr-link:hover{background-size:100% 2px}
         <h3 id="off-c">In-depth courses</h3>
         <p class="ldr-lede">Live online courses over several weeks, for engineering and product teams in start-ups and large enterprises who want to work at the cutting edge of AI. You learn the ideas, build them on your own work, and workshop the results together.</p>
         <div class="ldr-course">
-          <div class="ldr-course-h"><h4>Next course: Design a robust software factory for your team</h4><span>11 to 29 January 2027</span></div>
+          <div class="ldr-course-h"><h4><span class="ldr-hl">Next course</span>: Design a robust software factory for your team</h4><span>11 to 29 January 2027</span></div>
           <p>Master the key ideas behind the modern software factory, and benefit from agents across the entire software development lifecycle.</p>
           <ol class="ldr-weeks">
             <li><b>1</b><strong>Fundamentals of<br>a software factory</strong><span>Leave with a minimal factory that wakes when there&rsquo;s work and knows when to ask for help.</span></li>
