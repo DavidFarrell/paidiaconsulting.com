@@ -2,6 +2,10 @@
    Direction: "the lecturer's handout". Paper, ink, one highlighter colour, ruled lists instead of cards,
    serif only at display sizes, one dark band per page. Playfair Display (display, 28px and up) with Source Sans 3 (everything else).
    The logo mark is embedded as --mark so the site works when opened straight from the folder. */
+/* 3 Dec 2026: header fox, new playing-fox video (Gemini, 3 Dec), framed so the fox sits where the still logo is; hidden again when it ends */
+.site-header .brand .brand-wm{width:119.9%!important;height:125%!important;left:-23.8%!important;top:-13.9%!important;object-fit:fill!important}
+.site-header .brand:not(.wm-playing) .brand-wm{opacity:0}
+
 :root{
   --ink:#263b30; --ink-2:#1d2e25; --paper:#fcfbf8; --sage:#eef0e9; --line:#d3d9cf; --rule:#263b30;
   --muted:#5b6a61; --lime:#c8dc7a; --lime-2:#b6cc63; --white:#ffffff;

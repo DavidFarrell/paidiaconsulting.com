@@ -420,6 +420,10 @@ def step_formnotes():
         page = OUT / name
         html = page.read_text()
         n = html.count(FORM_MSG)
+        if n == 0 and name == "learn.html" and "<form" not in html:
+            # 3 Dec 2026 (Nikki): the email course sign-up moved off What we offer, so the page has no form.
+            print("  no form on learn.html (email course sign-up no longer on this page)")
+            continue
         assert n >= 1, f"{name}: form message line not found"
         html = html.replace(FORM_MSG, f'<p class="note form-privacy">{text}</p>\n      ' + FORM_MSG)
         page.write_text(html)

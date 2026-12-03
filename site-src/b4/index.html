@@ -60,6 +60,40 @@
 .home .svc-item:nth-child(2){transition-delay:.08s}.home .svc-item:nth-child(3){transition-delay:.16s}}
 </style>
 <script>try{if(sessionStorage.getItem("fox-seen"))document.documentElement.classList.add("fox-seen");else window.addEventListener("load",function(){setTimeout(function(){try{sessionStorage.setItem("fox-seen","1")}catch(e){}},4000)})}catch(e){}</script>
+<style id="veronique-2026-12-03">
+/* 3 Dec 2026, Veronique's comments (mockup, not live) */
+/* 1. hero picture: solid, no fade at its foot, one even tint behind the words instead of a gradient */
+.hl-hero::after{display:none!important}
+@media (min-width:960px){.hl-media::after{background:rgba(16,22,56,.42)!important}}
+/* 4. services: expanding rows instead of three columns */
+.svr{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.svr-i{background:var(--lilac,#e6d6f5);border:1px solid var(--divider,#d5c6e4);border-radius:12px;transition:border-color .12s}
+.svr-i:hover,.svr-i[open]{border-color:var(--navy,#101638)}
+.svr-i summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:24px;align-items:center;padding:16px 24px}
+.svr-i summary::-webkit-details-marker{display:none}
+.svr-i summary img{width:120px;height:120px;object-fit:contain;display:block}
+.svr-i h3{margin:0!important;font-size:clamp(1.375rem,1.1rem + .6vw,1.625rem);font-weight:700;letter-spacing:-.015em;line-height:1.25}
+.svr-lead{margin:6px 0 0;font-size:1.0625rem;font-weight:600;color:var(--navy,#101638)}
+.svr-pm{width:40px;height:40px;border-radius:50%;border:2px solid var(--navy,#101638);position:relative}
+.svr-pm::before,.svr-pm::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;margin:-1px 0 0 -8px;background:var(--navy,#101638);transition:transform .24s cubic-bezier(.2,.7,.2,1)}
+.svr-pm::after{transform:rotate(90deg)}.svr-i[open] .svr-pm::after{transform:rotate(0)}
+.svr-i summary:focus-visible{outline:2px solid #fff;box-shadow:0 0 0 4px var(--navy,#101638);border-radius:12px}
+.svr-body{padding:0 24px 28px calc(24px + 120px + 24px);max-width:calc(48em + 168px)}
+.svr-body p{margin:0;font-size:1.0625rem;line-height:1.55;color:rgba(16,22,56,.82)}
+.svr-body .svc-cta{margin-top:20px!important}
+.svr-body .svr-intro{font-size:1.125rem;color:var(--navy,#101638);max-width:40em}
+.svr-list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;max-width:44em}
+.svr-list li{position:relative;padding-left:30px;font-size:1.0625rem;line-height:1.55;color:rgba(16,22,56,.86)}
+.svr-list li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:7px;border-left:2.5px solid var(--cobalt,#2843c5);border-bottom:2.5px solid var(--cobalt,#2843c5);transform:rotate(-45deg)}
+.svr-sub{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.svr-list .svr-sub li{padding-left:22px}
+.svr-list .svr-sub li::before{border:0;transform:none;width:8px;height:8px;border-radius:50%;background:var(--navy,#101638);top:.62em;left:4px}
+.svr-list a.svr-more{display:inline-block;margin-top:10px}.svr-next{display:block;margin-top:8px}.svr-body .svr-end{margin:16px 0 0 30px}.svr-body .svr-end a{color:var(--cobalt,#2843c5);font-weight:600;background-image:linear-gradient(currentColor,currentColor)!important;background-repeat:no-repeat;background-position:0 100%;background-size:100% 1px;padding-bottom:3px}
+.svr-list strong{color:var(--navy,#101638)}
+.svr-list a{color:var(--cobalt,#2843c5);font-weight:600}
+
+@media (max-width:700px){.svr-i summary{grid-template-columns:72px minmax(0,1fr) 40px;gap:14px;padding:14px 16px}.svr-i summary img{width:72px;height:72px}.svr-body{padding:0 16px 24px}.svr-i h3{font-size:1.25rem}.svr-lead{font-size:.9375rem}}
+</style>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -85,7 +119,7 @@
 
 
 <section class="logos" aria-labelledby="logos-cap"><div class="wrap">
-  <p class="logos-cap" id="logos-cap">We&rsquo;ve solved problems for teams in government, health, charities, education and finance</p>
+  <p class="logos-cap" id="logos-cap">Some of the organisations we have worked with</p>
   <div class="track"><div class="trow">
     <img class="lg-key" src="assets/clients/fcdo-ink.webp" srcset="assets/clients/fcdo-ink-h96.webp 2x, assets/clients/fcdo-ink-h144.webp 3x" alt="Foreign, Commonwealth and Development Office">
     <img class="lg-key" src="assets/clients/nhs.png" alt="NHS">
@@ -118,12 +152,12 @@
 
 <section class="sec-join svc" aria-labelledby="wc3-h">
   <div class="wrap">
-    <h2 class="svc-h" id="wc3-h">You are using AI like everyone else? Good, here&rsquo;s what&rsquo;s next.</h2>
-    <ul class="svc-list">
-      <li class="svc-item"><img src="assets/service-workshops.webp" alt="" width="320" height="320" loading="lazy"><div><h3>Hands-on courses</h3><p class="svc-lead">Learn what the best AI users do differently.</p><p>Work alongside people who build AI systems for a living. See how they brief agents, check what comes back and join single prompts into workflows. Then try it on your own work, and pull ahead while everyone else is still typing prompts.</p><p class="svc-cta"><a class="btn btn-ghost btn-sm" href="learn.html">See the course</a></p></div></li>
-      <li class="svc-item"><img src="assets/service-consultancy.webp" alt="" width="320" height="320" loading="lazy"><div><h3>Expert consultancy</h3><p class="svc-lead">Put ambitious ideas into practice.</p><p>We solve your business problems and show you what&rsquo;s possible. We don&rsquo;t just vibe code and do what everyone else does. We show you the opportunities, the risks and the challenges, so your business and your skills move forward.</p><p class="svc-cta"><a class="btn btn-ghost btn-sm" href="learn.html#consultancy">Find out more</a></p></div></li>
-      <li class="svc-item"><img src="assets/service-capability.webp" alt="" width="320" height="320" loading="lazy"><div><h3>Lasting capability</h3><p class="svc-lead">Make that expertise part of your team.</p><p>We don&rsquo;t teach one-off tricks. We show you how to think with AI, how to work with it and how to build your own ideas on it, so your team keeps getting better long after we&rsquo;ve left.</p><p class="svc-cta"><a class="btn btn-ghost btn-sm" href="work.html">See our work</a></p></div></li>
-    </ul>
+    <h2 class="svc-h" id="wc3-h">What we do</h2>
+    <ul class="svr">
+<li><details class="svr-i"><summary><img src="assets/service-workshops.webp" alt="" width="120" height="120" loading="lazy"><span><h3>Hands-on courses</h3><p class="svr-lead">Learn what the best AI users do differently.</p></span><span class="svr-pm" aria-hidden="true"></span></summary><div class="svr-body"><p class="svr-intro">We want everyone to have the same access to good AI, not just the people who already work with it. So we teach in several ways, for people just starting out and for people who build software.</p><ul class="svr-list"><li><strong>Free Lightning Lessons.</strong> Short live sessions, for:<ul class="svr-sub"><li>People new to AI who want to understand how tools like ChatGPT, Claude and Copilot work, and use them well at work.</li><li>Engineers and tech leads who want coding agents to take on real work for their team, safely.</li></ul><a class="svr-more" href="learn.html#upcoming">Explore the free lessons <span aria-hidden="true">&rarr;</span></a></li><li><strong>In-depth courses for technical teams.</strong> For engineering and product teams, in start-ups and large enterprises, who want to work at the cutting edge of AI: software factories, product factories and AI agents running across the whole development lifecycle.<span class="svr-next">Next: Design a robust software factory for your team, 11 to 29 January 2027.</span><a class="svr-more" href="https://maven.com/paidia/ai-factory">See the course <span aria-hidden="true">&rarr;</span></a></li><li><strong>Bespoke training and coaching.</strong> Courses built around your team&rsquo;s own work, and one-to-one coaching for executives, senior leaders and key individuals.<br><a class="svr-more" href="contact.html?topic=team">Ask about training for your team <span aria-hidden="true">&rarr;</span></a></li></ul></div></details></li>
+<li><details class="svr-i"><summary><img src="assets/service-consultancy.webp" alt="" width="120" height="120" loading="lazy"><span><h3>Expert consultancy</h3><p class="svr-lead">Put ambitious ideas into practice.</p></span><span class="svr-pm" aria-hidden="true"></span></summary><div class="svr-body"><p class="svr-intro">Boardrooms, engineering teams and the people who run services every day. We help them work out where AI belongs, then make it happen, safely.</p><ul class="svr-list"><li><strong>Strategy and roadmap.</strong> We review where you are, find where AI will add the most value, and agree what to do first.</li><li><strong>Risk and governance.</strong> We work out how much risk you are willing to take, and turn it into rules people can follow, from procurement clauses to a checklist your service owners use themselves.</li><li><strong>Architecture and set-up.</strong> We design how AI connects to your systems and data, and roll out tools such as AI agents and Claude Code securely.</li><li><strong>Discovery and business case.</strong> We find where AI could help across a service or organisation, and build the case that gets it funded.</li></ul><p class="svr-end"><a class="svr-more" href="contact.html?topic=consultancy">Talk to us about your strategy <span aria-hidden="true">&rarr;</span></a></p></div></details></li>
+<li><details class="svr-i"><summary><img src="assets/service-capability.webp" alt="" width="120" height="120" loading="lazy"><span><h3>Lasting capability</h3><p class="svr-lead">Make that expertise part of your team.</p></span><span class="svr-pm" aria-hidden="true"></span></summary><div class="svr-body"><p class="svr-intro">Most builders train your team at the end, if at all. We do it the other way round: we build with your team from the first day, so they can carry on without us.</p><ul class="svr-list"><li><strong>Build sprints.</strong> A short, fixed piece of work on one real problem. Our AI engineers build it with your team, on your own tools, until it works and changes how the team operates.</li><li><strong>A team when you don&rsquo;t have one.</strong> No AI engineers in house? We bring a small team of our own, engineering, product and design, for as long as you need it.</li><li><strong>Software factories.</strong> We set up a software factory for your engineering team on your own code, so agents take work from tickets to reviewed changes.</li><li><strong>A handover that sticks.</strong> Training, support while people adopt it, and everything we learnt, so your team keeps building without hiring us every time.</li></ul><p class="svr-end"><a class="svr-more" href="contact.html?topic=consultancy">Scope a build sprint <span aria-hidden="true">&rarr;</span></a></p></div></details></li>
+</ul>
   </div>
 </section>
 
@@ -133,25 +167,25 @@
     <a class="tlink cs-all" href="work.html">Read the stories <span aria-hidden="true">&rarr;</span></a>
   </div>
   <ul class="cs-grid cs-4" data-cs>
-    <li><a class="cs-card" href="work.html#fcdo" data-case="0" aria-label="UK Foreign Office: £3.6M saved by answering citizens’ questions in five seconds, not ten days. Read the story">
+    <li><a class="cs-card" href="work.html#fcdo" data-case="0" aria-label="UK Foreign Office: £3.6M of staff time saved over five years. Citizens get answers in five seconds, not ten days, and written enquiries fell 80%. Read the story">
       <img class="cs-logo" src="assets/clients/fcdo-ink.webp" srcset="assets/clients/fcdo-ink-h96.webp 2x, assets/clients/fcdo-ink-h144.webp 3x" alt="" width="240" height="80" loading="lazy">
       <span class="cs-fig">&pound;3.6M</span>
-      <span class="cs-t">saved by answering citizens&rsquo; questions in five seconds, not ten days.</span>
+      <span class="cs-t">of staff time saved over five years. Citizens get answers in five seconds, not ten days, and written enquiries fell 80%.</span>
     </a></li>
-    <li><a class="cs-card" href="work.html#gosh" data-case="1" aria-label="Great Ormond Street Hospital Charity: 70% using AI in their everyday work, up from zero in twelve weeks. Read the story">
+    <li><a class="cs-card" href="work.html#gosh" data-case="1" aria-label="Great Ormond Street Hospital Charity: 70% of the charity using AI in their everyday work, on the tools it already paid for, up from zero in twelve weeks. Read the story">
       <img class="cs-logo" src="assets/clients/gosh-ink.webp" srcset="assets/clients/gosh-ink-h96.webp 2x, assets/clients/gosh-ink-h144.webp 3x" alt="" width="240" height="80" loading="lazy">
       <span class="cs-fig">70%</span>
-      <span class="cs-t">of the charity using AI in their everyday work, up from zero in twelve weeks.</span>
+      <span class="cs-t">of the charity using AI in their everyday work, on the tools it already paid for, up from zero in twelve weeks.</span>
     </a></li>
     <li><a class="cs-card" href="work.html#awin" data-case="2" aria-label="Awin: 97% less time to match 1,500 vendors to publishers, so the team gets full days of work back. Read the story">
       <img class="cs-logo" src="assets/clients/awin-ink.webp" srcset="assets/clients/awin-ink-h96.webp 2x, assets/clients/awin-ink-h144.webp 3x" alt="" width="240" height="80" loading="lazy">
       <span class="cs-fig">97% less time</span>
       <span class="cs-t">to match 1,500 vendors to publishers, so the team gets full days of work back.</span>
     </a></li>
-    <li><a class="cs-card" href="work.html#zinc" data-case="3" aria-label="ZINC, real estate asset management: 4 days from curious to capable, a senior team using AI on its real work the next morning. Read the story">
+    <li><a class="cs-card" href="work.html#zinc" data-case="3" aria-label="ZINC, real estate asset management: 4 days to go from one keen user to a whole senior team using AI on its real work. Read the story">
       <span class="cs-logo cs-logo-svg"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 878.6 202.3" fill="#1d1d1b"><path d="M0 202.3v-2.6L91.3 47.4C96.1 35.7 113 3.9 91 .6h49.9l-120 201.7H0zm121.1-.9H110c-7 0-15.2-.1-24.7 0 56-3.7 60.8-34.4 66.6-48.3L141 201.5c.2 0-6.4-.1-19.9-.1zM12.8 0s6.6.1 20.1.1h11c7 0 15.3.1 24.7 0C12.6 3.8 7.8 34.5 2 48.4L12.8 0z"/><path d="M254.5 201.8c13.9-5.7 22.6-13.2 26.3-69.8 3.4 56.3 12.5 64.1 26.3 69.8h-52.6zM255.3.3h52.6c-13.9 5.8-22.8 10.3-26.3 67-3.7-56-12.5-61.2-26.3-67z"/><path d="M430.5 201.8c13.9-5.7 22.6-13.2 26.3-69.8 3.4 56.3 12.5 64.1 26.3 69.8h-52.6zm176.1-.8L453.8 15.8C445.6 6 437.7 2.9 423.5 0H466l143.2 174.1V201h-2.6zM569.3.3h52.6c-13.9 5.8-22.8 10.3-26.3 67-3.7-56-12.5-61.2-26.3-67z"/><path d="M740.9 165.1a102.1 102.1 0 0 1-20.4-62.1c0-22.3 7.1-44 20.1-62 13-17.9 31.3-31.2 52.4-38-29.7 15.5-49.8 55.8-49.8 98.9 0 43.8 20.7 84.8 51.2 99.7-21.4-5.9-40.2-18.8-53.5-36.5zM878.6 151v39.4c-12.9 4.9-24.5 9.5-38.1 10.6 15.7-7.5 29.1-27.6 38.1-50zM840.5.7c13.6 1.1 25.2 5.7 38.1 10.6v39.3c-9-22.3-22.4-42.4-38.1-49.9z"/></svg></span>
       <span class="cs-fig">4 days</span>
-      <span class="cs-t">from curious to capable: a senior team using AI on its real work the next morning. They&rsquo;ve asked us back.</span>
+      <span class="cs-t">to go from one keen user to a whole senior team using AI on real work the next morning. They&rsquo;ve asked us back.</span>
     </a></li>
   </ul>
     <dialog class="cs-sheet" aria-labelledby="cs-title">
@@ -203,10 +237,10 @@
 <section class="section hl-lilac" id="what" aria-labelledby="what-h"><div class="wrap">
   <div class="sec-head plain"><h2 class="display h-l" id="what-h">An unfair advantage, brought to your team</h2><p>You keep hearing what AI is doing for other teams. We take the best ways of working from the world&rsquo;s leading AI companies and put them to work in your organisation, so you head to where things are going, not where they are now.</p></div>
   <ol class="wd">
-    <li><span class="wd-n">1</span><span class="label">Diagnose</span><h3>See where you really stand</h3><p>What&rsquo;s working, what isn&rsquo;t, and the quick wins, like bringing your least confident AI users up to your best. We check your tools, connections and data too.</p></li>
-    <li><span class="wd-n">2</span><span class="label">Prioritise</span><h3>Decide what&rsquo;s worth doing</h3><p>Where AI will change your work, in order of value, with the rules to do it safely.</p></li>
-    <li><span class="wd-n">3</span><span class="label">Prove</span><h3>See it working, fast</h3><p>Working prototypes on your real problems in days, then systems built to run and handed to your team.</p></li>
-    <li><span class="wd-n">4</span><span class="label">Change</span><h3>Change how your team works</h3><p>From doing every step by hand to directing AI that does the steps. Not fewer people: the same people getting far more done.</p></li>
+    <li><span class="wd-n">1</span><h3>See where you really stand</h3><p>What&rsquo;s working, what isn&rsquo;t, and the quick wins, like bringing your least confident AI users up to your best. We check your tools, connections and data too.</p></li>
+    <li><span class="wd-n">2</span><h3>Decide what&rsquo;s worth doing</h3><p>Where AI will change your work, in order of value, with the rules to do it safely.</p></li>
+    <li><span class="wd-n">3</span><h3>See it working, fast</h3><p>Working prototypes on your real problems in days, then systems built to run and handed to your team.</p></li>
+    <li><span class="wd-n">4</span><h3>Change how your team works</h3><p>From doing every step by hand to directing AI that does the steps. Not fewer people: the same people getting far more done.</p></li>
   </ol>
   <p class="wd-foot">Strategy, governance, prototyping, engineering, training and coaching. <a href="contact.html">Not sure where to start? Tell us what you&rsquo;re trying to do</a></p>
 </div></section>
