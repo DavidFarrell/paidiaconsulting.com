@@ -238,6 +238,15 @@ a.ldr-card:focus-visible{outline:2px solid var(--navy,#101638);outline-offset:3p
 }
 @media (prefers-reduced-motion:reduce){.ldr-grid,.ldr-box,.ldr-d,.ldr-ico{transition:none}.ldr-off{animation:none}}
 
+/* no intro box and no pills (3 Dec, 13:30): closed list runs full width */
+@media (min-width:960px){
+ .ldr-grid:not(.is-open){grid-template-columns:minmax(0,1fr) minmax(0,0fr);gap:0}
+}
+.ldr-box{grid-template-columns:52px minmax(0,1fr)}
+@media (max-width:959px){.ldr-box{grid-template-columns:40px minmax(0,1fr)}}
+.is-open .ldr-box{grid-template-columns:30px minmax(0,1fr)}
+@media (max-width:959px){.is-open .ldr-box{grid-template-columns:40px minmax(0,1fr)}}
+.ldr-grid:not(.is-open) .ldr-d{max-height:14em}
 /* one intro, aligned step cards, plain links (3 Dec, 09:25) */
 .ldr-hero{padding-bottom:0!important;margin-bottom:0!important;padding-top:clamp(40px,4vw,64px)!important}
 .ldr-hero h1{margin-bottom:0!important}
@@ -263,37 +272,22 @@ a.ldr-link:hover{background-size:100% 2px}
     <ol class="ldr-stack" id="ldr-stack">
       <li data-for="new tech"><button type="button" class="ldr-box" data-key="upcoming" aria-expanded="false" aria-controls="ldr-panel">
         <span class="ldr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
-        <span><span class="ldr-t">Free Lightning Lessons</span><span class="ldr-d">Short live sessions with time for your questions, for people new to AI and for product, design and engineering teams.</span></span>
-        <span class="ldr-tag free">Free</span></button></li>
+        <span><span class="ldr-t">Free Lightning Lessons</span><span class="ldr-d">Short live sessions with time for your questions, for people new to AI and for product, design and engineering teams.</span></span></button></li>
       <li data-for="tech"><button type="button" class="ldr-box" data-key="course" aria-expanded="false" aria-controls="ldr-panel">
         <span class="ldr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span>
-        <span><span class="ldr-t">In-depth courses</span><span class="ldr-d">Live online courses for engineering and product teams. Next: Design a robust software factory for your team, from 11 January.</span></span>
-        <span class="ldr-tag">Live online</span></button></li>
+        <span><span class="ldr-t">In-depth courses</span><span class="ldr-d">Live online courses for engineering and product teams. Next: Design a robust software factory for your team, from 11 January.</span></span></button></li>
       <li data-for="new lead"><button type="button" class="ldr-box" data-key="team" aria-expanded="false" aria-controls="ldr-panel">
         <span class="ldr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg></span>
-        <span><span class="ldr-t">Training and coaching for your organisation</span><span class="ldr-d">Private sessions and one-to-one coaching, built around your own work.</span></span>
-        <span class="ldr-tag">Private</span></button></li>
+        <span><span class="ldr-t">Training and coaching for your organisation</span><span class="ldr-d">Private sessions and one-to-one coaching, built around your own work.</span></span></button></li>
       <li data-for="lead"><button type="button" class="ldr-box" data-key="consultancy" aria-expanded="false" aria-controls="ldr-panel">
         <span class="ldr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
-        <span><span class="ldr-t">Strategy and governance</span><span class="ldr-d">Work out where AI belongs, agree the rules, and get it funded.</span></span>
-        <span class="ldr-tag">Scoped with you</span></button></li>
+        <span><span class="ldr-t">Strategy and governance</span><span class="ldr-d">Work out where AI belongs, agree the rules, and get it funded.</span></span></button></li>
       <li data-for="tech lead"><button type="button" class="ldr-box" data-key="build" aria-expanded="false" aria-controls="ldr-panel">
         <span class="ldr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span>
-        <span><span class="ldr-t">Build it with your team</span><span class="ldr-d">Build sprints and software factories, built alongside your people so they can carry on without us.</span></span>
-        <span class="ldr-tag">Scoped with you</span></button></li>
+        <span><span class="ldr-t">Build it with your team</span><span class="ldr-d">Build sprints and software factories, built alongside your people so they can carry on without us.</span></span></button></li>
     </ol>
 
     <div class="ldr-panel" id="ldr-panel" aria-live="polite">
-      <div class="ldr-intro" id="ldr-intro">
-        <h3>How it fits together</h3>
-        <p>Every step builds on the one before. You can start at any of them.</p>
-        <ol class="ldr-steps">
-          <li><b>1</b><span><strong>Try it free.</strong> A short live lesson shows you what good looks like.</span></li>
-          <li><b>2</b><span><strong>Go deeper.</strong> Technical teams spend three weeks building a software factory of their own.</span></li>
-          <li><b>3</b><span><strong>Bring us in.</strong> We train your people, set the direction with your leaders, and build alongside your team.</span></li>
-        </ol>
-      </div>
-
       <article class="ldr-off" data-off="upcoming" hidden aria-labelledby="off-l">
         <button type="button" class="ldr-close" aria-label="Back to all steps"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         <h3 id="off-l">Free Lightning Lessons</h3>
@@ -369,7 +363,7 @@ a.ldr-link:hover{background-size:100% 2px}
 </div></section>
 <script>
 {
-  const grid=document.getElementById('ldr-grid'), stack=document.getElementById('ldr-stack'), panel=document.getElementById('ldr-panel'), intro=document.getElementById('ldr-intro');
+  const grid=document.getElementById('ldr-grid'), stack=document.getElementById('ldr-stack'), panel=document.getElementById('ldr-panel');
   const boxes=[...stack.querySelectorAll('.ldr-box')], offs=[...panel.querySelectorAll('.ldr-off')], doors=[...document.querySelectorAll('[data-door]')];
   const narrow=window.matchMedia('(max-width:959px)');
   let door='all', current=null;
@@ -389,7 +383,6 @@ a.ldr-link:hover{background-size:100% 2px}
     current=key;
     boxes.forEach(b=>b.setAttribute('aria-expanded', String(b.dataset.key===key)));
     offs.forEach(o=>o.hidden = o.dataset.off!==key);
-    intro.hidden = !!key;
     grid.classList.toggle('is-open', !!key);
     place();
     try{ history.replaceState(null,'', key ? '#'+key : location.pathname); }catch(e){}
