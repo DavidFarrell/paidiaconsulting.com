@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Slop cannon embed test</title>
+<!-- Test bench only: a stand-in for deck-stage (hidden slides, slidechange, arrows, and R = back to slide 1),
+     with the game iframed at the deck's picture size. Not used by the deck. -->
+<style>
+  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; background: #222; color: #eee; }
+  deck-stage { display: block; position: relative; width: 1100px; height: 760px; margin: 12px; background: #fff; }
+  deck-stage > section { position: absolute; inset: 0; padding: 40px 50px; opacity: 0; visibility: hidden; color: #101638; }
+  deck-stage > section[data-deck-active] { opacity: 1; visibility: visible; }
+  iframe { display: block; width: 1000px; aspect-ratio: 3 / 2; border: 0; }
+  #log { margin: 0 12px; white-space: pre; font: 12px ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<deck-stage>
+  <section data-deck-active><h2>Slide 9</h2><p>Press the right arrow.</p></section>
+  <section><iframe data-slop-cannon src="index.html?embed=1" title="The slop cannon"></iframe></section>
+  <section><h2>Slide 11</h2></section>
+</deck-stage>
+<div id="log"></div>
+<script>
+  // a tiny deck-stage stand-in
+  const deck = document.querySelector('deck-stage'), slides = [...deck.children];
+  let i = 0; window.__log = [];
+  const log = (m) => { window.__log.push(m); document.getElementById('log').textContent = window.__log.slice(-12).join('\n'); };
+  function go(n, reason) {
+    n = Math.max(0, Math.min(slides.length - 1, n)); if (n === i) return;
+    const prev = i; i = n;
+    slides.forEach((s, k) => s.toggleAttribute('data-deck-active', k === i));
+    deck.dispatchEvent(new CustomEvent('slidechange', { bubbles: true, composed: true, detail: { index: i, previousIndex: prev, slide: slides[i], previousSlide: slides[prev], reason } }));
+    log('deck: slide ' + (i + 9) + ' (' + reason + ')');
+  }
+  window.addEventListener('keydown', (e) => {
+    log('deck keydown: ' + e.key);
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') go(i + 1, 'keyboard');
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(i - 1, 'keyboard');
+    else if (e.key === 'r' || e.key === 'R') go(0, 'keyboard R');
+  });
+  window.addEventListener('message', (e) => { if (e.data && e.data.type) log('msg from game: ' + e.data.type + (e.data.key ? ' ' + e.data.key : '')); });
+</script>
+<script src="deck-shim.js"></script>
+</body>
+</html>
