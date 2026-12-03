@@ -59,10 +59,21 @@
 .home .svc-item.is-in{opacity:1!important;translate:0 0!important}
 .home .svc-item:nth-child(2){transition-delay:.08s}.home .svc-item:nth-child(3){transition-delay:.16s}}
 </style>
+<style id="whats-on-2026-12-03">
+/* 3 Dec 2026: "What's on now" strip above the header, linking to latest-news.html (David, after the Hugging Face talk) */
+.whats-on{position:relative;z-index:51;display:block;background:var(--apricot,#f8be93)!important;background-image:none!important;color:var(--navy,#101638);text-decoration:none;font-size:.9375rem;line-height:1.45;padding:10px var(--side,20px);text-align:center}
+.whats-on strong{font-weight:700}
+.whats-on .whats-on-go{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.whats-on:hover .whats-on-go,.whats-on:focus-visible .whats-on-go{text-decoration-thickness:2px}
+.whats-on:focus-visible{outline:2px solid var(--navy,#101638);outline-offset:-4px}
+.whats-on .wo-short{display:none}
+@media (max-width:600px){.whats-on{font-size:.875rem;padding:8px 16px}.whats-on .wo-long{display:none}.whats-on .wo-short{display:inline}}
+</style>
 <script>try{if(sessionStorage.getItem("fox-seen"))document.documentElement.classList.add("fox-seen");else window.addEventListener("load",function(){setTimeout(function(){try{sessionStorage.setItem("fox-seen","1")}catch(e){}},4000)})}catch(e){}</script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
+<a class="whats-on" href="latest-news.html"><strong>What&rsquo;s on now:</strong> <span class="wo-long">free Lightning Lessons on software factories, our three-week course from 11 January, and The PSC meet-up on 8 December.</span><span class="wo-short">free lessons, our January course and a meet-up on 8 December.</span> <span class="whats-on-go">See dates and sign up <span aria-hidden="true">&rarr;</span></span></a>
 <header class="site-header"><div class="wrap bar">
   <a class="brand" href="./" aria-label="Paidia Consulting home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">paidia<small>Consulting</small></span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -120,7 +131,7 @@
   <div class="wrap">
     <h2 class="svc-h" id="wc3-h">You are using AI like everyone else? Good, here&rsquo;s what&rsquo;s next.</h2>
     <ul class="svc-list">
-      <li class="svc-item"><img src="assets/service-workshops.webp" alt="" width="320" height="320" loading="lazy"><div><h3>Hands-on courses</h3><p class="svc-lead">Learn what the best AI users do differently.</p><p>Work alongside people who build AI systems for a living. See how they brief agents, check what comes back and join single prompts into workflows. Then try it on your own work, and pull ahead while everyone else is still typing prompts.</p><p class="svc-cta"><a class="btn btn-ghost btn-sm" href="learn.html">See the course</a></p></div></li>
+      <li class="svc-item"><img src="assets/service-workshops.webp" alt="" width="320" height="320" loading="lazy"><div><h3>Hands-on courses</h3><p class="svc-lead">Learn what the best AI users do differently.</p><p>Work alongside people who build AI systems for a living. See how they brief agents, check what comes back and join single prompts into workflows. Then try it on your own work, and pull ahead while everyone else is still typing prompts.</p><p class="svc-cta"><a class="btn btn-ghost btn-sm" href="workshop.html">See the course</a></p></div></li>
       <li class="svc-item"><img src="assets/service-consultancy.webp" alt="" width="320" height="320" loading="lazy"><div><h3>Expert consultancy</h3><p class="svc-lead">Put ambitious ideas into practice.</p><p>We solve your business problems and show you what&rsquo;s possible. We don&rsquo;t just vibe code and do what everyone else does. We show you the opportunities, the risks and the challenges, so your business and your skills move forward.</p><p class="svc-cta"><a class="btn btn-ghost btn-sm" href="learn.html#consultancy">Find out more</a></p></div></li>
       <li class="svc-item"><img src="assets/service-capability.webp" alt="" width="320" height="320" loading="lazy"><div><h3>Lasting capability</h3><p class="svc-lead">Make that expertise part of your team.</p><p>We don&rsquo;t teach one-off tricks. We show you how to think with AI, how to work with it and how to build your own ideas on it, so your team keeps getting better long after we&rsquo;ve left.</p><p class="svc-cta"><a class="btn btn-ghost btn-sm" href="work.html">See our work</a></p></div></li>
     </ul>
