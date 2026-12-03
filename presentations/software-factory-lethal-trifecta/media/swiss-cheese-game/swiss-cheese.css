@@ -1,0 +1,5 @@
+/* The Swiss cheese game: fills whatever box it is given; the scene letterboxes inside at 3:2. */
+@font-face { font-family: "Manrope"; src: url("../../assets/paidia/fonts/manrope-latin.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: block; }
+html, body { margin: 0; height: 100%; background: #fef3ee; overflow: hidden; }
+.swiss-host { position: absolute; inset: 0; cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
+.swiss-canvas { display: block; }

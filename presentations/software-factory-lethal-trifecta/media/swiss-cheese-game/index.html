@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swiss cheese</title>
+<!-- The Swiss cheese slide's mini-game. Self-contained: no network. In the deck, embed as
+     <iframe data-swiss-cheese src="media/swiss-cheese-game/index.html?embed=1" ...> plus deck-shim.js (see that file).
+     scene.webp and holes.js are baked from ../swiss-cheese.webp by make-scene.py. -->
+
+<link rel="stylesheet" href="swiss-cheese.css">
+</head>
+<body>
+<div class="swiss-host" id="swiss"></div>
+<script src="holes.js"></script>
+<script src="game.js"></script>
+<script>
+(() => {
+  // ?embed=1: wait for the deck to say the slide is showing ({type:'swiss-cheese', cmd:'show'}).
+  const qs = new URLSearchParams(location.search);
+  const embedded = window.parent !== window;
+  const waitForShow = qs.get('embed') === '1';
+  const game = SwissCheese.mount(document.getElementById('swiss'), { autostart: !waitForShow });
+  window.swiss = game; // for testing from the console
+  let active = !waitForShow;
+
+  // Commands from the deck: show (reset + run), reset, stop, pause, play, rate.
+  window.addEventListener('message', (e) => {
+    const d = e.data;
+    if (!d || d.type !== 'swiss-cheese') return;
+    if (d.cmd === 'show') { active = true; game.show(); }
+    else if (d.cmd === 'stop') { active = false; game.stop(); }
+    else if (d.cmd === 'reset') game.reset();
+    else if (d.cmd === 'pause') game.pause();
+    else if (d.cmd === 'play') game.play();
+    else if (d.cmd === 'rate' && isFinite(d.value)) game.set('rate', +d.value);
+  });
+  if (embedded) window.parent.postMessage({ type: 'swiss-cheese:ready' }, '*');
+  // Fallback if the deck never says "show": start the moment the pointer comes into the scene.
+  document.addEventListener('pointerover', () => { if (!active) { active = true; game.show(); } });
+
+  // Keys: R resets the scene (only while it is running). Every other key goes on to the deck,
+  // so the arrows, Space and PageDown still change slides after a click in here.
+  window.addEventListener('keydown', (e) => {
+    const plain = !e.metaKey && !e.ctrlKey && !e.altKey;
+    if (active && plain && (e.key === 'r' || e.key === 'R')) { e.preventDefault(); game.reset(); return; }
+    if (!embedded) return;
+    // deck-shim.js (in the deck page) re-fires these on the deck's window and hands focus back to the deck.
+    window.parent.postMessage({ type: 'swiss-cheese:key', key: e.key, code: e.code, shiftKey: e.shiftKey, altKey: e.altKey, ctrlKey: e.ctrlKey, metaKey: e.metaKey }, '*');
+    if ([' ', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) e.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>
