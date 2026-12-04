@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flatmates - WhatsApp scene</title>
+<!-- PSC Agentic Flooding talk, 8 Dec 2026, section 4. Self-contained: works offline from file://.
+     Controls and embed contract are in README.md. -->
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --bar: #121212;
+    --bar-line: #1f1f1f;
+    --in: #262626;
+    --out: #174c38;
+    --text: #f2f2f2;
+    --muted: #8e8e93;
+    --meta-in: rgba(255,255,255,.55);
+    --meta-out: rgba(255,255,255,.6);
+    --green: #1bc460;
+    --blue-tick: #53bdeb;
+    --chip: #1c1c1e;
+    --btn: #2c2c2e;
+    --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #1a1d22 0%, #0b0c0e 70%); font-family: var(--ui); -webkit-font-smoothing: antialiased; }
+  html.transparent, html.transparent body { background: transparent; }
+  html.embed { cursor: default; }
+
+  /* 1920x1080 stage, scaled to fit the window */
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+
+  /* ---------- phone ---------- */
+  .phone { position: absolute; left: 50%; top: 50%; width: 364px; height: 760px; transform: translate(-50%, -50%) scale(1.37); border-radius: 60px; background: #1b1b1d; padding: 12px; box-shadow: 0 0 0 1.5px #3a3a3d, 0 0 0 3px #0e0e0f, 0 30px 80px rgba(0,0,0,.6); }
+  .phone::before, .phone::after { content: ""; position: absolute; width: 3px; background: #2e2e31; border-radius: 2px; }
+  .phone::before { left: -4px; top: 150px; height: 56px; box-shadow: 0 74px 0 #2e2e31; }
+  .phone::after { right: -4px; top: 190px; height: 88px; }
+  .screen { position: relative; width: 340px; height: 736px; border-radius: 48px; overflow: hidden; background: #000; color: var(--text); }
+
+  /* status bar + dynamic island (always on top) */
+  .status { position: absolute; z-index: 50; left: 0; right: 0; top: 0; height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 6px 26px 0 36px; pointer-events: none; }
+  .status .clock { font-weight: 600; font-size: 16.5px; letter-spacing: .2px; width: 60px; text-align: center; }
+  .island { position: absolute; left: 50%; top: 11px; width: 106px; height: 31px; margin-left: -53px; border-radius: 20px; background: #000; z-index: 51; }
+  .status .right { display: flex; align-items: center; gap: 6px; }
+  .bars { display: flex; align-items: flex-end; gap: 1.6px; height: 11px; }
+  .bars i { display: block; width: 3.2px; border-radius: 1px; background: #fff; }
+  .bars i:nth-child(1){height:4px}.bars i:nth-child(2){height:6px}.bars i:nth-child(3){height:8.5px}.bars i:nth-child(4){height:11px}
+  .net { font-weight: 600; font-size: 14.5px; }
+  .batt { display: flex; align-items: center; gap: 1.5px; }
+  .batt b { display: grid; place-items: center; min-width: 26px; height: 13px; padding: 0 3px; border-radius: 4.2px; background: #fff; color: #000; font-size: 10.5px; font-weight: 700; }
+  .batt s { display: block; width: 1.6px; height: 4.5px; border-radius: 0 1px 1px 0; background: rgba(255,255,255,.5); }
+
+  /* views (iOS push / pop) */
+  .view { position: absolute; inset: 0; background: var(--bg); transform: translateX(100%); transition: transform .45s cubic-bezier(.32,.72,0,1), filter .45s; will-change: transform; }
+  .view.active { transform: translateX(0); z-index: 2; }
+  .view.left { transform: translateX(-28%); filter: brightness(.6); z-index: 1; }
+  .view.right { z-index: 3; }
+  .noanim .view, .noanim .lrow { transition: none !important; }
+
+  /* doodle wallpaper (own drawing, WhatsApp-style) */
+  .wall { position: absolute; inset: 0; background-color: var(--bg); background-size: 250px 250px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250' fill='none' stroke='%23ffffff' stroke-opacity='0.065' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='28' cy='30' r='12'/%3E%3Cpath d='M23 27h.1M33 27h.1M22 34c3 4 9 4 12 0'/%3E%3Cpath d='M92 18l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/%3E%3Cpath d='M172 40c-8-6-14-11-14-17 0-4 3-7 7-7 3 0 5 2 7 4 2-2 4-4 7-4 4 0 7 3 7 7 0 6-6 11-14 17z'/%3E%3Cpath d='M214 88h22a8 8 0 0 0 0-16 11 11 0 0 0-21-2 7 7 0 0 0-1 18z'/%3E%3Cpath d='M60 96l-8 14h9l-6 14 15-19h-9l6-9z'/%3E%3Cpath d='M128 78v24a5 5 0 1 1-3-5V82l14-3v19a5 5 0 1 1-3-5V83z'/%3E%3Cpath d='M18 150h22v8a11 11 0 0 1-22 0zM40 153h4a4 4 0 0 1 0 8h-5M22 144c0-3 3-3 3-6M30 144c0-3 3-3 3-6'/%3E%3Cpath d='M100 160l40-16-14 38-8-14z M118 168l22-24'/%3E%3Ccircle cx='200' cy='160' r='14'/%3E%3Cpath d='M200 151v9l6 4'/%3E%3Cpath d='M58 206c14-14 34-12 34-12s2 20-12 34c-8 8-18 8-22 4s-8-14 0-26zM60 234l18-22'/%3E%3Crect x='130' y='206' width='34' height='24' rx='3'/%3E%3Cpath d='M130 209l17 12 17-12'/%3E%3Cpath d='M214 226a16 16 0 0 1 32 0zM230 226v14a4 4 0 0 1-8 0'/%3E%3Ccircle cx='150' cy='112' r='3'/%3E%3Ccircle cx='238' cy='22' r='3'/%3E%3Ccircle cx='96' cy='240' r='2.5'/%3E%3C/svg%3E"); }
+
+  /* chat header */
+  .chead { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: 104px; padding: 48px 12px 0 12px; display: flex; align-items: center; gap: 9px; background: var(--bar); border-bottom: .5px solid var(--bar-line); }
+  .back { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--btn); }
+  .back svg { width: 22px; height: 22px; }
+  .chead .who { flex: 1; min-width: 0; line-height: 1.2; }
+  .chead .name { font-size: 17.5px; font-weight: 600; white-space: nowrap; }
+  .chead .sub { font-size: 13.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .calls { flex: none; display: flex; gap: 16px; align-items: center; height: 40px; padding: 0 13px; border-radius: 20px; background: var(--btn); }
+  .calls svg { width: 23px; height: 23px; }
+  .av { flex: none; border-radius: 50%; overflow: hidden; background: #333; }
+  .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .chead .av { width: 40px; height: 40px; }
+  .av.inst { background: #fff; }
+  .av.inst img { transform: scale(1.14); }
+  .group { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.5px; background: #0d0d0d; }
+  .group img:first-child { grid-row: 1 / 3; }
+
+  /* messages */
+  .msgs { position: absolute; left: 0; right: 0; top: 104px; bottom: 78px; padding: 8px 10px 10px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+  .chip { align-self: center; margin: 8px 0 10px; padding: 4px 11px; border-radius: 9px; background: var(--chip); color: #b4b4b8; font-size: 13px; font-weight: 600; }
+  .row { display: flex; align-items: flex-end; margin-top: 3px; }
+  .row.first { margin-top: 9px; }
+  .row.out { justify-content: flex-end; }
+  .row .rav { flex: none; width: 30px; height: 30px; margin-right: 6px; border-radius: 50%; overflow: hidden; visibility: hidden; }
+  .row .rav img { width: 100%; height: 100%; object-fit: cover; }
+  .row.last .rav { visibility: visible; }
+  .bubble { position: relative; max-width: 262px; padding: 6px 10px 7px 11px; border-radius: 17px; font-size: 18.5px; line-height: 1.28; word-wrap: break-word; }
+  .in .bubble { background: var(--in); }
+  .out .bubble { background: var(--out); max-width: 268px; }
+  .in.first .bubble { border-top-left-radius: 5px; }
+  .out.first .bubble { border-top-right-radius: 5px; }
+  .in.first .bubble::before, .out.first .bubble::before { content: ""; position: absolute; top: 0; width: 10px; height: 14px; background-repeat: no-repeat; background-size: 10px 14px; }
+  .in.first .bubble::before { left: -7px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='14'%3E%3Cpath d='M10 0H2C.6 0 0 1.4 1 2.4L10 13z' fill='%23262626'/%3E%3C/svg%3E"); }
+  .out.first .bubble::before { right: -7px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='14'%3E%3Cpath d='M0 0h8c1.4 0 2 1.4 1 2.4L0 13z' fill='%23174c38'/%3E%3C/svg%3E"); }
+  .bubble .nm { display: block; font-size: 15px; font-weight: 600; margin-bottom: 1px; }
+  .bubble .sp { display: inline-block; width: 44px; height: 1px; }
+  .out .bubble .sp { width: 64px; }
+  .bubble .meta { position: absolute; right: 9px; bottom: 5px; display: flex; align-items: center; gap: 3px; font-size: 12px; color: var(--meta-in); }
+  .out .bubble .meta { color: var(--meta-out); }
+  .tick { width: 17px; height: 11px; color: rgba(255,255,255,.55); }
+  .tick.read { color: var(--blue-tick); }
+  .tick .t2 { display: none; }
+  .tick.dbl .t2, .tick.read .t2 { display: inline; }
+  .row.reacted { margin-bottom: 20px; }
+  .react { position: absolute; left: 10px; bottom: -21px; padding: 1px 6px; border-radius: 13px; background: var(--in); border: 2px solid var(--bg); font-size: 15px; line-height: 1.25; }
+  .react.pop { animation: rpop .35s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes rpop { from { transform: scale(.2); opacity: 0; } }
+
+  .typing .bubble { padding: 12px 14px; }
+  .dots { display: flex; gap: 5px; align-items: center; height: 14px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #9a9a9e; animation: blink 1.2s infinite ease-in-out; }
+  .dots i:nth-child(2) { animation-delay: .18s; } .dots i:nth-child(3) { animation-delay: .36s; }
+  @keyframes blink { 0%, 60%, 100% { opacity: .35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+  .enter { animation: enter .28s cubic-bezier(.2,.8,.2,1); }
+  .in.enter .bubble { transform-origin: 0 100%; } .out.enter { transform-origin: 100% 100%; }
+  @keyframes enter { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+  .swap { animation: swap .22s ease-out; }
+  @keyframes swap { from { opacity: .3; transform: scale(.97); } }
+
+  /* input bar */
+  .inbar { position: absolute; left: 0; right: 0; bottom: 0; height: 78px; padding: 7px 10px 0 12px; display: flex; align-items: flex-start; gap: 11px; background: var(--bar); }
+  .inbar > svg { flex: none; width: 27px; height: 27px; margin-top: 5px; }
+  .field { flex: 1; height: 38px; border-radius: 19px; background: #282828; display: flex; justify-content: flex-end; align-items: center; padding-right: 10px; }
+  .field svg { width: 22px; height: 22px; }
+  .mic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--green); }
+  .mic svg { width: 21px; height: 21px; }
+  .home { position: absolute; z-index: 60; left: 50%; bottom: 8px; width: 128px; height: 5px; margin-left: -64px; border-radius: 3px; background: #f2f2f2; pointer-events: none; }
+
+  /* ---------- chat list ---------- */
+  #v-list { background: #000; }
+  .ltop { position: absolute; left: 0; right: 0; top: 48px; height: 44px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; }
+  .cbtn { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #1e1e20; }
+  .cbtn svg { width: 21px; height: 21px; }
+  .cbtn.g { background: var(--green); }
+  .ltop .rgt { display: flex; gap: 12px; }
+  .ltitle { position: absolute; left: 16px; top: 94px; font-size: 33px; font-weight: 700; letter-spacing: .3px; }
+  .search { position: absolute; left: 14px; right: 14px; top: 140px; height: 38px; border-radius: 12px; background: #1c1c1e; display: flex; align-items: center; gap: 7px; padding-left: 11px; color: #8e8e93; font-size: 16.5px; }
+  .search svg { width: 17px; height: 17px; }
+  .chips { position: absolute; left: 14px; top: 190px; display: flex; gap: 8px; }
+  .chips span { padding: 6px 13px; border-radius: 16px; background: #1c1c1e; color: #a1a1a6; font-size: 14.5px; font-weight: 500; }
+  .chips span.on { background: #0b3a29; color: #7ee2a8; }
+  .rows { position: absolute; left: 0; right: 0; top: 234px; height: 400px; }
+  .lrow { position: absolute; left: 0; right: 0; height: 80px; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 14px; transition: top .55s cubic-bezier(.32,.72,0,1), background .2s; }
+  .lrow.pressed { background: #2a2a2c; }
+  .lrow .av { width: 56px; height: 56px; }
+  .lrow .txt { flex: 1; min-width: 0; height: 80px; padding: 10px 0 0; border-bottom: .5px solid #262628; }
+  .lrow .l1 { display: flex; justify-content: space-between; align-items: baseline; }
+  .lrow .nm { font-size: 17.5px; font-weight: 600; }
+  .lrow .tm { font-size: 14px; color: #8e8e93; }
+  .lrow .tm.new { color: var(--green); font-weight: 500; }
+  .lrow .l2 { display: flex; align-items: flex-start; gap: 8px; margin-top: 2px; }
+  .lrow .pv { flex: 1; font-size: 15px; line-height: 1.27; color: #8e8e93; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .lrow .pv .tick { width: 16px; height: 10px; vertical-align: -1px; margin-right: 2px; }
+  .badge { flex: none; min-width: 21px; height: 21px; padding: 0 6px; border-radius: 11px; background: var(--green); color: #000; font-size: 13px; font-weight: 700; display: grid; place-items: center; margin-top: 7px; }
+  .badge.pop { animation: rpop .4s cubic-bezier(.2,1.6,.4,1); }
+  .e2e { position: absolute; left: 0; right: 0; top: 410px; text-align: center; font-size: 12.5px; color: #6e6e73; transition: top .55s cubic-bezier(.32,.72,0,1); }
+  .e2e svg { width: 10px; height: 11px; vertical-align: -1px; }
+  .tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; padding: 8px 6px 0; display: flex; justify-content: space-around; background: #121212; border-top: .5px solid #262628; }
+  .tab { position: relative; width: 64px; display: flex; flex-direction: column; align-items: center; gap: 3px; color: #8e8e93; font-size: 10.5px; font-weight: 500; }
+  .tab svg { width: 27px; height: 27px; }
+  .tab.on { color: #fff; font-weight: 600; }
+  .tab .badge { position: absolute; top: -4px; left: 38px; margin: 0; min-width: 19px; height: 19px; font-size: 12px; border: 2px solid #121212; }
+
+  /* rehearsal restart button: only shows when the mouse moves, never in embed mode */
+  #restart { position: fixed; right: 18px; bottom: 16px; z-index: 99; padding: 8px 14px; border: 1px solid #3a3a3d; border-radius: 10px; background: #1c1c1e; color: #c7c7cc; font: 600 14px var(--ui); cursor: pointer; opacity: 0; transition: opacity .3s; }
+  #restart.show { opacity: .85; }
+  html.embed #restart { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="phone">
+    <div class="screen" id="screen">
+      <div class="island"></div>
+      <div class="status">
+        <span class="clock" id="clock">18:02</span>
+        <span class="right">
+          <span class="bars"><i></i><i></i><i></i><i></i></span>
+          <span class="net">5G</span>
+          <span class="batt"><b>54</b><s></s></span>
+        </span>
+      </div>
+
+      <!-- Flatmates group chat -->
+      <section class="view active" id="v-flat">
+        <div class="wall"></div>
+        <header class="chead">
+          <span class="back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5L7.5 12l7.5 7.5"/></svg></span>
+          <span class="av group"><img src="assets/david.jpg" alt=""><img src="assets/antonio.jpg" alt=""><img src="assets/carolina.jpg" alt=""></span>
+          <span class="who"><div class="name">Flatmates</div><div class="sub" id="flat-sub">Antonio, Carolina, You</div></span>
+          <span class="calls">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M6.8 3.6l2.5.3 1.3 3.7-1.8 1.6a12.5 12.5 0 0 0 6 6l1.6-1.8 3.7 1.3.3 2.5c.1 1-.7 1.9-1.7 1.9C10.3 19.1 4.9 13.7 4.9 5.3c0-1 .9-1.8 1.9-1.7z"/></svg>
+          </span>
+        </header>
+        <div class="msgs" id="flat-msgs" data-group="1"></div>
+        <footer class="inbar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>
+          <span class="field"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3.8h8A4.2 4.2 0 0 1 20.2 8v5L13 20.2H8A4.2 4.2 0 0 1 3.8 16V8A4.2 4.2 0 0 1 8 3.8z"/><path d="M20 13h-4a3 3 0 0 0-3 3v4"/></svg></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 8.5A2 2 0 0 1 5.5 6.5h2.2l1.6-2.2h5.4l1.6 2.2h2.2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.8" r="3.6"/></svg>
+          <span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#000"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
+        </footer>
+      </section>
+
+      <!-- Chat list -->
+      <section class="view left" id="v-list">
+        <div class="ltop">
+          <span class="cbtn"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg></span>
+          <span class="rgt">
+            <span class="cbtn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M3.5 8.5A2 2 0 0 1 5.5 6.5h2.2l1.6-2.2h5.4l1.6 2.2h2.2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.8" r="3.6"/></svg></span>
+            <span class="cbtn g"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          </span>
+        </div>
+        <div class="ltitle">Chats</div>
+        <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Search</div>
+        <div class="chips"><span class="on">All</span><span>Unread</span><span>Favourites</span><span>Groups</span></div>
+        <div class="rows" id="rows">
+          <div class="lrow" id="row-flat">
+            <span class="av group"><img src="assets/david.jpg" alt=""><img src="assets/antonio.jpg" alt=""><img src="assets/carolina.jpg" alt=""></span>
+            <span class="txt"><span class="l1"><span class="nm">Flatmates</span><span class="tm">18:05</span></span><span class="l2"><span class="pv" id="flat-pv"></span></span></span>
+          </div>
+          <div class="lrow" id="row-inst">
+            <span class="av inst"><img src="assets/instinct.png" alt=""></span>
+            <span class="txt"><span class="l1"><span class="nm">Instinct</span><span class="tm" id="inst-tm">Yesterday</span></span><span class="l2"><span class="pv" id="inst-pv"></span><span class="badge" id="inst-badge" hidden>1</span></span></span>
+          </div>
+        </div>
+        <div class="e2e" id="e2e"><svg viewBox="0 0 10 11" fill="#6e6e73"><path d="M2.5 4.5V3.2a2.5 2.5 0 0 1 5 0v1.3h.6c.5 0 .9.4.9.9v4.2c0 .5-.4.9-.9.9H1.9c-.5 0-.9-.4-.9-.9V5.4c0-.5.4-.9.9-.9zm1.2 0h2.6V3.2a1.3 1.3 0 0 0-2.6 0z"/></svg> Your personal messages are end-to-end encrypted</div>
+        <nav class="tabs">
+          <span class="tab"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="14" r="5"/><circle cx="14" cy="14" r="10" stroke-dasharray="4.2 2.4"/></svg>Updates</span>
+          <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6.8 3.6l2.5.3 1.3 3.7-1.8 1.6a12.5 12.5 0 0 0 6 6l1.6-1.8 3.7 1.3.3 2.5c.1 1-.7 1.9-1.7 1.9C10.3 19.1 4.9 13.7 4.9 5.3c0-1 .9-1.8 1.9-1.7z"/></svg>Calls</span>
+          <span class="tab"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="14" cy="9" r="3.6"/><path d="M7.5 22c0-3.8 2.9-6.5 6.5-6.5s6.5 2.7 6.5 6.5z"/><circle cx="5.8" cy="11.5" r="2.5"/><circle cx="22.2" cy="11.5" r="2.5"/><path d="M1.8 20c0-2.5 1.7-4.3 4-4.3M26.2 20c0-2.5-1.7-4.3-4-4.3"/></svg>Communities</span>
+          <span class="tab on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2c-5 0-9 3.7-9 8.3 0 1.7.5 3.2 1.5 4.5L3.6 20.6l4.7-1.3c1.1.5 2.4.8 3.7.8 5 0 9-3.7 9-8.3s-4-8.6-9-8.6z"/></svg>Chats<span class="badge" id="tab-badge" hidden>1</span></span>
+          <span class="tab"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="14" r="3.6"/><circle cx="14" cy="14" r="8.6" stroke-width="3.4" stroke-dasharray="3.1 3.65"/><circle cx="14" cy="14" r="7.4"/></svg>Settings</span>
+        </nav>
+      </section>
+
+      <!-- Instinct chat -->
+      <section class="view right" id="v-inst">
+        <div class="wall"></div>
+        <header class="chead">
+          <span class="back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5L7.5 12l7.5 7.5"/></svg></span>
+          <span class="av inst"><img src="assets/instinct.png" alt=""></span>
+          <span class="who"><div class="name">Instinct</div><div class="sub" id="inst-sub">Business account</div></span>
+          <span class="calls">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M6.8 3.6l2.5.3 1.3 3.7-1.8 1.6a12.5 12.5 0 0 0 6 6l1.6-1.8 3.7 1.3.3 2.5c.1 1-.7 1.9-1.7 1.9C10.3 19.1 4.9 13.7 4.9 5.3c0-1 .9-1.8 1.9-1.7z"/></svg>
+          </span>
+        </header>
+        <div class="msgs" id="inst-msgs"></div>
+        <footer class="inbar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>
+          <span class="field"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3.8h8A4.2 4.2 0 0 1 20.2 8v5L13 20.2H8A4.2 4.2 0 0 1 3.8 16V8A4.2 4.2 0 0 1 8 3.8z"/><path d="M20 13h-4a3 3 0 0 0-3 3v4"/></svg></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 8.5A2 2 0 0 1 5.5 6.5h2.2l1.6-2.2h5.4l1.6 2.2h2.2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.8" r="3.6"/></svg>
+          <span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#000"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
+        </footer>
+      </section>
+
+      <div class="home"></div>
+    </div>
+  </div>
+</div>
+<button id="restart" type="button">Restart (R)</button>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------- options (URL query) ----------------
+     ?embed=1        wait for a {type:'wa', cmd:'start'} postMessage instead of autoplaying; hide the restart button
+     ?play=N         start from the end of beat N-1 and play beat N on start (N = 1, 2 or 3)
+     ?show=N         jump straight to the finished state of beat N (0-3) and stay there (show=2a: chat list before the ping)
+     ?auto=1         after the Instinct notification, open the Instinct chat by itself (no press needed)
+     ?react=0        no 😂 reaction from Carolina
+     ?bg=transparent transparent page background */
+  var Q = new URLSearchParams(location.search);
+  var EMBED = Q.get('embed') === '1';
+  var AUTO = Q.get('auto') === '1';
+  var REACT = Q.get('react') !== '0';
+  var PLAY = Math.min(3, Math.max(1, parseInt(Q.get('play') || '1', 10) || 1));
+  var SHOW = Q.has('show') ? Math.min(3, Math.max(0, parseInt(Q.get('show'), 10) || 0)) : null;
+  if (Q.get('bg') === 'transparent') document.documentElement.classList.add('transparent');
+  if (EMBED) document.documentElement.classList.add('embed');
+
+  /* ---------------- the script (approved by David, 4 Dec 2026) ---------------- */
+  var PEOPLE = {
+    carolina: { name: 'Carolina', color: '#ff72a1', img: 'assets/carolina.jpg' },
+    antonio:  { name: 'Antonio',  color: '#fc9775', img: 'assets/antonio.jpg' }
+  };
+  var JOKE = "Darkness is cheap, and our landlord likes it. lol keep an eye out for ghosts 👻";
+  var FLAT = [
+    { t: 600,   out: true, text: "That's me heading back from holiday ✈️ How are things at the flat?", time: '18:02' },
+    { t: 2300,  typing: 'carolina' },
+    { t: 4500,  from: 'carolina', text: "honestly it's awful", time: '18:03' },
+    { t: 5000,  typing: 'carolina' },
+    { t: 6600,  from: 'carolina', text: "the flat is SO cold and I'm pretty sure the walls are damp 😩", time: '18:03' },
+    { t: 7600,  typing: 'antonio' },
+    { t: 9800,  from: 'antonio', text: "and the downstairs lights still aren't working", time: '18:04' },
+    { t: 10300, typing: 'antonio' },
+    { t: 12000, from: 'antonio', text: "so excellent, now we're dark, cold and damp 🙃", time: '18:04' },
+    { t: 14000, out: true, text: JOKE, time: '18:05', id: 'joke' },
+    { t: 15600, react: 'joke', emoji: '😂' }
+  ];
+  var FLAT_SUB = 'Antonio, Carolina, You';
+  var INST_OLD = { text: "Your parcel's out for delivery, should be with you by 2pm", time: '14:12' };
+  var INST_NEW = { text: "Hey, I noticed you guys are complaining about the conditions of the flat. Shall I submit a complaint for you?", time: '18:06' };
+
+  /* ---------------- helpers ---------------- */
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  var TICK = '<svg class="tick" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,5.8 4.4,9.2 11,2.2"/><polyline class="t2" points="6.6,8.2 7.8,9.2 14.6,2.2"/></svg>';
+
+  var timers = [], run = 0;   // run: bumped on every cancel, so a start queued for a later frame can tell it is stale
+  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function cancel() { timers.forEach(clearTimeout); timers = []; run++; }
+
+  var screen = $('screen');
+  function noAnim(fn) { screen.classList.add('noanim'); fn(); void screen.offsetWidth; screen.classList.remove('noanim'); }
+
+  /* ---------------- chat rows ---------------- */
+  function addRow(list, msg, animate) {
+    var key = msg.out ? 'me' : msg.from;
+    var prev = list.lastElementChild;
+    var same = prev && prev.classList.contains('row') && prev.dataset.key === key;
+    if (same) prev.classList.remove('last');
+    var row = el('div', 'row ' + (msg.out ? 'out' : 'in') + (same ? '' : ' first') + ' last' + (msg.typing ? ' typing' : ''));
+    row.dataset.key = key;
+    if (msg.id) row.dataset.id = msg.id;
+    var group = list.dataset.group === '1';
+    if (!msg.out && group) {
+      var rav = el('span', 'rav');
+      rav.appendChild(Object.assign(new Image(), { src: PEOPLE[msg.from].img, alt: '' }));
+      row.appendChild(rav);
+    }
+    var b = el('div', 'bubble');
+    if (msg.typing) {
+      b.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+    } else {
+      var h = '';
+      if (!msg.out && group && !same) h += '<span class="nm" style="color:' + PEOPLE[msg.from].color + '">' + PEOPLE[msg.from].name + '</span>';
+      h += '<span class="txt">' + esc(msg.text) + '</span><span class="sp"></span>';
+      h += '<span class="meta">' + msg.time + (msg.out ? TICK : '') + '</span>';
+      b.innerHTML = h;
+    }
+    row.appendChild(b);
+    if (animate) row.classList.add(animate === 'swap' ? 'swap' : 'enter');
+    list.appendChild(row);
+    return row;
+  }
+  function removeTyping(list) {
+    var t = list.querySelector('.row.typing');
+    if (!t) return false;
+    var p = t.previousElementSibling;
+    t.remove();
+    if (p && p.classList.contains('row') && p.dataset.key === t.dataset.key) p.classList.add('last');
+    return true;
+  }
+  function setTick(row, state) { var s = row.querySelector('.tick'); if (s) s.setAttribute('class', 'tick ' + state); }
+  function addReaction(list, id, emoji, animate) {
+    var row = list.querySelector('.row[data-id="' + id + '"]');
+    if (!row) return;
+    row.classList.add('reacted');
+    row.querySelector('.bubble').appendChild(el('span', 'react' + (animate ? ' pop' : ''), emoji));
+  }
+
+  /* ---------------- views ---------------- */
+  function views(active) {
+    var order = ['v-flat', 'v-list', 'v-inst'];
+    // iOS stack: flat chat sits "above" the list (we got to it from the list); Instinct is pushed on top of the list.
+    var pos = { 'v-flat': { 'v-flat': 'active', 'v-list': 'left',  'v-inst': 'right' },
+                'v-list': { 'v-flat': 'right',  'v-list': 'active', 'v-inst': 'right' },
+                'v-inst': { 'v-flat': 'right',  'v-list': 'left',  'v-inst': 'active' } }[active];
+    order.forEach(function (id) { $(id).className = 'view ' + pos[id]; });
+  }
+
+  function flatPreview() {
+    return REACT
+      ? 'Carolina reacted 😂 to: "' + esc(JOKE) + '"'
+      : TICK.replace('class="tick"', 'class="tick read"') + esc(JOKE);
+  }
+  var ROW_H = 80;
+  function listState(after, animate) {
+    $('flat-pv').innerHTML = flatPreview();
+    $('row-flat').style.top = (after ? ROW_H : 0) + 'px';
+    $('row-inst').style.top = (after ? 0 : ROW_H) + 'px';
+    $('inst-tm').textContent = after ? INST_NEW.time : 'Yesterday';
+    $('inst-tm').className = 'tm' + (after ? ' new' : '');
+    $('inst-pv').textContent = after ? INST_NEW.text : INST_OLD.text;
+    var bd = $('inst-badge'), tb = $('tab-badge');
+    bd.hidden = !after; tb.hidden = !after;
+    bd.classList.toggle('pop', !!(after && animate)); tb.classList.toggle('pop', !!(after && animate));
+    $('e2e').style.top = (234 + 2 * ROW_H + 18) + 'px';
+  }
+
+  /* ---------------- settled states ---------------- */
+  function base() {
+    var fm = $('flat-msgs'), im = $('inst-msgs');
+    fm.innerHTML = ''; im.innerHTML = '';
+    fm.appendChild(el('div', 'chip', 'Today'));
+    im.appendChild(el('div', 'chip', 'Yesterday'));
+    addRow(im, { from: 'instinct', text: INST_OLD.text, time: INST_OLD.time });
+    im.appendChild(el('div', 'chip', 'Today'));
+    $('flat-sub').textContent = FLAT_SUB;
+    $('inst-sub').textContent = 'Business account';
+    $('clock').textContent = '18:02';
+    $('row-inst').classList.remove('pressed');
+    listState(false, false);
+    views('v-flat');
+  }
+  function fillFlat() {
+    var fm = $('flat-msgs');
+    FLAT.forEach(function (m) {
+      if (m.typing) return;
+      if (m.react) { if (REACT) addReaction(fm, m.react, m.emoji, false); return; }
+      var r = addRow(fm, m, false);
+      if (m.out) setTick(r, 'read');
+    });
+    $('clock').textContent = '18:05';
+  }
+  var beat = 0, playing = false;
+  function settle(n) {
+    cancel();
+    noAnim(function () {
+      base();
+      if (n >= 1) fillFlat();
+      if (n >= 2) { listState(true, false); views('v-list'); $('clock').textContent = '18:06'; }
+      if (n >= 3) { addRow($('inst-msgs'), { from: 'instinct', text: INST_NEW.text, time: INST_NEW.time }); views('v-inst'); }
+    });
+    beat = n; playing = false;
+  }
+
+  /* ---------------- beats ---------------- */
+  function play1() {
+    var fm = $('flat-msgs');
+    FLAT.forEach(function (m) {
+      at(m.t, function () {
+        if (m.typing) {
+          removeTyping(fm);
+          addRow(fm, { from: m.typing, typing: true }, 'enter');
+          $('flat-sub').textContent = PEOPLE[m.typing].name + ' is typing...';
+          return;
+        }
+        if (m.react) { if (REACT) addReaction(fm, m.react, m.emoji, true); return; }
+        var swapped = removeTyping(fm);
+        var r = addRow(fm, m, swapped ? 'swap' : 'enter');
+        $('flat-sub').textContent = FLAT_SUB;
+        $('clock').textContent = m.time;
+        if (m.out) {
+          setTick(r, '');
+          at(500, function () { setTick(r, 'dbl'); });
+          at(1300, function () { setTick(r, 'read'); });
+        }
+      });
+    });
+    var end = FLAT[FLAT.length - 1].t + 400;
+    at(end, function () { playing = false; });
+  }
+  function play2() {
+    views('v-list');
+    at(1300, function () {
+      $('clock').textContent = '18:06';
+      listState(true, true);
+    });
+    if (AUTO) at(3600, function () { beat = 3; play3(); });
+    else at(1900, function () { playing = false; });
+  }
+  function play3() {
+    playing = true;
+    var im = $('inst-msgs');
+    $('row-inst').classList.add('pressed');
+    at(260, function () { views('v-inst'); });
+    at(700, function () { $('row-inst').classList.remove('pressed'); });
+    at(1200, function () {
+      addRow(im, { from: 'instinct', typing: true }, 'enter');
+      $('inst-sub').textContent = 'typing...';
+    });
+    at(3200, function () {
+      removeTyping(im);
+      addRow(im, { from: 'instinct', text: INST_NEW.text, time: INST_NEW.time }, 'swap');
+      $('inst-sub').textContent = 'Business account';
+    });
+    at(3500, function () { playing = false; });
+  }
+  var PLAYERS = [null, play1, play2, play3];
+  function playBeat(n) {
+    settle(n - 1);
+    beat = n; playing = true;
+    var mine = run;
+    // let the settled frame paint before animating; skip if a press or restart came in meanwhile
+    requestAnimationFrame(function () { requestAnimationFrame(function () { if (mine === run) PLAYERS[n](); }); });
+  }
+
+  /* ---------------- controls ---------------- */
+  function notifyParent(evt) { if (window.parent !== window) window.parent.postMessage({ type: 'wa', event: evt, beat: beat }, '*'); }
+  function next() {
+    if (playing) { settle(beat); return; }          // finish the current beat instantly
+    if (beat < 3) { playBeat(beat + 1); return; }
+    notifyParent('finished');                        // a press after the last beat: hand back to the deck
+  }
+  function prev() { settle(Math.max(0, beat - (playing ? 1 : 1))); }
+  function restart() { settle(PLAY - 1); at(500, function () { playBeat(PLAY); }); }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.repeat) { e.preventDefault(); return; }   // a held clicker key must not skip beats
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Spacebar' || k === 'Enter' || k === 'n') { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'p') { e.preventDefault(); prev(); }
+    else if (k === 'r' || k === 'R' || k === 'Home') { e.preventDefault(); restart(); }
+  });
+  if (!EMBED) document.addEventListener('click', function (e) { if (e.target.id !== 'restart') next(); });
+  $('restart').addEventListener('click', function (e) { e.stopPropagation(); restart(); });
+  var hideT;
+  document.addEventListener('mousemove', function () { var b = $('restart'); b.classList.add('show'); clearTimeout(hideT); hideT = setTimeout(function () { b.classList.remove('show'); }, 1800); });
+
+  // Deck contract: parent posts {type:'wa', cmd:'start'|'next'|'prev'|'reset'|'show', beat:N}
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.type !== 'wa') return;
+    if (d.cmd === 'start') { settle(PLAY - 1); at(350, function () { playBeat(PLAY); }); }
+    else if (d.cmd === 'next') next();
+    else if (d.cmd === 'prev') prev();
+    else if (d.cmd === 'reset') settle(PLAY - 1);
+    else if (d.cmd === 'show') settle(Math.min(3, Math.max(0, d.beat | 0)));
+  });
+
+  /* ---------------- fit + boot ---------------- */
+  var stage = $('stage');
+  function fit() {
+    var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = 'scale(' + s + ') translate(-50%, -50%)';
+  }
+  addEventListener('resize', fit); fit();
+
+  if (Q.get('show') === '2a') { settle(1); noAnim(function () { views('v-list'); }); }   // screenshot aid: chat list before the Instinct ping
+  else if (SHOW !== null) settle(SHOW);
+  else {
+    settle(PLAY - 1);
+    if (!EMBED) at(700, function () { playBeat(PLAY); });
+  }
+  window.waScene = { next: next, prev: prev, restart: restart, settle: settle, state: function () { return { beat: beat, playing: playing }; } };
+})();
+</script>
+</body>
+</html>
