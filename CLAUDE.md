@@ -81,6 +81,7 @@ The comments in `optimise.py` are the detailed reference. In order, the steps ar
 | `social` | Link-preview tags and image |
 | `integrations` | Writes `config.json` into `integrations.js` and adds it to every page (see below) |
 | `prune` | Leaves out files no page uses |
+| `notfound` | Makes `404.html` (the "page not found" page) work at any address: adds `<base href="/">` and keeps its in-page links on the current address |
 
 The speed steps are invisible by design: each build was pixel-compared against Nikki's original.
 Keep it that way. If you change how something looks, that is a design change for Nikki to agree.
@@ -125,8 +126,11 @@ because an automation only fires for people who join after it is switched on.
 - **Hosting**: Railway, one service, builder Railpack (not Nixpacks). `railpack.json` runs `start.sh`,
   which runs Caddy with the `Caddyfile`. Logs: `railway logs` (needs the Railway CLI, linked to the
   project).
-- **Caddyfile**: cache headers (HTML 5 minutes, assets 1 hour); `noindex` on `/presentations/*`; returns
-  404 for infrastructure paths (`/site-src/*`, `/Caddyfile`, `/start.sh`, `/railpack.json`, `/README.md`,
+- **Caddyfile**: cache headers (HTML 5 minutes, assets 1 hour); `noindex` on `/presentations/*`; short
+  addresses redirect to the page (`/learn` or `/learn/` to `/learn.html`; add a new page's name to both
+  `path_regexp` lines); any address that is not a page gets `404.html` with status 404 (`handle_errors`);
+  `www.` redirects to the bare domain (needs a DNS record and a Railway custom domain to take effect);
+  returns 404 for infrastructure paths (`/site-src/*`, `/Caddyfile`, `/start.sh`, `/railpack.json`, `/README.md`,
   `/CLAUDE.md`, `/.gitignore`, `/server/*`). Add new non-public files to that 404 list. Assets aren't fingerprinted,
   so a changed CSS/JS file can take up to an hour to reach returning visitors.
 - **Retired, and staying retired**: `/files/` and `/msg/` (removed Oct 2026) and the password-protected
@@ -145,6 +149,10 @@ because an automation only fires for people who join after it is switched on.
 - After pushing, re-check the live pages once Railway reports the deploy finished (`railway deployment list`).
 
 ## Writing style for anything on the site
+
+- Nothing a visitor's browser receives names anyone other than David and the team on the team page: not in
+  page text, form messages, style ids or code comments (8 Dec 2026). Check with
+  `grep -rilE "nikki|veroni" *.html assets presentations` before publishing; it should print nothing.
 
 - No em dashes: use " - " (space, hyphen, space).
 - British spelling. Plain, direct wording; no marketing gloss.

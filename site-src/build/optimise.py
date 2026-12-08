@@ -18,7 +18,7 @@ SRC = PROJECT / "B4 unzipped"
 OUT = PROJECT / "B4 optimised"
 VENDOR = Path(__file__).resolve().parent / "vendor"
 
-ALL_STEPS = ["shell", "fixes", "privacy", "formnotes", "newlogo", "fonts", "css", "preload", "gsap", "favicons", "social", "integrations", "prune"]
+ALL_STEPS = ["shell", "fixes", "privacy", "formnotes", "newlogo", "fonts", "css", "preload", "gsap", "favicons", "social", "integrations", "prune", "notfound"]
 
 
 def fresh_copy():
@@ -491,9 +491,29 @@ def step_social():
         page.write_text(html)
 
 
+# --- Step: the "page not found" page works at any address --------------------
+# Caddy serves 404.html for any address that is not a page (see handle_errors in the Caddyfile),
+# so it can appear at /anything/at/all. Every other page uses relative paths (assets/..., learn.html);
+# a <base> tag makes those resolve from the site root here too. With <base>, a link to "#main" would
+# mean "/#main" (the home page), so in-page links are pointed back at the current address.
+
+def step_notfound():
+    page = OUT / "404.html"
+    if not page.exists():
+        return
+    html = page.read_text()
+    charset = '<meta charset="utf-8">'
+    assert html.count(charset) == 1, "404.html: charset tag not found once"
+    html = html.replace(charset, charset + '\n<base href="/">')
+    fix = ('<script>document.querySelectorAll(\'a[href^="#"]\').forEach(function(a){'
+           'a.setAttribute("href",location.pathname+location.search+a.getAttribute("href"))})</script>')
+    assert html.count("</body>") == 1, "404.html: </body> not found once"
+    page.write_text(html.replace("</body>", fix + "\n</body>"))
+
+
 STEPS = {"shell": step_shell, "fixes": step_fixes, "privacy": step_privacy, "formnotes": step_formnotes, "newlogo": step_newlogo, "fonts": step_fonts, "css": step_css, "preload": step_preload,
          "gsap": step_gsap, "favicons": step_favicons, "social": step_social, "integrations": step_integrations,
-         "prune": step_prune}
+         "prune": step_prune, "notfound": step_notfound}
 
 
 def main():

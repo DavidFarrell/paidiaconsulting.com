@@ -1,8 +1,8 @@
 /* Paidia site integrations (added by site-src/build/optimise.py, step "integrations").
    Settings come from site-src/build/config.json; the build writes them into CONFIG below.
-   - Forms: Nikki's pages build an email draft (mailto:) when a form is sent. If a form endpoint is set,
-     the form is posted to it instead and her existing message line shows a thank-you. If no endpoint is
-     set, or the post fails, nothing here interferes and her email draft still works.
+   - Forms: the pages build an email draft (mailto:) when a form is sent. If a form endpoint is set,
+     the form is posted to it instead and the page's existing message line shows a thank-you. If no endpoint is
+     set, or the post fails, nothing here interferes and the email draft still works.
    - Booking: if a booking link is set (Maven), every [data-book] link goes there. */
 (function () {
   var CONFIG = /*CONFIG*/{};
@@ -32,7 +32,7 @@
     var m = form.querySelector('.form-msg');
     if (!m) return;
     m.textContent = '';
-    m.appendChild(document.createTextNode('Your message has reached David and Nikki, and we will be in touch shortly' + (email ? ' at ' : '.')));
+    m.appendChild(document.createTextNode('Your message has reached us, and we will be in touch shortly' + (email ? ' at ' : '.')));
     if (email) { var b = document.createElement('b'); b.textContent = email; m.appendChild(b); m.appendChild(document.createTextNode('.')); }
     var p = document.createElement('p'); p.className = 'note form-next';
     p.appendChild(document.createTextNode('If our reply does not turn up, check your spam folder or email us at '));
@@ -49,9 +49,9 @@
     var form = e.target;
     if (!form.matches || !form.matches('form[data-mail]')) return;
     var url = endpointFor(form);
-    if (!url) return; // no service configured: Nikki's email draft runs as before
+    if (!url) return; // no service configured: the email draft runs as before
     e.preventDefault();
-    e.stopImmediatePropagation(); // capture phase, so her mailto handler never runs
+    e.stopImmediatePropagation(); // capture phase, so the page's mailto handler never runs
     var kind = kindOf(form), data = new FormData(form);
     // A newsletter tool (course forms) may want its own field names and hidden fields, and may not
     // answer cross-site requests: course_* settings cover that. (MailerLite's embed endpoint does answer.)
