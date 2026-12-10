@@ -164,7 +164,7 @@
 .ph-service__text { font-size: 17px; line-height: 1.55; color: color-mix(in srgb, var(--navy) 76%, transparent); }
 .ph-service .ph-btn { justify-self: start; margin-top: var(--space-4); }
 
-/* Cards in a row line up (Nikki, 10 Nov 2026). A row's cards are already one height; a card that ends with an action
+/* Cards in a row line up (10 Nov 2026). A row's cards are already one height; a card that ends with an action
    (a button, a row of buttons or an onward link) pins it to its foot, so every action in the row sits on one line. */
 :is(.ph-card, .ph-service, .ph-glass, .ph-result):has(> :is(.ph-btn, .ph-actions, .ph-link):last-child) { display: flex; flex-direction: column; }
 :is(.ph-card, .ph-service, .ph-glass, .ph-result) > :is(.ph-btn, .ph-actions, .ph-link):last-child { margin-top: auto; }
