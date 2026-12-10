@@ -64,33 +64,24 @@
     if (m) { m.setAttribute('tabindex', '-1'); m.focus(); }
   }
 
-  // Contact enquiries get a fuller acknowledgement: thank them by name, confirm where the reply
-  // will go, and offer one easy next step while they wait.
+  // Contact enquiries: a short thank-you by name and one line on what happens next (Nikki, 10 Dec
+  // 2026: the earlier version, with the address echoed back, a spam-folder note and a link to the
+  // lessons, was too much). A line about the confirmation email is added only if they ticked a topic.
   function thank(form) {
     var first = ((form.elements.first || {}).value || '').trim();
-    var email = ((form.elements.email || {}).value || '').trim();
     var h = form.querySelector('h2');
     if (h) h.textContent = first ? 'Thank you, ' + first + '.' : 'Thank you.';
     var m = form.querySelector('.form-msg');
     if (!m) return;
-    m.textContent = '';
-    m.appendChild(document.createTextNode('Your message has reached us, and we will be in touch shortly' + (email ? ' at ' : '.')));
-    if (email) { var b = document.createElement('b'); b.textContent = email; m.appendChild(b); m.appendChild(document.createTextNode('.')); }
-    var p = document.createElement('p'); p.className = 'note form-next';
-    p.appendChild(document.createTextNode('If our reply does not turn up, check your spam folder or email us at '));
-    var a = document.createElement('a'); a.href = 'mailto:info@paidiaconsulting.com'; a.textContent = 'info@paidiaconsulting.com';
-    p.appendChild(a); p.appendChild(document.createTextNode('. In the meantime, you are welcome to '));
-    var oh = document.createElement('a'); oh.href = 'learn.html#upcoming'; oh.textContent = 'join one of our free Lightning Lessons';
-    p.appendChild(oh); p.appendChild(document.createTextNode('.'));
-    if (form.getAttribute('data-topics') === 'yes') {
-      p.appendChild(document.createTextNode(' To start your free updates, click the link in the confirmation email we have just sent you.'));
-    } else if (form.getAttribute('data-topics') === 'failed') {
-      p.appendChild(document.createTextNode(' Your sign-up for updates did not go through: please try again on '));
+    m.textContent = 'We will reply by email.';
+    var t = form.getAttribute('data-topics');
+    if (t === 'yes') {
+      m.appendChild(document.createTextNode(' To start your free updates, click the link in the email we have just sent you.'));
+    } else if (t === 'failed') {
+      m.appendChild(document.createTextNode(' Your sign-up for updates did not go through: please try again on '));
       var up = document.createElement('a'); up.href = 'updates.html'; up.textContent = 'our updates page';
-      p.appendChild(up); p.appendChild(document.createTextNode('.'));
+      m.appendChild(up); m.appendChild(document.createTextNode('.'));
     }
-    var old = form.querySelector('.form-next'); if (old) old.remove();
-    m.insertAdjacentElement('afterend', p);
     m.hidden = false;
   }
 

@@ -314,11 +314,16 @@ def step_integrations():
     assert "/*CONFIG*/{}" in js
     js = js.replace("/*CONFIG*/{}", json.dumps(settings, ensure_ascii=False))
     (OUT / "assets" / "integrations.js").write_text(js)
+    # 10 Dec 2026: assets are cached for up to a day, so a changed script reached returning visitors
+    # late (Nikki saw the old thank-you text). The address carries a short hash of the script, so a
+    # new version is fetched as soon as the page (cached five minutes) is.
+    import hashlib
+    ver = hashlib.sha256(js.encode()).hexdigest()[:8]
     tag = '<script src="assets/site.min.js"></script>'
     for page in pages():
         html = page.read_text()
         assert html.count(tag) == 1, f"{page.name}: site.min.js tag not found once"
-        page.write_text(html.replace(tag, tag + '\n<script src="assets/integrations.js" defer></script>'))
+        page.write_text(html.replace(tag, tag + f'\n<script src="assets/integrations.js?v={ver}" defer></script>'))
     print("  integrations on:", ", ".join(k for k in keys if cfg.get(k)))
 
 
@@ -440,7 +445,9 @@ def step_formnotes():
     rule = "\n.cp-form .note{color:rgba(255,255,255,.75)}\n.cp-form .note a{color:inherit}\n"
     # David, 5 Nov 2026: a sent form should look sent. integrations.js adds "is-sent" on success;
     # the fields give way to the thank-you line, made bigger and bolder with a tick.
-    rule += ("form.is-sent>:not(.form-msg):not(h2){display:none}\n"
+    # !important since 10 Dec 2026: the contact form's topic boxes carry an inline display:grid,
+    # which beat this rule and left them showing under the thank-you.
+    rule += ("form.is-sent>:not(.form-msg):not(h2){display:none!important}\n"
              "form.is-sent .form-msg{font-size:1.15em;font-weight:600;color:inherit}\n"
              # it takes focus only so focus isn't lost; the site's focus ring would draw a box round it
              "form.is-sent .form-msg:focus{outline:none!important;box-shadow:none!important}\n"
