@@ -2,6 +2,11 @@
   "_help": "Fill these in to switch things on; leave empty to keep Nikki's email-draft behaviour, then run site-src/publish.sh. form_endpoint: hosted form service (Formspark: https://submit-form.com/FORM_ID). course_endpoint: optional, for the two email-course forms (defaults to form_endpoint). luma_url: office-hours event page (not used since 11 Nov 2026, when office hours were replaced by Maven Lightning Lessons; leave empty). booking_url: applies to any [data-book] link (none on the pages yet).",
   "form_endpoint": "https://submit-form.com/ivIHXUlW3",
   "course_endpoint": "https://assets.mailerlite.com/jsonp/2772038/forms/203317767813727334/subscribe",
+  "updates_endpoint": "https://assets.mailerlite.com/jsonp/2772038/forms/206468578534229717/subscribe",
+  "updates_groups": {
+    "everyday": "206468371386992188",
+    "engineering": "206468439992174320"
+  },
   "luma_url": "",
   "booking_url": "",
   "course_field_names": {
@@ -16,7 +21,10 @@
     "contact": "Thank you. Your message has reached us and we will reply by email.",
     "booking": "Thank you. We have your booking request and will email you to confirm your place.",
     "course": "Thank you, you are on the list. Day one arrives when the course opens.",
-    "failed": "Sorry, that did not send. Please email us at info@paidiaconsulting.com."
+    "failed": "Sorry, that did not send. Please email us at info@paidiaconsulting.com.",
+    "updates": "Thank you. Please check your inbox and click the link in our email to confirm.",
+    "pick_topic": "Please tick at least one topic."
   },
-  "_help_course": "For MailerLite (recommended newsletter tool): course_endpoint = the action URL of your MailerLite embed form (https://assets.mailerlite.com/jsonp/ACCOUNT/forms/FORM/subscribe), course_field_names = {\"email\": \"fields[email]\"}, course_extra_fields = {\"ml-submit\": \"1\", \"anticsrf\": \"true\"}, course_no_cors = false (its endpoint allows cross-site replies, so failures show). Test with a dummy address first."
+  "_help_course": "For MailerLite (recommended newsletter tool): course_endpoint = the action URL of your MailerLite embed form (https://assets.mailerlite.com/jsonp/ACCOUNT/forms/FORM/subscribe), course_field_names = {\"email\": \"fields[email]\"}, course_extra_fields = {\"ml-submit\": \"1\", \"anticsrf\": \"true\"}, course_no_cors = false (its endpoint allows cross-site replies, so failures show). Test with a dummy address first.",
+  "_help_updates": "10 Dec 2026: updates_endpoint is the MailerLite form \"Stay in touch\" (reCAPTCHA off, so our own forms can post to it). Everyone who signs up joins the group Updates; updates_groups maps each topic tick box (value) to its MailerLite interest group id (Everyday AI, AI for engineers). The updates page (form.up-form) and the contact form's topic boxes both send here. A filled-in hidden 'website' field means a bot: the form says thank you and sends nothing."
 }

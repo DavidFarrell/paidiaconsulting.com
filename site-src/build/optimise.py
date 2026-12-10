@@ -301,13 +301,14 @@ CONFIG_FILE = Path(__file__).resolve().parent / "config.json"
 def step_integrations():
     import json
     cfg = json.loads(CONFIG_FILE.read_text()) if CONFIG_FILE.exists() else {}
-    keys = ("form_endpoint", "course_endpoint", "luma_url", "booking_url")
+    keys = ("form_endpoint", "course_endpoint", "updates_endpoint", "luma_url", "booking_url")
     if not any(cfg.get(k) for k in keys):
         print("  nothing configured in config.json - forms stay as email drafts")
         return
     settings = {k: cfg.get(k, "") for k in keys}
     for k in ("course_field_names", "course_extra_fields", "course_no_cors"):
         settings[k] = cfg.get(k) or ({} if k != "course_no_cors" else False)
+    settings["updates_groups"] = cfg.get("updates_groups") or {}  # topic tick box value -> MailerLite group id
     settings["messages"] = cfg.get("messages", {})
     js = (Path(__file__).resolve().parent / "integrations.js").read_text()
     assert "/*CONFIG*/{}" in js
@@ -362,8 +363,10 @@ def step_fixes():
 # through web forms (Formspark), email-course sign-ups (MailerLite) and, until 11 Nov 2026, office-hours registration (Luma), which the old wording
 # ("when you contact us via email") did not cover. Only these passages change.
 # 11 Nov 2026 (David): Luma lines removed; office hours are now free Lightning Lessons booked on Maven.
+# 10 Dec 2026 (Nikki): free updates by topic (updates page and the contact form's tick boxes); 2.5 says
+# what we collect for them (email, topics chosen, role and name if given) and that people confirm by email.
 
-PRIVACY_DATE = "11 November 2026"
+PRIVACY_DATE = "10 December 2026"
 PRIVACY_EDITS = [
     ("Last updated 4 May 2026.", f"Last updated {PRIVACY_DATE}."),
     ("<h3>2.2 Business Enquiries</h3>\n        <p>When you contact us via email, we collect:</p>",
@@ -387,6 +390,9 @@ PRIVACY_25 = (
     "        <p>If you sign up for our free email course, or ask to receive updates or new blog posts, we collect your "
     "email address and use it only to send what you asked for. Sign-ups are handled by our mailing-list provider (MailerLite), "
     "and every email includes a link to unsubscribe.</p>\n"
+    "        <p>When you sign up for free updates, on our updates page or by ticking a box on the contact form, we also keep the "
+    "topics you chose, and your role and name if you gave them, so we can send you what is relevant. We send a confirmation "
+    "email first, and nothing more until you click the link in it.</p>\n"
 )
 PRIVACY_25_ANCHOR = "and to the project-specific data handling addendum referenced there.</p>"
 

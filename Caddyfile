@@ -34,11 +34,11 @@
 	# A redirect, not a rewrite, so each page keeps one address and its relative asset paths work.
 	# The first rule keeps anything after a "?" (for example ?utm_source=...).
 	@shortquery {
-		path_regexp shortq ^/(about|book|contact|course|learn|privacy|work|workshop)/?$
+		path_regexp shortq ^/(about|book|contact|course|learn|privacy|updates|work|workshop)/?$
 		expression `{http.request.uri.query} != ""`
 	}
 	redir @shortquery /{re.shortq.1}.html?{http.request.uri.query}
-	@short path_regexp short ^/(about|book|contact|course|learn|privacy|work|workshop)/?$
+	@short path_regexp short ^/(about|book|contact|course|learn|privacy|updates|work|workshop)/?$
 	redir @short /{re.short.1}.html
 
 	# www goes to the bare domain. This only takes effect once www.paidiaconsulting.com has a DNS

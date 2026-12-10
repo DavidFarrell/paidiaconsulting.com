@@ -88,15 +88,20 @@ form.is-sent .form-next{max-width:52ch}
     <label><span>What are you trying to do? <span class="opt">(optional)</span>
 </span>
 <textarea name="message" data-label="Message" rows="3" placeholder="A line or two is plenty."></textarea></label>
-    <label class="check"><input type="checkbox" name="newsletter" value="yes please" data-label="Newsletter">Send me occasional updates: new courses, events and practical AI tips. Unsubscribe any time.</label>
+    <fieldset class="up-topics" style="border:0;margin:0;padding:0;display:grid;gap:2px;min-width:0">
+      <legend style="padding:0;margin-bottom:6px;font-weight:600">Free updates <span class="opt">(optional, unsubscribe any time)</span></legend>
+      <label class="check"><input type="checkbox" name="topic" value="everyday" data-label="Updates">Send me updates on Using AI in Your Everyday Work</label>
+      <label class="check"><input type="checkbox" name="topic" value="engineering" data-label="Updates">Send me updates on AI for Engineering and Product Teams</label>
+    </fieldset>
+    <label class="up-trap" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
     <button class="btn" type="submit" style="justify-self:start">Send enquiry</button>
-    <p class="note">We use these details only to reply to you. <a href="privacy.html">Privacy policy</a>.</p>
+    <p class="note">We use these details only to reply to you, and to send updates if you tick a box. <a href="privacy.html">Privacy policy</a>.</p>
     <p class="note form-msg" hidden>Your email app should now be open with your message ready to send.</p>
   </form>
 </div></div>
 </main>
 <footer class="site-footer"><div class="wrap">
-  <div class="foot-bottom"><span>© 2026 Paidia Consulting Ltd, London, UK. <a href="mailto:info@paidiaconsulting.com">info@paidiaconsulting.com</a></span><a href="privacy.html">Privacy</a></div>
+  <div class="foot-bottom"><span>© 2026 Paidia Consulting Ltd, London, UK. <a href="mailto:info@paidiaconsulting.com">info@paidiaconsulting.com</a></span><span style="display:inline-flex;flex-wrap:wrap;gap:8px 24px"><a href="updates.html">Free updates</a><a href="privacy.html">Privacy</a></span></div>
 </div></footer>
 <script src="assets/site.min.js"></script>
 <script id="case-prefill">
