@@ -76,7 +76,7 @@
     m.textContent = 'We will reply by email.';
     var t = form.getAttribute('data-topics');
     if (t === 'yes') {
-      m.appendChild(document.createTextNode(' To start your free updates, click the link in the email we have just sent you.'));
+      m.appendChild(document.createTextNode(' Please check your inbox to confirm your updates.'));
     } else if (t === 'failed') {
       m.appendChild(document.createTextNode(' Your sign-up for updates did not go through: please try again on '));
       var up = document.createElement('a'); up.href = 'updates.html'; up.textContent = 'our updates page';
