@@ -75,7 +75,6 @@ form.is-sent .form-next{max-width:52ch}
   <div style="display:grid;gap:18px;align-content:start">
     <h1 class="display" style="font-size:clamp(2.6rem,5.6vw,4.5rem);line-height:1.04">Stay in touch.</h1>
     <p class="lede">The next free lesson before anyone else, and one thing to try with AI at work. About every two weeks, on the topics you choose.</p>
-    <p class="ct-who">From Dr David Gérouville-Farrell and the Paidia team. Reply to any email and it reaches us.</p>
   </div>
   <form id="updates" class="up-form" data-mail data-subject="Free updates sign-up" aria-label="Sign up for free updates">
     <h2 class="ct-form-h">Free updates</h2>
@@ -85,15 +84,7 @@ form.is-sent .form-next{max-width:52ch}
       <label class="check"><input type="checkbox" name="topic" value="everyday" data-label="Topic">Using AI in Your Everyday Work</label>
       <label class="check"><input type="checkbox" name="topic" value="engineering" data-label="Topic">AI for Engineering and Product Teams</label>
     </fieldset>
-    <label><span>Your role <span class="opt">(optional)</span></span><select name="role" data-label="Role" autocomplete="organization-title">
-      <option value="">Choose one</option>
-      <option>Leader or manager</option>
-      <option>Individual contributor</option>
-      <option>Freelancer or consultant</option>
-      <option>Educator or trainer</option>
-      <option>Engineer or technical</option>
-      <option>Something else</option>
-    </select></label>
+    <label><span>Your role or job title <span class="opt">(optional)</span></span><input type="text" name="role" data-label="Role" maxlength="80" autocomplete="organization-title" placeholder="For example: practice manager, product lead"></label>
     <label class="up-trap" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
     <button class="btn" type="submit" style="justify-self:start">Keep me posted</button>
     <p class="note">We only use your email to send these updates. Unsubscribe any time. <a href="privacy.html">Privacy policy</a>.</p>
