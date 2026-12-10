@@ -64,7 +64,7 @@
     if (m) { m.setAttribute('tabindex', '-1'); m.focus(); }
   }
 
-  // Contact enquiries: a short thank-you by name and one line on what happens next (Nikki, 10 Dec
+  // Contact enquiries: a short thank-you by name and one line on what happens next (10 Dec
   // 2026: the earlier version, with the address echoed back, a spam-folder note and a link to the
   // lessons, was too much). A line about the confirmation email is added only if they ticked a topic.
   function thank(form) {
