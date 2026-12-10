@@ -343,6 +343,11 @@ COURSE_DESC_FIXED = 'content="AI, from zero to “I get it”: a free'
 # stayed that way). Menu labels never wrap on desktop; nothing else changes. Appended to the
 # stylesheet before the css step, so it is inlined like the rest.
 MENU_NOWRAP_CSS = "\n@media (min-width:901px){.site-header .nav a{white-space:nowrap}}\n"
+# Short pages on tall screens (the updates page, the "page not found" page) left the footer in the
+# middle of the window with empty page below it (Nikki, 10 Dec 2026). The page is a column at least
+# as tall as the window and main takes up any spare height, so the footer always sits at the bottom.
+# Pages taller than the window are unchanged.
+FOOTER_BOTTOM_CSS = "\nbody{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}main{flex:1 0 auto}\n"
 
 
 def step_fixes():
@@ -361,6 +366,10 @@ def step_fixes():
         with css.open("a") as f:
             f.write(MENU_NOWRAP_CSS)
         print("  desktop menu labels: no line breaks")
+    if "main{flex:1 0 auto}" not in css.read_text():
+        with css.open("a") as f:
+            f.write(FOOTER_BOTTOM_CSS)
+        print("  footer sits at the bottom of the window on short pages")
 
 
 # --- Step: privacy policy update (approved by David, 5 Nov 2026) ----------------
