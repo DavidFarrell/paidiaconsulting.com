@@ -1,0 +1,7 @@
+# paidiaconsulting.com
+# The talk decks under /presentations/ are kept out of search by a noindex header, not here:
+# a Disallow would stop search engines seeing that header.
+User-agent: *
+Allow: /
+
+Sitemap: https://paidiaconsulting.com/sitemap.xml
