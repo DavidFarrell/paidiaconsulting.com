@@ -131,12 +131,19 @@ because an automation only fires for people who join after it is switched on.
   `path_regexp` lines); any address that is not a page gets `404.html` with status 404 (`handle_errors`);
   `www.` redirects to the bare domain (needs a DNS record and a Railway custom domain to take effect);
   returns 404 for infrastructure paths (`/site-src/*`, `/Caddyfile`, `/start.sh`, `/railpack.json`, `/README.md`,
-  `/CLAUDE.md`, `/.gitignore`, `/server/*`). Add new non-public files to that 404 list. Assets aren't fingerprinted,
+  `/CLAUDE.md`, `/.gitignore`, `/server/*`). Add new non-public files to that 404 list. Also (11 Dec 2026):
+  security headers on every response; a `Link: rel="canonical"` header naming the one true address of each
+  public page (the `@page` list); `/index.html` redirects to `/`; `/book.html` redirects to the course page
+  for good and `/course.html` to Free updates until the email course opens (the pages stay in the build);
+  videos are cached like other assets. Assets aren't fingerprinted,
   so a changed CSS/JS file can take up to an hour to reach returning visitors.
 - **Retired, and staying retired**: `/files/` and `/msg/` (removed Oct 2026) and the password-protected
   client deck areas (removed Nov 2026). Don't bring them back on this site.
 - **Search Console**: verified by `google3aa5e6c347787cd4.html` (see README). After big content changes,
   request re-indexing there.
+- **`robots.txt` and `sitemap.xml`** (root, written by hand, not touched by the build): a new public page
+  goes in `sitemap.xml` and in the Caddyfile's `@page` list. Do not add a `Disallow` for `/presentations/`:
+  it would stop search engines seeing the `noindex` header those pages send.
 
 ## Testing a change before pushing
 

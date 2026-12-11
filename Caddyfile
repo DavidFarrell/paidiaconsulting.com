@@ -12,7 +12,7 @@
 	# while revalidating - so an in-place asset edit propagates within ~a day
 	# on its own, and a query bump (?v=N) forces it immediately.
 	@static {
-		path *.css *.js *.woff2 *.woff *.png *.webp *.svg *.ico *.jpg *.jpeg
+		path *.css *.js *.woff2 *.woff *.png *.webp *.svg *.ico *.jpg *.jpeg *.mp4 *.webm
 	}
 	header @static Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
 
@@ -21,6 +21,35 @@
 		path *.html /
 	}
 	header @html Cache-Control "public, max-age=300, must-revalidate"
+
+	# Security headers on every response.
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "SAMEORIGIN"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	}
+
+	# Search engines: the one true address of each page. The www. and /index.html forms are copies,
+	# and without this Google lists them separately with out-of-date text. A new public page goes
+	# in this list and in sitemap.xml.
+	@page path / /learn.html /workshop.html /work.html /about.html /contact.html /updates.html /latest-news.html /privacy.html
+	header @page Link "<https://paidiaconsulting.com{path}>; rel=\"canonical\""
+
+	# One address for the home page (anything after a "?" is kept).
+	@indexq {
+		path /index.html
+		expression `{http.request.uri.query} != ""`
+	}
+	redir @indexq /?{http.request.uri.query} permanent
+	redir /index.html / permanent
+
+	# Two retired pages. The old booking form goes to the course page for good (Maven takes bookings
+	# now). The email course is not open yet, so its page goes to Free updates for now: a temporary
+	# redirect, to remove when the course opens. Both pages stay in the build (optimise.py expects them).
+	redir /book.html /workshop.html permanent
+	redir /course.html /updates.html
 
 	# Presentations area: reachable only by link, never indexed.
 	header /presentations/* X-Robots-Tag "noindex, nofollow"
