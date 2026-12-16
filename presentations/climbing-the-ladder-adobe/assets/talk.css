@@ -335,3 +335,6 @@
 .ph-slide .cl-sum__ladder .cl-sum__rung::after { content: ''; position: absolute; left: 100%; top: 50%; width: calc(1290 * var(--u)); border-top: calc(2 * var(--u)) dashed var(--line); z-index: -1; }
 .ph-slide .cl-sum__ledes { display: grid; margin-top: calc(10 * var(--u)); }
 .ph-slide .cl-sum__ledes > * { grid-area: 1 / 1; transition: opacity .4s; }
+
+/* Script 37 (16 Dec): a bracketed aside under a pattern card, after its line. */
+.ph-slide .cl-pattern p.cl-pattern__aside { margin: 0; font-size: calc(24 * var(--u)); font-style: italic; color: var(--fox); }
