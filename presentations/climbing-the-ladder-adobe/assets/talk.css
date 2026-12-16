@@ -1,0 +1,340 @@
+/* What this talk needs beyond PaidiaHighlands (assets/paidia/, untouched) and the shared deck.css. Tokens only. */
+
+/* Cover: the title on two lines in the left 60%, the speaker line quieter than the question. */
+.ph-slide .cl-cover { max-width: calc(1240 * var(--u)); }
+.ph-slide .cl-cover-name { font-size: calc(30 * var(--u)); }
+.ph-slide .cl-todo { padding: calc(4 * var(--u)) calc(14 * var(--u)); border: calc(2 * var(--u)) dashed currentColor; border-radius: calc(10 * var(--u)); }
+
+/* The running title and its five tabs stay on one line. */
+.ph-slide .ph-slide__bar > span { white-space: nowrap; }
+.ph-slide .ph-slide__bar .ph-tabs { flex-wrap: nowrap; }
+
+/* Paidia Consulting: the fox beside the name, the two halves of the work, the client logos. */
+.ph-slide__main:has(> .cl-brand) { gap: calc(36 * var(--u)); }
+.cl-brand { display: flex; align-items: center; gap: calc(32 * var(--u)); }
+.cl-brand img { height: calc(112 * var(--u)); width: auto; }
+.cl-brand .ph-slide__lede { margin-top: calc(8 * var(--u)); }
+.ph-slide__main:has(> .cl-brand) .ph-card p { font-size: calc(26 * var(--u)); line-height: 1.4; }
+.ph-slide .cl-logos .ph-logos__row img { height: calc(56 * var(--u)); }
+
+/* Pictures in the right half of a split: an illustration fills it; a screenshot keeps its own shape. */
+.ph-slide .ph-slide__aside .ph-media { justify-items: start; }
+.ph-slide .ph-slide__aside .ph-media__frame > img { width: 100%; max-height: calc(720 * var(--u)); object-fit: contain; }
+.ph-slide .ph-slide__aside [data-wide-shot] .ph-media__frame > img { max-height: calc(560 * var(--u)); }
+.ph-slide .ph-slide__aside [data-tall] .ph-media__frame { width: auto; }
+.ph-slide .ph-slide__aside [data-tall] .ph-media__frame > img { width: auto; height: calc(700 * var(--u)); max-width: 100%; }
+.ph-slide .ph-slide__aside [data-diagram] .ph-media__frame { width: 100%; }
+.ph-slide .ph-slide__aside [data-diagram] .ph-media__frame > svg { max-height: calc(700 * var(--u)); }
+
+/* Two pictures side by side across a content slide. */
+.ph-slide .cl-pair { align-items: start; }
+.ph-slide .cl-pair .ph-media__frame { width: 100%; }
+.ph-slide .cl-pair .ph-media__frame > img { width: 100%; height: auto; max-height: calc(600 * var(--u)); object-fit: contain; }
+
+/* The march of progress: a band across the slide. */
+.ph-slide [data-band] .ph-media__frame { width: 100%; }
+.ph-slide [data-band] .ph-media__frame > img { width: 100%; max-height: none; }
+
+/* A smaller list when a slide has more to say (the lists the old deck set in its body size). */
+.ph-slide .cl-tight > li { padding: calc(12 * var(--u)) 0; font-size: calc(27 * var(--u)); }
+.ph-slide .cl-small > li { font-size: calc(26 * var(--u)); }
+.ph-slide .cl-body { font-size: calc(28 * var(--u)); }
+.ph-slide .cl-source { color: var(--text-muted); }
+
+/* The draft standards, as a card with its four numbered lines. */
+.ph-slide .cl-standards ol { display: grid; gap: calc(18 * var(--u)); margin: 0; padding: 0; list-style: none; }
+.ph-slide .cl-standards li { display: grid; grid-template-columns: calc(48 * var(--u)) minmax(0, 1fr); gap: calc(16 * var(--u)); align-items: baseline; font-size: calc(28 * var(--u)); line-height: 1.35; }
+.ph-slide .cl-standards li > b { display: grid; place-items: center; width: calc(44 * var(--u)); height: calc(44 * var(--u)); border-radius: var(--radius-chip); background: var(--lilac); font-size: calc(24 * var(--u)); }
+
+/* 200+ novels: three figures in glass. */
+.ph-slide .cl-stats .ph-stat__n { font-size: calc(136 * var(--u)); }
+.ph-slide .cl-stats .ph-stat__text { font-size: calc(30 * var(--u)); }
+
+/* Code and law: two cards stacked under the title. */
+.cl-cards { display: grid; gap: calc(24 * var(--u)); }
+.ph-slide .cl-cards .ph-card { padding: calc(32 * var(--u)) calc(36 * var(--u)); }
+
+/* Rodney and Showboat: two screenshots, one above the other. */
+.ph-slide .cl-gallery { display: grid; gap: calc(24 * var(--u)); }
+.ph-slide .cl-gallery .ph-media__frame > img { max-height: calc(320 * var(--u)); }
+
+/* The two GOSH decks: two covers side by side, each a link. */
+.ph-slide .cl-covers__row { justify-self: stretch; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(24 * var(--u)); }
+/* The covers are backgrounds, not <img>, so a click opens the deck instead of the zoom (as in the June deck). */
+.ph-slide .cl-cover-link { aspect-ratio: 1340 / 1700; width: 100%; background: var(--white) center / cover no-repeat; }
+.ph-slide .cl-cover-link--arch { background-image: url("../media/gosh-cover-architecture.png"); }
+.ph-slide .cl-cover-link--impl { background-image: url("../media/gosh-cover-implementation.png"); }
+
+/* Live demo chips are slide size. */
+.ph-slide .ph-media__frame > .ph-chip { position: absolute; z-index: 1; font-size: calc(24 * var(--u)); padding: calc(6 * var(--u)) calc(16 * var(--u)); }
+
+/* Close: the question in the left half, the QR code on the right. */
+.ph-slide--close .ph-slide__heading, .ph-slide--dusk .ph-slide__col .ph-slide__heading { color: var(--white); font-size: calc(36 * var(--u)); margin-top: calc(40 * var(--u)); }
+.ph-slide--dusk .ph-slide__col .ph-slide__statement { color: var(--white); }
+.ph-slide--dusk.ph-slide--split .ph-slide__aside { justify-items: center; }
+
+/* No last word alone on a line. */
+.ph-slide li, .ph-slide p, .ph-slide blockquote { text-wrap: pretty; }
+
+/* Slide 3, the ladder with a picture beside each rung: the picture side gets more of the slide. */
+.ph-slide--split .ph-slide__main:has([data-ladder]) { grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); }
+.ph-slide .ph-slide__aside [data-ladder] .ph-media__frame > svg { max-height: calc(760 * var(--u)); }
+
+/* The slop cannon (slide 9b): the interactive game from the factory talk, in an iframe. */
+.cl-cannon { position: relative; line-height: 0; }
+
+/* Slide 6: the Z-L pair a little shorter, so Volkov's quote and the question fit under it. */
+.ph-slide .cl-pair--short .ph-media__frame > img { max-height: calc(430 * var(--u)); }
+
+/* Slide 3: where the ladder comes from, a quiet line under the lede. */
+.ph-slide .cl-hayakawa { margin-top: calc(32 * var(--u)); }
+
+/* Slide 7 (David, 15 Dec): the statement on one line. */
+.ph-slide--dusk .ph-slide__main > .ph-slide__statement.cl-one-line { max-width: none; white-space: nowrap; }
+
+/* Slide 22 (David, 15 Dec): the opening mark hangs just left of "If", and a matching closing mark ends the quote. */
+.ph-slide .ph-panel__quote.cl-hang::before { position: absolute; left: calc(-46 * var(--u)); top: calc(6 * var(--u)); margin: 0; height: auto; }
+.ph-slide .ph-panel__quote .cl-qclose { display: inline-block; margin-left: calc(2 * var(--u)); font-size: calc(100 * var(--u)); font-weight: 800; line-height: 0; vertical-align: calc(-36 * var(--u)); color: var(--fox); }
+
+/* ---- 15 Dec rebuild to the talk script ---- */
+.ph-slide .ph-dg-end { text-anchor: end; }
+
+/* Script 30 and 31: the four ways to cope, two columns of two. The own-agents version dims the left. */
+.cl-cope { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(40 * var(--u)); }
+.cl-cope__col { display: grid; gap: calc(20 * var(--u)); align-content: start; }
+.ph-slide .cl-cope__head { margin: 0; font-size: calc(26 * var(--u)); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.ph-slide .cl-cope .ph-glass { padding: calc(26 * var(--u)) calc(32 * var(--u)); gap: calc(8 * var(--u)); }
+.ph-slide .cl-cope .ph-glass__title { font-size: calc(36 * var(--u)); }
+.ph-slide .cl-cope .ph-glass__text { font-size: calc(27 * var(--u)); line-height: 1.35; }
+.ph-slide .cl-cope .ph-glass.is-dim { opacity: .55; }
+.ph-slide .cl-cope-lede { margin-top: calc(28 * var(--u)); }
+
+/* Script 29: the 7% in the left column. */
+.ph-slide .cl-stat-inline .ph-stat__n { font-size: calc(120 * var(--u)); line-height: 1; }
+.ph-slide .cl-stat-inline .ph-stat__text { font-size: calc(30 * var(--u)); }
+
+/* Script 34: two quotes, one under the other. */
+.ph-slide .cl-quote-2 { margin-top: calc(28 * var(--u)); }
+
+/* Script 41: the check sheet, drawn. */
+.ph-slide .cl-check { gap: calc(14 * var(--u)); padding: calc(32 * var(--u)); }
+.cl-check__row { display: grid; grid-template-columns: calc(44 * var(--u)) calc(76 * var(--u)) minmax(0, 1fr) auto; gap: calc(16 * var(--u)); align-items: center; padding: calc(14 * var(--u)) calc(16 * var(--u)); border-radius: calc(14 * var(--u)); background: var(--lilac-soft); }
+.cl-check__row--differ { outline: calc(3 * var(--u)) solid var(--fox); background: var(--white); }
+.cl-check__play { display: grid; place-items: center; width: calc(40 * var(--u)); height: calc(40 * var(--u)); border-radius: 50%; background: var(--navy); color: var(--white); font-size: calc(16 * var(--u)); }
+.ph-slide .cl-check__t { font-size: calc(22 * var(--u)); color: var(--text-muted); }
+.ph-slide .cl-check__text p { margin: 0; font-size: calc(22 * var(--u)); line-height: 1.35; }
+.ph-slide .cl-check__text i { display: inline-block; width: calc(28 * var(--u)); font-style: normal; font-weight: 700; color: var(--text-muted); }
+.ph-slide .cl-check__flag { padding: calc(4 * var(--u)) calc(14 * var(--u)); border-radius: calc(999 * var(--u)); background: var(--fox); color: var(--white); font-size: calc(20 * var(--u)); }
+.ph-slide .cl-check__ok { font-size: calc(18 * var(--u)); color: var(--text-muted); }
+.ph-slide .cl-check__foot { margin: calc(6 * var(--u)) 0 0; font-size: calc(22 * var(--u)); color: var(--text-muted); }
+
+/* Script 44: the four patterns as cards, like a hand of game cards. */
+.cl-patterns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(28 * var(--u)); }
+.ph-slide .cl-pattern { min-height: calc(420 * var(--u)); padding: calc(36 * var(--u)) calc(30 * var(--u)); border-width: calc(3 * var(--u)); border-color: var(--navy); align-content: start; gap: calc(18 * var(--u)); }
+.ph-slide .cl-pattern__n { display: grid; place-items: center; width: calc(72 * var(--u)); height: calc(72 * var(--u)); border-radius: 50%; background: var(--fox); color: var(--white); font-size: calc(40 * var(--u)); }
+.ph-slide .cl-pattern .ph-slide__heading { font-size: calc(36 * var(--u)); line-height: 1.15; }
+.ph-slide .cl-pattern p { font-size: calc(26 * var(--u)); line-height: 1.35; color: var(--text-muted); margin: auto 0 0; }
+
+/* Script 52b: the selection tool and layers, with a drawn icon each. */
+.cl-icon { width: 100%; height: calc(200 * var(--u)); }
+.cl-icon__bg { fill: var(--lilac-soft); stroke: var(--lilac-faint); stroke-width: 2; }
+.cl-icon__on { fill: var(--lilac); stroke: var(--navy); stroke-width: 3; }
+.cl-icon__fill { fill: var(--navy); }
+.cl-icon__fill2 { fill: var(--fox); }
+.cl-icon__line { stroke: var(--navy); stroke-width: 4; stroke-linecap: round; }
+.cl-icon__ants { fill: none; stroke: var(--fox); stroke-width: 4; stroke-dasharray: 10 7; }
+.ph-slide .cl-sl .ph-card p { font-size: calc(28 * var(--u)); line-height: 1.4; }
+
+/* Script 53: three pictures in a row. */
+.ph-slide .cl-trio .ph-media__frame { width: 100%; }
+.ph-slide .cl-trio .ph-media__frame > img { width: 100%; height: calc(420 * var(--u)); object-fit: cover; object-position: center; }
+
+/* Script 53b: a still and a video side by side. */
+.ph-slide .cl-pair video { width: 100%; height: auto; max-height: calc(470 * var(--u)); display: block; }
+.ph-slide .cl-pair .ph-media__frame > img { max-height: calc(470 * var(--u)); }
+
+/* Script 56: the name under the questions. */
+.ph-slide--close .cl-close-name { font-size: calc(30 * var(--u)); opacity: .85; }
+
+/* ---- 15 Dec, feedback on the run-through ---- */
+/* Script 31: the spine. Mario's fix in each box, yours under it, a spotlight on the box nobody has filled. */
+.ph-slide .cl-spine__mario { margin: 0; font-size: calc(24 * var(--u)); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--fox); }
+.ph-slide .cl-cope .ph-glass.is-spot { outline: calc(5 * var(--u)) solid var(--fox); background: var(--white); box-shadow: 0 0 0 calc(14 * var(--u)) rgba(221, 99, 39, .14); }
+
+/* Script 31b: before, during, after. */
+.cl-ba { display: grid; grid-template-columns: minmax(0, 1fr) calc(300 * var(--u)) minmax(0, 1fr); gap: calc(28 * var(--u)); align-items: stretch; }
+.ph-slide .cl-ba__card { padding: calc(32 * var(--u)) calc(36 * var(--u)); }
+.ph-slide .cl-ba__sub { margin: 0 0 calc(12 * var(--u)); font-size: calc(26 * var(--u)); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fox); }
+.ph-slide .cl-ba__card ul { margin: 0; padding-left: 1.1em; display: grid; gap: calc(10 * var(--u)); font-size: calc(28 * var(--u)); line-height: 1.35; }
+.cl-ba__gap { display: grid; align-content: center; gap: calc(10 * var(--u)); padding: calc(24 * var(--u)); border: calc(4 * var(--u)) dashed var(--heather); border-radius: calc(19 * var(--u)); text-align: center; }
+.ph-slide .cl-ba__gap b { font-size: calc(30 * var(--u)); color: var(--navy); }
+.ph-slide .cl-ba__gap span { font-size: calc(26 * var(--u)); color: var(--text-muted); line-height: 1.3; }
+
+/* The 'you are here' map on the pattern slides, top right under the bar. */
+.cl-mini { position: absolute; top: calc(128 * var(--u)); right: calc(48 * var(--u)); display: flex; align-items: center; gap: calc(14 * var(--u)); z-index: 2; }
+.cl-mini__grid { display: grid; grid-template-columns: repeat(2, calc(26 * var(--u))); gap: calc(5 * var(--u)); }
+.cl-mini__grid i { display: block; height: calc(26 * var(--u)); border-radius: calc(5 * var(--u)); background: var(--lilac); }
+.cl-mini__grid i.on { background: var(--fox); }
+.ph-slide .cl-mini__t { font-size: calc(24 * var(--u)); line-height: 1.15; font-weight: 600; color: var(--text-muted); }
+
+/* Two clips side by side, sized so captions and a line of text fit beneath. */
+.ph-slide .cl-pair--clips video { max-height: calc(500 * var(--u)); margin: 0 auto; }
+.ph-slide .cl-pair--clips .ph-media__frame > img { max-height: calc(500 * var(--u)); }
+.ph-slide .cl-quote-line { margin-top: calc(22 * var(--u)); font-style: italic; }
+
+/* Script 53b: the labels that build over the Firefly still. */
+.cl-flare__a { display: grid; gap: calc(12 * var(--u)); align-content: start; }
+.ph-slide .cl-flare__tag { margin: 0; padding: calc(10 * var(--u)) calc(20 * var(--u)); border-radius: calc(12 * var(--u)); font-size: calc(28 * var(--u)); font-weight: 600; }
+.ph-slide .cl-flare__tag--pos { background: var(--lilac); color: var(--navy); }
+.ph-slide .cl-flare__tag--gen { background: var(--fox); color: var(--white); }
+
+/* Click a looping clip to see it full screen (assets/talk-media.js). */
+.ph-slide video[data-autoplay] { cursor: zoom-in; }
+.tm-lightbox { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: rgba(16, 22, 56, .92); cursor: zoom-out; }
+.tm-lightbox video { max-width: 94vw; max-height: 92vh; border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+
+/* 15 Dec: headings are just headings, no blue word in each one (David). */
+.ph-slide__title em, .ph-slide__statement em, .ph-slide__display em { color: inherit; }
+
+/* Script 30 and 31: the same box sizes and places on both, so nothing moves when you press forward. */
+.ph-slide .cl-cope .ph-glass { height: calc(222 * var(--u)); box-sizing: border-box; align-content: start; }
+.ph-slide .cl-cope-lede { min-height: calc(2 * 1.35em); }
+/* Script 34: Lucas's meme, a tall loop. */
+.ph-slide .cl-meme video { width: auto; max-width: 100%; max-height: calc(640 * var(--u)); margin: 0 auto; display: block; }
+
+/* The pattern tracker, top right of each pattern slide (replaces the mini 2x2, 15 Dec). */
+.ph-slide .cl-track { position: absolute; top: calc(118 * var(--u)); right: calc(48 * var(--u)); z-index: 2; display: flex; gap: calc(8 * var(--u)); margin: 0; padding: 0; list-style: none; }
+.ph-slide .cl-track li { display: flex; align-items: center; gap: calc(8 * var(--u)); padding: calc(6 * var(--u)) calc(14 * var(--u)) calc(6 * var(--u)) calc(6 * var(--u));
+  border-radius: 999px; background: var(--lilac); color: var(--text-muted); font-size: calc(24 * var(--u)); font-weight: 600; line-height: 1; opacity: .8; }
+.ph-slide .cl-track li b { display: grid; place-items: center; width: calc(30 * var(--u)); height: calc(30 * var(--u)); border-radius: 50%; background: rgba(255,255,255,.7); font-size: calc(24 * var(--u)); }
+.ph-slide .cl-track li.on { background: var(--fox); color: #fff; opacity: 1; }
+.ph-slide .cl-track li.on b { background: rgba(255,255,255,.25); color: #fff; }
+
+/* Script 42: Maggie's retry options, explained as three rows of 60 dots. */
+.ph-slide .cl-retry { display: grid; gap: calc(14 * var(--u)); margin-top: calc(18 * var(--u)); }
+.ph-slide .cl-retry__row { display: flex; gap: calc(16 * var(--u)); align-items: flex-start; padding: calc(14 * var(--u)) calc(18 * var(--u)); border-radius: calc(14 * var(--u)); background: rgba(255,255,255,.75); }
+.ph-slide .cl-retry__row.is-b { box-shadow: 0 0 0 calc(3 * var(--u)) var(--fox); }
+.ph-slide .cl-retry__k { flex: none; display: grid; place-items: center; width: calc(44 * var(--u)); height: calc(44 * var(--u)); border-radius: 50%; background: var(--ink, #1b2150); color: #fff; font-size: calc(26 * var(--u)); }
+.ph-slide .cl-retry__body { display: grid; gap: calc(8 * var(--u)); }
+.ph-slide .cl-retry__name { margin: 0; font-size: calc(26 * var(--u)); font-weight: 700; line-height: 1.2; }
+.ph-slide .cl-retry__name code { display: block; margin-top: calc(4 * var(--u)); font-size: calc(24 * var(--u)); font-weight: 400; color: var(--text-muted); }
+.ph-slide .cl-retry__dots { display: flex; flex-wrap: wrap; gap: calc(4 * var(--u)); max-width: calc(30 * 17 * var(--u)); }
+.ph-slide .cl-retry i { display: inline-block; width: calc(13 * var(--u)); height: calc(13 * var(--u)); border-radius: 50%; }
+.ph-slide .cl-retry i.g { background: #1f9d6b; } .ph-slide .cl-retry i.a { background: #e3a21a; } .ph-slide .cl-retry i.r { background: #d43c2f; }
+.ph-slide .cl-retry i.h { background: transparent; box-shadow: inset 0 0 0 calc(2 * var(--u)) #b9bccb; }
+.ph-slide .cl-retry__v { margin: 0; font-size: calc(24 * var(--u)); line-height: 1.3; }
+.ph-slide .cl-retry__key { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: calc(8 * var(--u)) calc(10 * var(--u)); font-size: calc(24 * var(--u)); color: var(--text-muted); }
+.ph-slide .cl-retry__key i { margin-left: calc(10 * var(--u)); }
+.ph-slide .cl-retry__punch { margin-top: calc(24 * var(--u)); font-weight: 600; }
+.ph-slide .cl-retry { gap: calc(10 * var(--u)); margin-top: calc(10 * var(--u)); }
+.ph-slide .cl-retry__row { padding: calc(10 * var(--u)) calc(16 * var(--u)); }
+.ph-slide .cl-retry__body { gap: calc(5 * var(--u)); }
+.ph-slide .cl-retry__dots { flex-wrap: nowrap; gap: calc(3 * var(--u)); max-width: none; }
+.ph-slide .cl-retry__dots i { width: calc(10 * var(--u)); height: calc(10 * var(--u)); }
+.ph-slide .cl-retry__key { margin-top: calc(18 * var(--u)); gap: calc(6 * var(--u)) calc(22 * var(--u)); }
+.ph-slide .cl-retry__key span { display: inline-flex; align-items: center; gap: calc(8 * var(--u)); }
+.ph-slide .cl-retry__key i { margin-left: 0; }
+.ph-slide .cl-retry__punch { margin-top: calc(14 * var(--u)); }
+.ph-slide .cl-retry-media { padding-top: calc(70 * var(--u)); }
+.ph-slide .cl-retry-media video { max-height: calc(440 * var(--u)); width: auto; max-width: 100%; }
+.ph-slide .cl-retry__punch { font-size: calc(32 * var(--u)); }
+
+/* Script 31c: the factory diagram left, the friction list right (David, 15 Dec). */
+.ph-slide .cl-friction .ph-slide__col { display: grid; align-content: center; gap: calc(26 * var(--u)); }
+.ph-slide .cl-fr { display: grid; gap: calc(8 * var(--u)); }
+.ph-slide .cl-fr__h { margin: calc(10 * var(--u)) 0 0; font-size: calc(24 * var(--u)); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--fox); }
+.ph-slide .cl-fr__list { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(8 * var(--u)); }
+.ph-slide .cl-fr__list li { display: flex; gap: calc(14 * var(--u)); align-items: flex-start; font-size: calc(26 * var(--u)); line-height: 1.3; }
+.ph-slide .cl-fr__list b { flex: none; display: grid; place-items: center; width: calc(36 * var(--u)); height: calc(36 * var(--u)); border-radius: 50%; background: var(--navy); color: #fff; font-size: calc(22 * var(--u)); }
+.ph-slide .cl-fr__foot { margin: calc(14 * var(--u)) 0 0; font-size: calc(28 * var(--u)); font-weight: 600; }
+
+/* Script 31d: the middle box says what steers it now. */
+.ph-slide .cl-ba__gap span + span { color: var(--navy); font-weight: 600; }
+
+/* Script 42b: the quote on one line, her name below. */
+.ph-slide p.cl-quote-line { font-size: calc(30 * var(--u)); line-height: 1.3; max-width: none; }
+.ph-slide p.cl-quote-line span { display: block; margin-top: calc(6 * var(--u)); font-style: normal; font-weight: 700; }
+.ph-slide .cl-fr__list b { font-size: calc(24 * var(--u)); width: calc(38 * var(--u)); height: calc(38 * var(--u)); }
+/* The flare slide sat on the bar: a little less height for the two pictures. */
+.ph-slide .cl-flare img, .ph-slide .cl-flare video { max-height: calc(400 * var(--u)); object-fit: contain; }
+.ph-slide .cl-flare .ph-media img, .ph-slide .cl-flare .ph-media video { max-height: calc(400 * var(--u)) !important; width: auto !important; max-width: 100%; margin: 0 auto; display: block; }
+
+/* Script 37a: back to the redesign box. The other three boxes step back. */
+.ph-slide .cl-cope--focus .ph-glass:not(.is-spot) { opacity: .35; }
+/* Script 46: the Suno library beside the diagram. */
+.ph-slide .cl-suno { align-items: center; }
+.ph-slide .cl-suno .ph-media__frame > img, .ph-slide .cl-suno svg { max-height: calc(470 * var(--u)); width: 100%; }
+
+/* Script 2 (16 Dec): the 2017 photo with Dave, one click in, over the whole slide with a heavy shadow. */
+.ph-slide .cl-photo-over { position: absolute; inset: 0; display: grid; place-items: center; z-index: 20; background: rgba(16, 22, 56, .35); }
+.ph-slide .cl-photo-over figure { margin: 0; padding: calc(18 * var(--u)) calc(18 * var(--u)) calc(14 * var(--u)); background: var(--white, #fff); border-radius: calc(14 * var(--u));
+  box-shadow: 0 calc(40 * var(--u)) calc(120 * var(--u)) rgba(10, 14, 40, .65), 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(10, 14, 40, .45); transform: rotate(-1.5deg); }
+.ph-slide .cl-photo-over img { display: block; width: calc(1180 * var(--u)); height: auto; border-radius: calc(8 * var(--u)); }
+.ph-slide .cl-photo-over figcaption { margin-top: calc(12 * var(--u)); text-align: center; font-size: calc(28 * var(--u)); font-weight: 600; color: var(--navy, #101638); }
+
+/* Script 37 (16 Dec): the source for "a pattern language", as a footnote. */
+.ph-slide .cl-chapter-note { margin: calc(40 * var(--u)) 0 0; max-width: calc(1500 * var(--u)); font-size: calc(24 * var(--u)); opacity: .85; }
+.ph-slide sup { font-size: .75em; line-height: 0; }
+
+/* Script 33 (practice run, 16 Dec): the factory, level at first; one click lifts the friction boxes and brings the list in. */
+.cl-fo .ov-n { transition: opacity .45s; }
+.cl-fo .ov-n rect { transition: fill .45s, stroke .45s; }
+.cl-fo .ov-n text { transition: fill .45s; }
+.cl-fo .ov-badge circle { fill: var(--navy); }
+.cl-fo .ov-badge text { fill: var(--white); font-size: 31px; }
+.cl-fo:has(.fo-st:not(.rz-step-hidden)) .ov-n:not(.s2) { opacity: .28; }
+.cl-fo:has(.fo-st:not(.rz-step-hidden)) .ov-n.s2 > rect { fill: var(--apricot); stroke: var(--navy); stroke-width: 2; }
+.cl-fo:has(.fo-st:not(.rz-step-hidden)) .ov-n.fo-merge > rect { fill: var(--action); stroke: none; }
+.cl-fo:has(.fo-st:not(.rz-step-hidden)) .ov-n.fo-merge text { fill: var(--white); }
+.ph-slide .cl-friction .ph-media__frame { padding: calc(24 * var(--u)); }
+.ph-slide .cl-friction .ph-media__frame > svg { width: 100%; height: auto; }
+.ph-slide .cl-fr-wrap { transition: opacity .5s, transform .5s; }
+.ph-slide .cl-fr-wrap.rz-step-hidden { transform: translateX(calc(40 * var(--u))); }
+
+/* Script 55 (practice run, 16 Dec): the recap. The patterns slide into the four strategies, then onto the ladder. */
+.ph-slide .cl-sum { position: relative; width: calc(1720 * var(--u)); height: calc(590 * var(--u)); }
+.ph-slide .cl-sum > i { position: absolute; width: 0; height: 0; }
+.ph-slide .cl-sum__chip { --x: var(--x0); --y: var(--y0); position: absolute; z-index: 3; box-sizing: border-box;
+  left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(390 * var(--u)); height: calc(62 * var(--u));
+  display: flex; align-items: center; gap: calc(12 * var(--u)); padding: 0 calc(18 * var(--u));
+  background: var(--white); border: calc(2 * var(--u)) solid var(--line); border-radius: calc(14 * var(--u));
+  font-size: calc(26 * var(--u)); font-weight: 600; line-height: 1.15; color: var(--navy);
+  transition: left .8s cubic-bezier(.6, 0, .25, 1), top .8s cubic-bezier(.6, 0, .25, 1), width .8s cubic-bezier(.6, 0, .25, 1), height .8s cubic-bezier(.6, 0, .25, 1), padding .8s, opacity .5s .3s, border-color .5s; }
+.ph-slide .cl-sum__chip.is-pat { border-color: var(--fox); background: #fff4ec; }
+.ph-slide .cl-sum__n { flex: none; display: grid; place-items: center; width: calc(40 * var(--u)); height: calc(40 * var(--u)); border-radius: 50%; background: var(--fox); color: var(--white); font-size: calc(24 * var(--u)); transition: width .8s, height .8s, font-size .8s; }
+.ph-slide .cl-sum__long, .ph-slide .cl-sum__desc { display: none; }
+/* State 0: the pattern cards, big */
+.ph-slide .cl-sum__chip.is-pat { width: calc(400 * var(--u)); height: calc(420 * var(--u)); flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: calc(18 * var(--u)); padding: calc(36 * var(--u)) calc(30 * var(--u)); border-width: calc(3 * var(--u)); border-color: var(--navy); background: var(--white); }
+.ph-slide .cl-sum__chip.is-pat .cl-sum__n { width: calc(72 * var(--u)); height: calc(72 * var(--u)); font-size: calc(40 * var(--u)); }
+.ph-slide .cl-sum__chip.is-pat .cl-sum__long { display: block; font-size: calc(36 * var(--u)); font-weight: 800; }
+.ph-slide .cl-sum__chip.is-pat .cl-sum__desc { display: block; margin-top: auto; font-size: calc(26 * var(--u)); font-weight: 400; line-height: 1.35; color: var(--text-muted); }
+.ph-slide .cl-sum__chip.is-pat .cl-sum__short { display: none; }
+.ph-slide .cl-sum__chip.is-late { opacity: 0; }
+/* States 1 and 2: every idea is a small chip */
+.cl-sum:has(.cl-sum__m1:not(.rz-step-hidden)) .cl-sum__chip { --x: var(--x1); --y: var(--y1); }
+.cl-sum:has(.cl-sum__m2:not(.rz-step-hidden)) .cl-sum__chip { --x: var(--x2); --y: var(--y2); }
+.ph-slide .cl-sum:has(.cl-sum__m1:not(.rz-step-hidden)) .cl-sum__chip.is-late { opacity: 1; }
+.ph-slide .cl-sum:has(.cl-sum__m1:not(.rz-step-hidden)) .cl-sum__chip.is-pat { width: calc(390 * var(--u)); height: calc(62 * var(--u)); flex-direction: row; align-items: center; gap: calc(12 * var(--u)); padding: 0 calc(18 * var(--u)); border-width: calc(2 * var(--u)); border-color: var(--fox); background: #fff4ec; }
+.ph-slide .cl-sum:has(.cl-sum__m1:not(.rz-step-hidden)) .cl-sum__chip.is-pat .cl-sum__n { width: calc(40 * var(--u)); height: calc(40 * var(--u)); font-size: calc(24 * var(--u)); }
+.ph-slide .cl-sum:has(.cl-sum__m1:not(.rz-step-hidden)) .cl-sum__chip.is-pat :is(.cl-sum__long, .cl-sum__desc) { display: none; }
+.ph-slide .cl-sum:has(.cl-sum__m1:not(.rz-step-hidden)) .cl-sum__chip.is-pat .cl-sum__short { display: block; }
+/* The four strategies */
+.ph-slide .cl-sum__grid, .ph-slide .cl-sum__ladder { position: absolute; inset: 0; transition: opacity .5s; }
+.ph-slide .cl-sum__head { position: absolute; top: 0; margin: 0; font-size: calc(24 * var(--u)); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.ph-slide .cl-sum__box { position: absolute; width: calc(840 * var(--u)); height: calc(260 * var(--u)); box-sizing: border-box; padding: calc(18 * var(--u)) calc(22 * var(--u)); border-radius: calc(20 * var(--u)); background: rgba(255, 255, 255, .55); border: calc(2 * var(--u)) solid var(--line); }
+.ph-slide .cl-sum__box.is-spot { outline: calc(5 * var(--u)) solid var(--fox); background: var(--white); }
+.ph-slide .cl-sum__boxh { margin: 0; font-size: calc(32 * var(--u)); font-weight: 800; color: var(--navy); }
+/* The ladder */
+.ph-slide .cl-sum__rung { position: absolute; left: calc(60 * var(--u)); width: calc(330 * var(--u)); height: calc(104 * var(--u)); box-sizing: border-box; display: grid; align-content: center; padding: 0 calc(22 * var(--u)); border-radius: calc(16 * var(--u)); background: var(--lilac-soft); border: calc(2 * var(--u)) solid var(--line); }
+.ph-slide .cl-sum__rung.is-bessie { background: var(--apricot); }
+.ph-slide .cl-sum__rung b { font-size: calc(34 * var(--u)); font-weight: 800; color: var(--navy); }
+.ph-slide .cl-sum__rung span { font-size: calc(24 * var(--u)); color: var(--text-muted); }
+.ph-slide .cl-sum__rail { position: absolute; left: calc(18 * var(--u)); top: calc(20 * var(--u)); bottom: calc(20 * var(--u)); width: calc(4 * var(--u)); background: var(--navy); border-radius: 2px; }
+.ph-slide .cl-sum__rail::before { content: ''; position: absolute; top: calc(-14 * var(--u)); left: calc(-10 * var(--u)); border: calc(12 * var(--u)) solid transparent; border-bottom: calc(16 * var(--u)) solid var(--navy); border-top: 0; }
+.ph-slide .cl-sum__up { display: none; }
+.ph-slide .cl-sum__ladder .cl-sum__rung::after { content: ''; position: absolute; left: 100%; top: 50%; width: calc(1290 * var(--u)); border-top: calc(2 * var(--u)) dashed var(--line); z-index: -1; }
+.ph-slide .cl-sum__ledes { display: grid; margin-top: calc(10 * var(--u)); }
+.ph-slide .cl-sum__ledes > * { grid-area: 1 / 1; transition: opacity .4s; }
+
+/* Script 37 (16 Dec): a bracketed aside under a pattern card, after its line. */
+.ph-slide .cl-pattern p.cl-pattern__aside { margin: 0; font-size: calc(24 * var(--u)); font-style: italic; color: var(--fox); }
