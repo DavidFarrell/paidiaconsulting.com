@@ -3631,6 +3631,10 @@ html body .hq-card, html body figure.quote { border-radius: 16px !important; }
 html body mark { background: linear-gradient(transparent 55%, var(--d4-wash) 55%) !important; color: inherit; }
 
 
+html body .mv-perks { border-left: 0 !important; padding-left: 0 !important; }
+html body .mv-learn h3::before { content: counter(mvl) !important; }
+
+
 
 html body.home { --d4-sky: #d6e0fc; --d4-sun: #ffbb78; }
 
