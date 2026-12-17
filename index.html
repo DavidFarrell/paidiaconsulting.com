@@ -227,6 +227,15 @@ html body #faq .faq > details > p:last-child { padding-bottom:24px !important; }
 @media (min-width: 721px) {
   html body #faq.section.sage { padding-bottom:168px !important; }
   html body #faq.section.sage::after { height:132px; } }
+html body[data-page="learn"] section#offers { background:var(--d4-mist) !important; background-image:none !important; }
+html body[data-page="learn"] section#offers::before, html body[data-page="learn"] section#offers::after { display:none !important; }
+html body[data-page="workshop"] section#included { background:var(--d4-soft) !important; background-image:none !important; }
+html body[data-page="workshop"] section#included::before, html body[data-page="workshop"] section#included::after { display:none !important; }
+html body[data-page="workshop"] section#learn, html body[data-page="workshop"] section#faq { background:var(--d4-mist) !important; background-image:none !important; }
+html body[data-page="workshop"] section#learn::before, html body[data-page="workshop"] section#learn::after { display:none !important; }
+@media (min-width: 901px) {
+  html body[data-page="learn"] section#offers .ldr-grid.is-open .ldr-box { column-gap:14px !important; padding-right:16px !important; }
+  html body[data-page="learn"] section#offers .ldr-grid.is-open .ldr-box::after { width:28px; height:28px; font-size:18px; } }
 
 
 
@@ -383,6 +392,20 @@ html body.home[data-page] main a.tlink > span[aria-hidden], html body.home[data-
   html body.home[data-page] section#work .cs-card::before, html body.home[data-page] section#work .cs-grid > li + li .cs-card::before { top:2px; left:0; }
   html body.home[data-page] section#work .cs-fig { font-size:var(--d4-fs-stat) !important; margin-top:12px !important; } }
 @media (forced-colors: active) { html body.home[data-page] section#work::after, html body.home[data-page] section#work .cs-grid::before { display:none !important; } }
+
+
+@media (min-width: 901px) {
+ html body.home[data-page] section#what > .wrap { display:grid !important; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); grid-template-rows:auto 1fr; column-gap:72px; align-items:start; }
+ html body.home[data-page] section#what .sec-head { grid-column:1; grid-row:1; margin-bottom:0 !important; }
+ html body.home[data-page] section#what .wd-foot { grid-column:1; grid-row:2; align-self:start; margin-top:24px !important; }
+ html body.home[data-page] section#what ol.wd { grid-column:2; grid-row:1 / span 2; display:grid !important; grid-template-columns:minmax(0, 1fr) !important; grid-auto-rows:auto !important; align-content:start !important; gap:0 !important; margin:0 !important; }
+ html body.home[data-page] section#what ol.wd > li { display:grid !important; grid-template-columns:56px 36px minmax(0, 1fr); grid-template-rows:auto auto !important; column-gap:16px; align-items:start; padding:26px 0 !important; border-top:1px solid color-mix(in srgb, var(--d4-violet) 20%, var(--d4-soft)) !important; }
+ html body.home[data-page] section#what ol.wd > li:first-child { border-top:2px solid var(--d4-navy) !important; }
+ html body.home[data-page] section#what ol.wd > li::before, html body.home[data-page] section#what ol.wd > li::after { display:none !important; content:none !important; }
+ html body.home[data-page] section#what ol.wd > li > .wd-mark { grid-column:1; grid-row:1 / span 2; margin:0 !important; width:56px !important; height:56px !important; }
+ html body.home[data-page] section#what ol.wd > li > .wd-n { grid-column:2; grid-row:1; }
+ html body.home[data-page] section#what ol.wd > li > h3 { grid-column:3; grid-row:1; margin:0 !important; }
+ html body.home[data-page] section#what ol.wd > li > p { grid-column:3; grid-row:2; margin:6px 0 0 !important; max-width:56ch; } }
 
 
 
