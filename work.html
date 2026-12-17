@@ -242,6 +242,30 @@ html body #faq .faq > details > p:last-child { padding-bottom:24px !important; }
 @media (min-width: 721px) {
   html body #faq.section.sage { padding-bottom:168px !important; }
   html body #faq.section.sage::after { height:132px; } }
+html body[data-page="learn"] section#offers { background:var(--d4-mist) !important; background-image:none !important; }
+html body[data-page="learn"] section#offers::before, html body[data-page="learn"] section#offers::after { display:none !important; }
+html body[data-page="workshop"] section#included { background:var(--d4-soft) !important; background-image:none !important; }
+html body[data-page="workshop"] section#included::before, html body[data-page="workshop"] section#included::after { display:none !important; }
+html body[data-page="workshop"] section#learn, html body[data-page="workshop"] section#faq { background:var(--d4-mist) !important; background-image:none !important; }
+html body[data-page="workshop"] section#learn::before, html body[data-page="workshop"] section#learn::after { display:none !important; }
+
+
+html body[data-page="work"] nav.cs-overview { position:relative; isolation:isolate; overflow:hidden; background:var(--d4-night) !important;
+  background-image:radial-gradient(70% 90% at 80% -10%, rgb(86 67 184 / .55), transparent 65%) !important; padding:64px 0 176px !important; margin-top:8px; }
+html body[data-page="work"] nav.cs-overview::after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:150px; z-index:0; pointer-events:none;
+  background:no-repeat center bottom / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 220' preserveAspectRatio='none'%3E%3Cpath d='M0 120C180 92 330 70 520 84S860 60 1040 40 1320 30 1440 22V220H0Z' fill='%231d2a52'/%3E%3Cpath d='M0 160C200 132 380 120 600 132S940 104 1120 92 1360 86 1440 80V220H0Z' fill='%232c2f6a'/%3E%3Cpath d='M0 196C220 176 420 166 640 174S1000 156 1180 150 1380 146 1440 144V220H0Z' fill='%23ffffff'/%3E%3C/svg%3E"); }
+html body[data-page="work"] nav.cs-overview > * { position:relative; z-index:1; }
+html body[data-page="work"] nav.cs-overview a.cso-card { background:rgb(255 255 255 / .04) !important; border:1px solid rgb(220 211 251 / .22) !important; box-shadow:none !important; color:var(--d4-white) !important; }
+html body[data-page="work"] nav.cs-overview a.cso-card:hover { border-color:var(--d4-wash) !important; background:rgb(255 255 255 / .08) !important; }
+html body[data-page="work"] nav.cs-overview a.cso-card:focus-visible { outline:2px solid var(--d4-wash) !important; outline-offset:3px; }
+html body[data-page="work"] nav.cs-overview .cso-tag { color:var(--d4-wash) !important; }
+html body[data-page="work"] nav.cs-overview .cso-fig { color:var(--d4-white) !important; }
+html body[data-page="work"] nav.cs-overview .cso-logo, html body[data-page="work"] nav.cs-overview .cso-card > svg {
+  justify-self:start; background:var(--d4-white); padding:5px 9px; border-radius:6px; box-sizing:content-box; filter:none !important; opacity:1 !important; }
+@media (forced-colors: active) { html body[data-page="work"] nav.cs-overview::after { display:none !important; } }
+@media (min-width: 901px) {
+  html body[data-page="learn"] section#offers .ldr-grid.is-open .ldr-box { column-gap:14px !important; padding-right:16px !important; }
+  html body[data-page="learn"] section#offers .ldr-grid.is-open .ldr-box::after { width:28px; height:28px; font-size:18px; } }
 
 
 
@@ -337,6 +361,11 @@ html body.home[data-page] section#say .ws-grid > figure.ws-q.is-featured .ws-log
   html body.home[data-page] section#work .cs-grid::before { top:6px; bottom:0; left:5px; width:3px; height:auto;
     background:repeating-linear-gradient(to bottom, rgb(174 126 255 / .7) 0 2px, transparent 2px 10px) !important; } }
 @media (forced-colors: active) { html body.home[data-page] section#work::after, html body.home[data-page] section#work .cs-grid::before { display:none !important; } }
+
+
+@media (min-width: 901px) {
+ html body.home[data-page] section#what > .wrap { display:grid !important; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); grid-template-rows:auto 1fr; column-gap:72px; align-items:start; }
+ html body.home[data-page] section#what .sec-head { grid-column:1; grid-row:1; margin-bottom:0 !important; } }
 
 
 

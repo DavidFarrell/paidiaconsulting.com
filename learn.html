@@ -234,6 +234,25 @@ html body #faq .faq > details > p:last-child { padding-bottom:24px !important; }
 
 
 
+
+html body[data-page="learn"] section#offers .ldr-box::after { content:"+" / ""; grid-column:3; grid-row:1; justify-self:end; display:grid; place-items:center; width:40px; height:40px; border-radius:999px;
+  background:var(--d4-soft); color:var(--d4-violet); font:500 22px/1 Manrope, sans-serif; transition:background-color .12s ease, color .12s ease; }
+html body[data-page="learn"] section#offers .ldr-box[aria-expanded="true"]::after { content:"\2212" / ""; background:var(--d4-violet); color:var(--d4-white); }
+html body[data-page="learn"] section#offers .ldr-box { transition:box-shadow .12s ease, border-color .12s ease; }
+html body[data-page="learn"] section#offers .ldr-box:hover { box-shadow:var(--d4-lifted) !important; }
+html body[data-page="learn"] section#offers { background:var(--d4-mist) !important; background-image:none !important; }
+html body[data-page="learn"] section#offers::before, html body[data-page="learn"] section#offers::after { display:none !important; }
+@media (max-width: 600px) { html body[data-page="learn"] section#offers .ldr-box::after { width:36px; height:36px; font-size:20px; } }
+html body[data-page="workshop"] section#included { background:var(--d4-soft) !important; background-image:none !important; }
+html body[data-page="workshop"] section#included::before, html body[data-page="workshop"] section#included::after { display:none !important; }
+html body[data-page="workshop"] section#learn, html body[data-page="workshop"] section#faq { background:var(--d4-mist) !important; background-image:none !important; }
+html body[data-page="workshop"] section#learn::before, html body[data-page="workshop"] section#learn::after { display:none !important; }
+@media (min-width: 901px) {
+  html body[data-page="learn"] section#offers .ldr-grid.is-open .ldr-box { column-gap:14px !important; padding-right:16px !important; }
+  html body[data-page="learn"] section#offers .ldr-grid.is-open .ldr-box::after { width:28px; height:28px; font-size:18px; } }
+
+
+
 html body.home { --d4-sky:#d6e0fc; --d4-sun:#ffffff; }
 
 
@@ -326,6 +345,10 @@ html body.home[data-page] section#say .ws-grid > figure.ws-q.is-featured .ws-log
   html body.home[data-page] section#work .cs-grid::before { top:6px; bottom:0; left:5px; width:3px; height:auto;
     background:repeating-linear-gradient(to bottom, rgb(174 126 255 / .7) 0 2px, transparent 2px 10px) !important; } }
 @media (forced-colors: active) { html body.home[data-page] section#work::after, html body.home[data-page] section#work .cs-grid::before { display:none !important; } }
+
+
+@media (min-width: 901px) {
+ html body.home[data-page] section#what > .wrap { display:grid !important; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); grid-template-rows:auto 1fr; column-gap:72px; align-items:start; } }
 
 
 
