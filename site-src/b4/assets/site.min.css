@@ -222,7 +222,7 @@ html, body { background:var(--d4-white) !important; }
 
 .site-footer { background:var(--d4-night) !important; color:#e6e9f4 !important; }
 .site-footer a { color:#e6e9f4 !important; }
-.fox-walk { display:none !important; }
+
 
 
 .rot.is-ready .rot-w, .ab-rot.is-ready .rot-w { opacity:0 !important; visibility:hidden !important; transform:none !important; transition:none !important; }
@@ -249,7 +249,12 @@ html body #upcoming .ll-grid > li:nth-child(n) .ll-card { background:linear-grad
 html body[data-page] { background:var(--d4-white) !important; }
 
 
-html body .site-header .brand > video.brand-wm { display:block !important; }
+
+html body .site-header .brand { background-image:url(/assets/brand/fox-loop-still.webp) !important; background-position:left center !important; background-size:contain !important; background-repeat:no-repeat !important; width:auto !important; aspect-ratio:756 / 796; }
+html body .site-header .brand.loop-on, .fox-seen html body .site-header .brand.loop-on { background-image:none !important; }
+html body .site-header .brand > .brand-loop { display:block !important; position:absolute; left:0; top:0; width:100%; height:100%; object-fit:contain; object-position:left center; pointer-events:none; opacity:0; }
+html body .site-header .brand.loop-on > .brand-loop { opacity:1; }
+html body .site-header .brand > video.brand-wm { display:none !important; }
 
 
 html body[data-page] { --ink: var(--d4-navy); --navy: var(--d4-navy); --rule: var(--d4-navy); --deep: var(--d4-night); --muted: var(--d4-muted);
@@ -313,6 +318,23 @@ html body[data-page="about"] .cats-row > .cat { align-items:start !important; }
 @media (min-width: 721px) {
   html body[data-page="about"] #team.about-team { padding-bottom:168px !important; }
   html body[data-page="about"] #team.about-team::after { height:132px; } }
+
+
+html body #faq .faq { display:grid !important; gap:12px !important; border:0 !important; }
+html body #faq .faq > details { margin:0 !important; padding:0 !important; border:1px solid color-mix(in srgb, var(--d4-violet) 10%, var(--d4-line)) !important; border-radius:16px !important; background:var(--d4-white) !important; box-shadow:var(--d4-lifted) !important; }
+html body #faq .faq > details > summary { display:grid !important; grid-template-columns:minmax(0, 1fr) 40px !important; align-items:center !important; gap:16px !important; padding:18px 20px 18px 28px !important; cursor:pointer; list-style:none; }
+html body #faq .faq > details > summary::-webkit-details-marker { display:none; }
+html body #faq .faq > details > summary > .pm { width:40px; height:40px; border-radius:50%; display:grid !important; place-items:center; justify-self:end; background:var(--d4-soft); color:var(--d4-violet); font-size:22px !important; line-height:1 !important; font-weight:500; }
+html body #faq .faq > details[open] > summary > .pm { background:var(--d4-violet); color:var(--d4-white); }
+html body #faq .faq > details > p { margin:0 !important; padding:0 28px 14px !important; max-width:none !important; }
+html body #faq .faq > details > p:last-child { padding-bottom:24px !important; }
+@media (max-width: 600px) {
+  html body #faq .faq > details > summary { padding:16px 16px 16px 20px !important; grid-template-columns:minmax(0, 1fr) 36px !important; }
+  html body #faq .faq > details > summary > .pm { width:36px; height:36px; }
+  html body #faq .faq > details > p { padding:0 20px 12px !important; } }
+@media (min-width: 721px) {
+  html body #faq.section.sage { padding-bottom:168px !important; }
+  html body #faq.section.sage::after { height:132px; } }
 
 
 

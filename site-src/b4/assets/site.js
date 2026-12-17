@@ -252,29 +252,25 @@ document.querySelectorAll('[data-qm]').forEach(function(qm){
    on arrival or reload, again on hover, never with reduced motion. */
 /* 6.45pm speed pass: the logo animation file is requested once the page has loaded, so it never slows the first screen;
    the still logo (preloaded) shows until then. */
+/* 17 Dec 2026: the logo loop (Nikki). The still, the loop's first frame, shows at once; once the page has loaded,
+   the five-second loop takes over and repeats. Chromium browsers get the small WebM with its see-through background;
+   other browsers (Safari, every iPhone browser, Firefox) get the animated WebP. Nothing moves with reduced motion. */
 (function(){var b=document.querySelector('.site-header .brand');if(!b)return;
-  var rm=window.matchMedia('(prefers-reduced-motion: reduce)');if(rm.matches)return;
-  function init(){
-  if(document.documentElement.classList.contains('fox-seen'))return;
-  var v=document.createElement('video');v.className='brand-wm';v.muted=true;v.playsInline=true;v.preload='auto';
-  v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
-  v.src='assets/brand/fox-logo-3.mp4';b.appendChild(v);
-  var busy=false,failed=false;
-  function show(){b.classList.add('wm-playing')}
-  function done(){busy=false;b.classList.remove('wm-playing')}
-  v.addEventListener('ended',done);v.addEventListener('error',function(){failed=true;done()});
-  function onFirstFrame(){if('requestVideoFrameCallback' in v)v.requestVideoFrameCallback(show);else show()}
-  v.addEventListener('playing',onFirstFrame);
-  function play(){if(busy||failed||rm.matches)return;busy=true;
-    try{v.currentTime=0}catch(e){}
-    var p=v.play();if(p&&p.catch)p.catch(done)}
-  var nav={},inside=false;
-  try{nav=performance.getEntriesByType('navigation')[0]||{}}catch(e){}
-  try{inside=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
-  if(!inside||nav.type==='reload'){if(v.readyState>=3)play();else v.addEventListener('canplaythrough',function f(){v.removeEventListener('canplaythrough',f);play()})}
-  if(window.matchMedia('(hover: hover)').matches)b.addEventListener('mouseenter',play);
-  }
-  if(document.readyState==='complete')init();else window.addEventListener('load',init);
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)'),el=null;
+  function on(){b.classList.add('loop-on')}
+  function stop(){if(el){el.remove();el=null}b.classList.remove('loop-on')}
+  function start(){if(rm.matches||el)return;
+    var ua=navigator.userAgent,apple=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(!apple&&/(Chrome|Chromium|Edg)\//.test(ua)){
+      var v=document.createElement('video');v.className='brand-loop';v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';
+      v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
+      v.addEventListener('playing',function(){if('requestVideoFrameCallback' in v)v.requestVideoFrameCallback(on);else on()});
+      v.addEventListener('error',stop);v.src='assets/brand/fox-loop.webm';el=v;b.appendChild(v);
+      var p=v.play();if(p&&p.catch)p.catch(stop)}
+    else{var i=new Image();i.className='brand-loop';i.alt='';i.setAttribute('aria-hidden','true');i.decoding='async';
+      i.onload=on;i.onerror=stop;i.src='assets/brand/fox-loop.webp';el=i;b.appendChild(i)}}
+  if(rm.addEventListener)rm.addEventListener('change',function(){if(rm.matches)stop();else start()});
+  if(document.readyState==='complete')start();else window.addEventListener('load',start);
 })();
 
 /* 4 Nov 2026: one spacing rhythm. When two neighbouring blocks in <main> share a background (transparent counts as the
