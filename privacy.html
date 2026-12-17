@@ -126,19 +126,16 @@ html, body { background:var(--d4-white) !important; }
 
 .quote, .pull, .quote blockquote { border-left:0 !important; }
 .quote::before { border-left:0 !important; }
-.d4s-fox { position:absolute; right:7%; bottom:0; width:110px; height:auto; z-index:2; }
-@media (max-width: 720px) { .d4s-fox { width:80px; right:5%; } }
 
 
 .site-footer { background:var(--d4-night) !important; color:#e6e9f4 !important; }
 .site-footer a { color:#e6e9f4 !important; }
-.fox-walk { display:none !important; }
+
 
 
 .rot.is-ready .rot-w, .ab-rot.is-ready .rot-w { opacity:0 !important; visibility:hidden !important; transform:none !important; transition:none !important; }
 .rot.is-ready .rot-w:first-child, .ab-rot.is-ready .rot-w:first-child { opacity:1 !important; visibility:visible !important; }
 .site-footer { position:relative; }
-.d4s-fox--foot { bottom:100%; }
 
 
 @media (max-width: 720px) { .section.sage::after { height:64px; } }
@@ -151,7 +148,12 @@ html body .lx-rec { background:var(--d4-soft) !important; }
 html body[data-page] { background:var(--d4-white) !important; }
 
 
-html body .site-header .brand > video.brand-wm { display:block !important; }
+
+html body .site-header .brand { background-image:url(/assets/brand/fox-loop-still.webp) !important; background-position:left center !important; background-size:contain !important; background-repeat:no-repeat !important; width:auto !important; aspect-ratio:756 / 796; }
+html body .site-header .brand.loop-on, .fox-seen html body .site-header .brand.loop-on { background-image:none !important; }
+html body .site-header .brand > .brand-loop { display:block !important; position:absolute; left:0; top:0; width:100%; height:100%; object-fit:contain; object-position:left center; pointer-events:none; opacity:0; }
+html body .site-header .brand.loop-on > .brand-loop { opacity:1; }
+html body .site-header .brand > video.brand-wm { display:none !important; }
 
 
 html body[data-page] { --ink: var(--d4-navy); --navy: var(--d4-navy); --rule: var(--d4-navy); --deep: var(--d4-night); --muted: var(--d4-muted);
@@ -178,6 +180,21 @@ html body[data-page="about"] div.wrap > div.team > div.person > span.r { color:v
 @media (min-width: 601px) {
   html body[data-page="about"] .team { align-items:stretch !important; }
   html body[data-page="about"] .team > .person { grid-template-rows:auto auto auto 1fr auto; } }
+
+
+html body #faq .faq { display:grid !important; gap:12px !important; border:0 !important; }
+html body #faq .faq > details { margin:0 !important; padding:0 !important; border:1px solid color-mix(in srgb, var(--d4-violet) 10%, var(--d4-line)) !important; border-radius:16px !important; background:var(--d4-white) !important; box-shadow:var(--d4-lifted) !important; }
+html body #faq .faq > details > summary { display:grid !important; grid-template-columns:minmax(0, 1fr) 40px !important; align-items:center !important; gap:16px !important; padding:18px 20px 18px 28px !important; cursor:pointer; list-style:none; }
+html body #faq .faq > details > summary::-webkit-details-marker { display:none; }
+html body #faq .faq > details[open] > summary > .pm { background:var(--d4-violet); color:var(--d4-white); }
+html body #faq .faq > details > p { margin:0 !important; padding:0 28px 14px !important; max-width:none !important; }
+html body #faq .faq > details > p:last-child { padding-bottom:24px !important; }
+@media (max-width: 600px) {
+  html body #faq .faq > details > summary { padding:16px 16px 16px 20px !important; grid-template-columns:minmax(0, 1fr) 36px !important; }
+  html body #faq .faq > details > p { padding:0 20px 12px !important; } }
+@media (min-width: 721px) {
+  html body #faq.section.sage { padding-bottom:168px !important; }
+  html body #faq.section.sage::after { height:132px; } }
 
 
 
@@ -520,7 +537,7 @@ form.is-sent .form-msg::before{content:"\2713\00a0"}
         </div>
       </section></div></div></section>
 </main>
-<footer class="site-footer"><img class="d4s-fox d4s-fox--foot" src="assets/brand/fox-still.png" alt="" width="218" height="104" loading="lazy" decoding="async"><div class="wrap">
+<footer class="site-footer"><div class="wrap">
   <div class="foot-bottom"><span>© 2026 Paidia Consulting Ltd, London, UK. <a href="mailto:info@paidiaconsulting.com">info@paidiaconsulting.com</a></span><span style="display:inline-flex;flex-wrap:wrap;gap:8px 24px"><a href="updates.html">Free updates</a><a href="privacy.html">Privacy</a></span></div>
 </div></footer>
 <script src="assets/site.min.js"></script>
