@@ -58,6 +58,15 @@ Caddyfile, start.sh, railpack.json   how the server runs (see Operations)
    and the `trash` command (built into recent macOS).
 3. Check it locally (see Testing), review `git status` / `git diff`, commit, push.
 
+**Design system 2.0, draft 4 (17 Dec 2026, branch `design-system-2-draft-4-2026-12-17`).** The new look is
+one CSS block at the very end of `site-src/b4/assets/site.css` and `site.min.css`, headed
+`Paidia design system 2.0, draft 4`. Keep it last (after the colour-flow block) and carry it over when a new
+export replaces `site-src/b4/`, together with the markup touches it needs: a `data-page` attribute on every
+`<body>`, the still fox (`assets/brand/fox-still.png`, class `d4s-fox`) in the closing band or footer, and on the
+home page the featured-quote script `assets/quotes-feature.js` / `.min.js`, the logo on the first three quotes,
+the split figures (`cs-fig` + `cs-unit`), no hero film and no "See all our clients" link. The home logo row
+moves on every screen with no pause button (Nikki's decision, 17 Dec, knowing it falls short of WCAG 2.2.2).
+
 If Nikki's new version renames or restructures something the build relies on, the build stops with
 an `assert` message naming the page and the text it expected. Read the matching step in
 `optimise.py` and update it; don't delete the check.
