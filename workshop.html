@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Design a robust software factory for your team | Paidia Consulting</title>
 <meta name="description" content="A live online course over three weeks, from 9 to 28 February 2027. Master the key ideas behind the modern software factory, and benefit from agents across the entire software development lifecycle.">
-<meta name="theme-color" content="#fdf5f0">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paidia Consulting">
 <meta property="og:title" content="Design a robust software factory for your team | Paidia Consulting">
@@ -194,6 +194,19 @@ html body .mv-cal-d.is-session, html body .mv-cal-d.is-on.is-session { backgroun
 html body .mv-cal-key { display:flex; flex-wrap:wrap; gap:8px 20px; margin:0; padding:0 18px 18px; color:var(--d4-muted); font-size:var(--d4-fs-caption); }
 html body .mv-cal-key span::before { content:""; display:inline-block; width:12px; height:12px; margin-right:8px; border-radius:6px; vertical-align:-1px; background:var(--d4-soft); }
 html body .mv-cal-key span.is-session::before { background:var(--d4-violet); }
+
+
+
+html body[data-page="about"] .page-hero { gap:0 !important; }
+html body[data-page="about"] .page-hero .lede { max-width:32em !important; text-wrap:balance; }
+
+@media (max-width: 600px) {
+  html body[data-page="about"] .team .person > img { max-width:210px !important; } }
+html body[data-page="about"] div.wrap > div.team > div.person > span.r { color:var(--d4-violet) !important; font-weight:600; }
+
+@media (min-width: 601px) {
+  html body[data-page="about"] .team { align-items:stretch !important; }
+  html body[data-page="about"] .team > .person { grid-template-rows:auto auto auto 1fr auto; } }
 
 
 

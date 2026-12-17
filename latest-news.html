@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Latest news | Paidia Consulting</title>
 <meta name="description" content="Free Lightning Lessons on software factories, a three-week live online course from 9 February 2027, and the PSC meet-up on agentic flooding. Everything from the last slide of Dr David Gérouville-Farrell's talk at Hugging Face London.">
-<meta name="theme-color" content="#fdf5f0">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paidia Consulting">
 <meta property="og:title" content="Latest news | Paidia Consulting">
@@ -183,6 +183,19 @@ html body .ln-story { grid-template-columns:minmax(0, 1fr) !important; }
 html body .mv-cal-d.is-on, html body .mv-cal-d.is-on.is-first, html body .mv-cal-d.is-on.is-last { background:var(--d4-soft) !important; border:0 !important; border-radius:8px !important; color:var(--d4-navy) !important; font-weight:600 !important; }
 html body .mv-cal-d.is-session, html body .mv-cal-d.is-on.is-session { background:var(--d4-violet) !important; color:var(--d4-white) !important; font-weight:800 !important; }
 html body .mv-cal-key span.is-session::before { background:var(--d4-violet); }
+
+
+
+html body[data-page="about"] .page-hero { gap:0 !important; }
+html body[data-page="about"] .page-hero .lede { max-width:32em !important; text-wrap:balance; }
+
+@media (max-width: 600px) {
+  html body[data-page="about"] .team .person > img { max-width:210px !important; } }
+html body[data-page="about"] div.wrap > div.team > div.person > span.r { color:var(--d4-violet) !important; font-weight:600; }
+
+@media (min-width: 601px) {
+  html body[data-page="about"] .team { align-items:stretch !important; }
+  html body[data-page="about"] .team > .person { grid-template-rows:auto auto auto 1fr auto; } }
 
 
 

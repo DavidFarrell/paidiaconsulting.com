@@ -7,7 +7,7 @@
 <title>Page not found | Paidia Consulting</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="That page is not on paidiaconsulting.com. Find our free Lightning Lessons, courses and case studies from here.">
-<meta name="theme-color" content="#fdf5f0">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paidia Consulting">
 <meta property="og:title" content="Page not found | Paidia Consulting">
@@ -165,6 +165,19 @@ html body mark { background:linear-gradient(transparent 55%, var(--d4-wash) 55%)
 html body .mv-cal-d.is-on, html body .mv-cal-d.is-on.is-first, html body .mv-cal-d.is-on.is-last { background:var(--d4-soft) !important; border:0 !important; border-radius:8px !important; color:var(--d4-navy) !important; font-weight:600 !important; }
 html body .mv-cal-d.is-session, html body .mv-cal-d.is-on.is-session { background:var(--d4-violet) !important; color:var(--d4-white) !important; font-weight:800 !important; }
 html body .mv-cal-key span.is-session::before { background:var(--d4-violet); }
+
+
+
+html body[data-page="about"] .page-hero { gap:0 !important; }
+html body[data-page="about"] .page-hero .lede { max-width:32em !important; text-wrap:balance; }
+
+@media (max-width: 600px) {
+  html body[data-page="about"] .team .person > img { max-width:210px !important; } }
+html body[data-page="about"] div.wrap > div.team > div.person > span.r { color:var(--d4-violet) !important; font-weight:600; }
+
+@media (min-width: 601px) {
+  html body[data-page="about"] .team { align-items:stretch !important; }
+  html body[data-page="about"] .team > .person { grid-template-rows:auto auto auto 1fr auto; } }
 
 
 
