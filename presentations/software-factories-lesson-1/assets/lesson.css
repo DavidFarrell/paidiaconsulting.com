@@ -1,0 +1,107 @@
+/* Lesson 1 (software factories) only. Loaded after deck.css, art.css and talk.css. */
+
+/* The loops slide: the queue's PR cards fade in one after another (talk.css times them by --q). */
+.hf-q0 { --q: 0; } .hf-q1 { --q: 1; } .hf-q2 { --q: 2; } .hf-q3 { --q: 3; } .hf-q4 { --q: 4; }
+
+/* The slop cannon. assets/lesson.js lays the game's frame over the still, and shows it only once the game says it's ready.
+   Until then (a failed load, no scripts, thumbnails) the still is what you see. */
+.hf-cannon__still, .hf-cannon__frame { display: block; width: calc(980 * var(--u)); aspect-ratio: 3 / 2; border: 0; object-fit: cover; }
+.hf-cannon__frame { position: absolute; top: 0; left: 0; opacity: 0; }
+.hf-cannon.is-live .hf-cannon__frame { opacity: 1; }
+.hf-cannon.is-live .hf-cannon__still { visibility: hidden; }
+
+/* Each kind of factory: what it buys, what it costs. */
+.ph-slide .lk-trade { margin: calc(8 * var(--u)) 0 0; display: grid; gap: calc(12 * var(--u)); font-size: calc(28 * var(--u)); line-height: 1.3; }
+.ph-slide .lk-trade span { display: flex; gap: calc(16 * var(--u)); align-items: baseline; }
+.ph-slide .lk-trade b { flex: none; width: calc(96 * var(--u)); font-weight: 800; color: var(--cobalt); }
+
+/* Diagrams across the slide keep inside the slide. */
+.ph-slide [data-wide] .ph-media__frame > svg { display: block; width: 100%; height: auto; max-height: calc(620 * var(--u)); }
+
+/* Sort table. */
+.ph-slide .lk-sort { font-size: calc(32 * var(--u)); }
+.ph-slide .lk-sort td:first-child { font-weight: 800; width: 40%; }
+
+/* The course slide: words and promo box on the left, the QR on the right. */
+.ph-slide .lk-course { display: grid; grid-template-columns: minmax(0, 1fr) calc(400 * var(--u)); gap: calc(64 * var(--u)); align-items: center; }
+.ph-slide .lk-course .lk-words { display: grid; gap: calc(24 * var(--u)); }
+.ph-slide .lk-promo { padding: calc(24 * var(--u)) calc(32 * var(--u)); }
+
+/* A lede across the whole slide (deck.css already uses lk-wide for a two-column grid). */
+.ph-slide .ph-slide__lede.lk-full { max-width: none; }
+/* The promo code box: one short line, not a screenshot-sized placeholder. */
+.ph-slide .lk-ph.lk-promo { min-height: 0; }
+/* Two by two cards keep the series and the four choices readable. */
+.ph-slide .ph-slide__cols[data-cols="2"] .ph-glass { padding-top: calc(28 * var(--u)); padding-bottom: calc(28 * var(--u)); }
+/* Dex's arc (slide 9): the evidence pictures sit in rounded frames; the frame is drawn over the picture, so it has no fill. */
+.ph-dg .lk-shot-frame { fill: none; }
+.ph-slide [data-wide].lk-arc .ph-media__frame > svg { max-height: calc(700 * var(--u)); }
+/* Slide 9: the four pictures open full screen (assets/lesson.js) */
+.ph-dg .lk-shot[data-full] { cursor: zoom-in; }
+#lk-shotbox { position: fixed; inset: 0; z-index: 2147483600; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: color-mix(in srgb, var(--navy-deep) 94%, transparent); cursor: zoom-out; }
+#lk-shotbox.is-open { display: flex; }
+.lk-shotbox__fig { position: relative; margin: 0; }
+.lk-shotbox__fig img { display: block; max-width: 92vw; max-height: 84vh; object-fit: contain; border-radius: var(--radius-card); }
+.lk-shotbox__quote { position: absolute; left: 4%; right: 4%; bottom: 6%; margin: 0; padding: 0.5em 0.8em; border-radius: var(--radius-card); background: color-mix(in srgb, var(--navy-deep) 78%, transparent); color: var(--text-on-dark); font-family: var(--font-sans); font-weight: 600; font-size: clamp(18px, 2.6vw, 44px); line-height: 1.25; text-align: center; }
+.lk-shotbox__quote[hidden] { display: none; }
+.lk-shotbox__source { margin: 0; color: color-mix(in srgb, var(--text-on-dark) 75%, transparent); font-family: var(--font-sans); font-size: clamp(14px, 1.3vw, 22px); }
+
+/* The recent wave (slide 7): fourteen events on one line. One is large at a time: its pictures grow out of its own dot,
+   and at the next click shrink back into it while the next event's grow. rz-steps shows each panel at its own step
+   only (data-step plus data-step-out); here a hidden panel stays drawn, just shrunk and clear, so it can animate. */
+.ph-slide .lk-wave { --n: 16; position: relative; height: calc(740 * var(--u)); display: flex; flex-direction: column; justify-content: flex-end; }
+.lk-wave__rail { margin: 0 0 calc(40 * var(--u)); padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.lk-wave__item { position: static; display: grid; grid-template-rows: calc(40 * var(--u)) calc(44 * var(--u)) calc(84 * var(--u)); justify-items: center; align-items: center; gap: calc(6 * var(--u)); text-align: center; opacity: .35; transition: opacity .3s ease; background: linear-gradient(var(--line-strong), var(--line-strong)) 0 calc(68 * var(--u)) / 100% calc(4 * var(--u)) no-repeat; }
+.lk-wave__date { font-size: calc(24 * var(--u)); font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+.lk-wave__dot { position: relative; width: calc(24 * var(--u)); height: calc(24 * var(--u)); border-radius: 50%; background: var(--white); border: calc(4 * var(--u)) solid var(--navy); }
+.lk-wave__face { position: relative; width: calc(44 * var(--u)); height: calc(44 * var(--u)); border-radius: 50%; object-fit: cover; border: calc(3 * var(--u)) solid var(--cobalt); }
+.lk-wave__label { align-self: start; font-size: calc(23 * var(--u)); line-height: 1.15; font-weight: 600; padding: 0 calc(4 * var(--u)); }
+.lk-wave__item--dex .lk-wave__label { color: var(--cobalt); }
+/* Past events: full strength. The current event: bold, with a filled dot. */
+.lk-wave__item:has(~ .lk-wave__item > .lk-wave__panel:not(.rz-step-hidden)) { opacity: 1; }
+.lk-wave__item:has(> .lk-wave__panel:not(.rz-step-hidden)) { opacity: 1; }
+/* Same size on every click, so the rail never moves (David, 17 Dec): the current label is only bolder, and the label
+   row is a fixed three lines high. */
+.lk-wave__item:has(> .lk-wave__panel:not(.rz-step-hidden)) .lk-wave__label { font-weight: 800; }
+.lk-wave__item:has(> .lk-wave__panel:not(.rz-step-hidden)) .lk-wave__dot { background: var(--apricot); transform: scale(1.35); }
+.lk-wave__item:has(> .lk-wave__panel:not(.rz-step-hidden)) .lk-wave__face { transform: scale(1.3); border-color: var(--apricot); }
+/* The pictures of one event, above the line. */
+.ph-slide .lk-wave__panel { position: absolute; left: 0; right: 0; top: 0; bottom: calc(230 * var(--u)); display: flex; justify-content: center; align-items: center; gap: calc(32 * var(--u));
+  transform-origin: calc((var(--i) + .5) / var(--n) * 100%) calc(100% + 190 * var(--u)); transition: transform .55s cubic-bezier(.2, .7, .2, 1), opacity .45s ease; }
+.ph-slide .lk-wave .lk-wave__panel.rz-step-hidden { visibility: visible !important; opacity: 0 !important; transform: scale(.04); }
+.lk-wave__pic { display: block; max-height: 100%; max-width: 100%; min-width: 0; object-fit: contain; border-radius: var(--radius-card); box-shadow: 0 calc(6 * var(--u)) calc(28 * var(--u)) color-mix(in srgb, var(--navy) 22%, transparent); cursor: zoom-in; }
+.lk-wave__fig { display: flex; flex-direction: column; align-items: center; gap: calc(10 * var(--u)); max-height: 100%; max-width: 100%; min-width: 0; min-height: 0; }
+.lk-wave__fig .lk-wave__pic { flex: 0 1 auto; min-height: 0; }
+.lk-wave__fig::after { content: attr(data-credit); flex: none; font-size: calc(24 * var(--u)); font-weight: 700; line-height: 1.2; color: var(--text-muted); text-align: center; }
+.lk-wave__panel.lk-n2 .lk-wave__fig { max-width: calc(50% - 16 * var(--u)); }
+.lk-wave__panel.lk-n3 .lk-wave__fig { max-width: calc(33.3% - 22 * var(--u)); }
+.lk-wave__key { position: absolute; right: 0; bottom: calc(-14 * var(--u)); margin: 0; display: flex; gap: calc(10 * var(--u)); align-items: center; font-size: calc(22 * var(--u)); font-weight: 700; color: var(--cobalt); }
+.lk-wave__key img { width: calc(32 * var(--u)); height: calc(32 * var(--u)); border-radius: 50%; object-fit: cover; }
+.lk-i0 { --i: 0; } .lk-i1 { --i: 1; } .lk-i2 { --i: 2; } .lk-i3 { --i: 3; } .lk-i4 { --i: 4; } .lk-i5 { --i: 5; } .lk-i6 { --i: 6; } .lk-i7 { --i: 7; } .lk-i8 { --i: 8; } .lk-i9 { --i: 9; } .lk-i10 { --i: 10; } .lk-i11 { --i: 11; } .lk-i12 { --i: 12; } .lk-i13 { --i: 13; } .lk-i14 { --i: 14; } .lk-i15 { --i: 15; } 
+
+/* Two pictures side by side, each opening full screen (slide 18, where the work lives). */
+.lk-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(48 * var(--u)); align-items: start; }
+.lk-pair__fig { margin: 0; display: grid; gap: calc(14 * var(--u)); justify-items: center; }
+.lk-pair__pic { display: block; max-width: 100%; max-height: calc(640 * var(--u)); object-fit: contain; border-radius: var(--radius-card); box-shadow: 0 calc(6 * var(--u)) calc(28 * var(--u)) color-mix(in srgb, var(--navy) 22%, transparent); cursor: zoom-in; }
+.lk-pair__cap { font-size: calc(28 * var(--u)); font-weight: 700; color: var(--text-muted); }
+/* A hand-written note in blue above a timeline picture, with an arrow down to the speaker's head (June 2025: Dex).
+   It sits in the empty space to the right of the slide title. */
+.lk-wave__fig--note { position: relative; }
+.lk-note { position: absolute; bottom: calc(100% + 6 * var(--u)); left: calc(50% - 46 * var(--u)); display: flex; align-items: flex-start; gap: calc(6 * var(--u)); pointer-events: none; }
+.lk-note__arrow { width: calc(80 * var(--u)); height: calc(100 * var(--u)); fill: none; stroke: var(--cobalt); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.lk-note__text { font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive; font-weight: 700; font-size: calc(34 * var(--u)); line-height: 1; color: var(--cobalt); white-space: nowrap; transform: rotate(-2deg); margin-top: calc(-14 * var(--u)); }
+
+/* Three or four screenshots side by side (the decisions, David 17 Dec): three in a row, four two by two. */
+.ph-slide .lk-pair--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(36 * var(--u)); }
+.ph-slide .lk-pair--3 .lk-pair__pic { max-height: calc(560 * var(--u)); }
+.ph-slide .lk-pair--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(22 * var(--u)) calc(40 * var(--u)); }
+.ph-slide .lk-pair--4 .lk-pair__pic { max-height: calc(345 * var(--u)); }
+.ph-slide .lk-pair--4 .lk-pair__fig { gap: calc(8 * var(--u)); }
+.ph-slide .lk-pair--4 .lk-pair__cap { font-size: calc(24 * var(--u)); }
+
+/* Hover a dot on a decision chart to see where its placing came from (David, 17 Dec). Made by lesson.js. */
+.ph-dg .lk-tip { cursor: help; }
+#lk-tipbox { position: fixed; z-index: 2147483500; max-width: 560px; padding: 12px 16px; border-radius: 10px; background: var(--navy-deep); color: #fff; font: 500 15px/1.45 Manrope, system-ui, sans-serif; white-space: pre-line; pointer-events: none; box-shadow: 0 8px 24px rgb(0 0 0 / .25); display: none; }
+#lk-tipbox.is-on { display: block; }
+/* "Loop engineering" is wider than its column on the timeline: a smaller size for that one label (17 Dec). */
+.ph-slide .lk-wave__label .lk-tight { font-size: calc(19 * var(--u)); letter-spacing: -.02em; display: inline-block; }

@@ -1,0 +1,49 @@
+/* Shared classes for the redrawn originals. Tokens only. */
+.a-navy { fill: var(--navy); }
+.a-cobalt { fill: var(--cobalt); }
+.a-lilac { fill: var(--lilac); }
+.a-lilac-soft { fill: var(--lilac-soft); }
+.a-apricot { fill: var(--apricot); }
+.a-ivory { fill: var(--ivory); }
+.a-white { fill: var(--white); }
+.a-muted { fill: var(--muted); }
+.a-heather { fill: var(--heather); }
+.a-none { fill: none; }
+.a-s-navy { stroke: var(--navy); }
+.a-s-cobalt { stroke: var(--cobalt); }
+.a-s-lilac { stroke: var(--lilac); }
+.a-s-apricot { stroke: var(--apricot); }
+.a-s-ivory { stroke: var(--ivory); }
+.a-s-white { stroke: var(--white); }
+.a-s-muted { stroke: var(--muted); }
+.a-s-line { stroke: var(--line); }
+.a-s-heather { stroke: var(--heather); }
+.a-s-fox { stroke: var(--fox); }
+
+/* xray */
+/* xray task: text classes at 24px, tokens only */
+.xray-t { font-size: 24px; fill: var(--navy); }
+.xray-w { font-size: 24px; fill: var(--white); }
+.xray-m { font-size: 24px; fill: var(--muted); }
+.xray-mid { text-anchor: middle; }
+
+/* charts */
+/* Charts: tokens only. */
+.a-s-lilac-soft { stroke: var(--lilac-soft); }
+.charts-tick { fill: var(--lilac); font-size: 24px; }
+.charts-lab { fill: var(--lilac-soft); font-size: 26px; }
+.lk-demo canvas#curve-canvas { background: var(--navy); border-color: var(--navy); }
+
+/* language */
+.ph-dg text[data-size="26"] { font-size: 26px; }
+.ph-dg text[data-size="46"] { font-size: 46px; }
+.ph-dg text[data-size="72"] { font-size: 72px; }
+
+/* the maths under the live demo */
+.lk-formula { margin: calc(6 * var(--u)) 0 0; font-family: Georgia, "Times New Roman", serif; font-size: calc(36 * var(--u)); line-height: 1.1; }
+.lk-controls label i { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
+.lk-demo .lk-controls label { grid-template-columns: calc(190 * var(--u)) 1fr; }
+
+/* Lesson 2 */
+.a-apricot-wash { fill: color-mix(in srgb, var(--apricot) 38%, transparent); }
+.a-s-heather { stroke: var(--heather); }

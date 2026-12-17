@@ -1,0 +1,345 @@
+/* What this deck needs beyond PaidiaHighlands v1.6 (assets/paidia/, untouched). Tokens only. */
+deck-stage:not(:defined) { visibility: hidden; }
+html, body { margin: 0; padding: 0; overflow: hidden; height: 100%; }
+body { background: var(--navy-deep); font-family: var(--font-sans); }
+deck-stage { background: var(--navy-deep); }
+.ph-slide { width: 100%; height: 100%; }
+@page { size: 1920px 1080px; margin: 0; }
+
+#ph-lightbox { position: fixed; inset: 0; z-index: 2147483600; display: none; align-items: center; justify-content: center; background: color-mix(in srgb, var(--navy-deep) 92%, transparent); cursor: zoom-out; }
+#ph-lightbox.is-open { display: flex; }
+#ph-lightbox img { max-width: 92vw; max-height: 92vh; object-fit: contain; border-radius: var(--radius-card); }
+#ph-lightbox-svg { display: none; }
+#ph-laser { position: fixed; z-index: 2147483647; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; display: none; pointer-events: none; background: var(--error); }
+body.ph-laser-on, body.ph-laser-on * { cursor: none !important; }
+
+.ph-slide .ph-media { gap: calc(12 * var(--u)); }
+.ph-slide .ph-media__caption { font-size: calc(24 * var(--u)); line-height: 1.3; }
+.ph-slide .ph-media__frame { border-radius: calc(19 * var(--u)); }
+.ph-slide .ph-media__frame:has(> svg) { padding: calc(16 * var(--u)); }
+
+.ph-slide .ph-card { gap: calc(16 * var(--u)); padding: calc(40 * var(--u)); border-radius: calc(19 * var(--u)); }
+
+.lk-pair { display: flex; justify-content: center; gap: calc(40 * var(--u)); align-items: flex-start; }
+.lk-pair .ph-media__frame > img { height: calc(640 * var(--u)); width: auto; max-width: none; }
+.lk-jobs .ph-media { justify-items: center; }
+.lk-jobs .ph-media__frame > img { height: calc(500 * var(--u)); width: auto; max-width: none; }
+.lk-jobs .ph-media__caption { color: var(--text); font-size: calc(28 * var(--u)); text-align: center; }
+.lk-phones { display: flex; gap: calc(28 * var(--u)); justify-content: center; }
+.ph-slide__aside .lk-phones .ph-media .ph-media__frame > img { max-height: none; height: calc(700 * var(--u)); width: auto; max-width: none; }
+.lk-square .ph-media, .lk-square .ph-media__frame { width: 100%; }
+.lk-square .ph-media__frame > img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.lk-sevens .ph-media__frame, .lk-sevens .ph-media__frame > img { width: 100%; }
+.lk-sevens { align-items: start; }
+.lk-guess-col { display: grid; gap: calc(12 * var(--u)); }
+
+.lk-sentence { font-size: calc(104 * var(--u)); line-height: 1.2; font-weight: 800; letter-spacing: -0.03em; }
+.lk-blank { display: inline-block; min-width: calc(240 * var(--u)); text-align: center; border-bottom: calc(6 * var(--u)) solid var(--navy); }
+.lk-word { display: inline-block; padding: 0 calc(20 * var(--u)); background: var(--apricot); border-radius: calc(13 * var(--u)); }
+
+.lk-demo { display: grid; grid-template-columns: minmax(0, 1fr) calc(430 * var(--u)); gap: calc(56 * var(--u)); align-items: center; }
+.lk-demo canvas { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: calc(19 * var(--u)); background: var(--white); }
+.lk-controls { display: grid; gap: calc(16 * var(--u)); }
+.lk-readout { display: flex; justify-content: space-between; }
+.lk-readout p { display: grid; font-size: calc(24 * var(--u)); color: var(--text-muted); }
+.lk-readout b { font-size: calc(72 * var(--u)); line-height: 1.1; color: var(--navy); font-variant-numeric: tabular-nums; }
+.lk-controls label { display: grid; grid-template-columns: calc(120 * var(--u)) 1fr; align-items: center; min-height: calc(56 * var(--u)); font-size: calc(28 * var(--u)); font-weight: 700; }
+.lk-controls input { width: 100%; height: calc(40 * var(--u)); accent-color: var(--cobalt); cursor: pointer; }
+.lk-controls .ph-btn { width: 100%; }
+.lk-two { display: grid; grid-template-columns: 1fr 1fr; gap: calc(16 * var(--u)); }
+.lk-two .ph-btn { padding: 0; }
+
+/* Title across the top, words left, big figure right. Figures in a stack replace each other. */
+.lk-beside { display: grid; grid-template-columns: minmax(0, 1fr) calc(980 * var(--u)); gap: calc(56 * var(--u)); align-items: center; }
+.lk-words { display: grid; gap: calc(32 * var(--u)); }
+.lk-stack { display: grid; }
+.lk-stack > .ph-media { grid-area: 1 / 1; align-self: center; width: 100%; }
+.lk-stack .ph-media__frame { width: 100%; }
+.ph-slide .lk-stack .ph-media__frame > img { width: 100%; max-height: none; }
+.ph-slide .ph-media__frame:has(> svg) { padding: calc(4 * var(--u)); }
+
+/* The bio: portrait and career, then the client logos across the full width. */
+.lk-bio { display: grid; grid-template-columns: calc(340 * var(--u)) minmax(0, 1fr); gap: calc(64 * var(--u)); align-items: center; }
+.ph-slide .lk-bio .ph-media__frame > img { width: calc(340 * var(--u)); height: calc(400 * var(--u)); max-height: none; object-fit: cover; object-position: 50% 20%; }
+.ph-slide .lk-clients .ph-logos__caption { font-size: calc(24 * var(--u)); line-height: 1.3; }
+.ph-slide .lk-clients .ph-logos__row { gap: calc(24 * var(--u)); }
+.ph-slide .lk-clients .ph-logos__row img { height: calc(72 * var(--u)); max-width: calc(164 * var(--u)); }
+
+/* One-line question under the X-ray figure. */
+.ph-slide .ph-slide__lede.lk-wide { max-width: none; }
+.lk-career { display: grid; gap: calc(28 * var(--u)); }
+.ph-slide .lk-career .ph-rules > li { padding: calc(11 * var(--u)) 0; text-wrap: balance; }
+.ph-slide .lk-bio .ph-media__frame > img { height: calc(462 * var(--u)); }
+
+/* Cats and dogs: David's original plot, as big as the slide allows. */
+.lk-catsdogs { display: flex; justify-content: center; }
+.ph-slide .lk-catsdogs .ph-media__frame > img { width: calc(1130 * var(--u)); height: auto; max-width: none; max-height: none; }
+
+/* The book cover is portrait, so it sizes by height inside the stack. */
+.lk-stack > [data-cover] { justify-items: center; }
+.ph-slide .lk-stack > [data-cover] .ph-media__frame { width: auto; }
+.ph-slide .lk-stack > [data-cover] .ph-media__frame > img { width: auto; height: calc(728 * var(--u)); max-width: none; }
+
+/* Netflix, then the two phones in the same place. */
+.lk-swap { display: grid; }
+.lk-swap > * { grid-area: 1 / 1; align-self: center; }
+.ph-slide__aside .lk-swap > .ph-media .ph-media__frame > img { width: 100%; height: auto; max-height: none; }
+
+/* Three squares have to leave room for a two-line title. */
+.lk-square[data-cols="3"] { width: calc(1400 * var(--u)); max-width: 100%; justify-self: start; }
+
+/* Own the outcomes, on the dusk panel. */
+.ph-slide .ph-slide__aside--dusk .lk-own { color: var(--white); font-size: calc(76 * var(--u)); line-height: 1.12; }
+
+/* Closing slide: questions, then two codes big enough to scan off a shared screen. */
+.ph-slide .lk-close { display: grid; grid-template-columns: minmax(0, 1fr) calc(480 * var(--u)) calc(480 * var(--u)); gap: calc(48 * var(--u)); align-items: end; }
+.ph-slide .lk-qr { margin: 0; padding: calc(16 * var(--u)) calc(16 * var(--u)) calc(28 * var(--u)); display: grid; gap: calc(8 * var(--u)); background: var(--white); color: var(--navy); border-radius: calc(24 * var(--u)); text-align: center; }
+.ph-slide .lk-qr img { display: block; width: 100%; height: auto; }
+.ph-slide .lk-qr figcaption { font-size: calc(24 * var(--u)); line-height: 1.35; overflow-wrap: anywhere; }
+.ph-slide .lk-close .lk-email { grid-column: 1 / -1; max-width: none; text-align: center; }
+.ph-slide .lk-close .lk-email b { font-weight: 800; white-space: nowrap; }
+.ph-slide .lk-qr b { display: block; font-size: calc(32 * var(--u)); font-weight: 800; }
+
+/* Three tests down the left, the riddle screenshot as tall as the slide allows. */
+.lk-tests { display: grid; grid-template-columns: minmax(0, 1fr) calc(680 * var(--u)); gap: calc(56 * var(--u)); align-items: center; }
+.lk-tests__list { display: grid; gap: calc(20 * var(--u)); }
+.ph-slide .lk-tests__list > .ph-card { gap: calc(10 * var(--u)); padding: calc(28 * var(--u)) calc(40 * var(--u)); }
+.lk-tests__shots { display: grid; justify-items: center; align-items: center; }
+.lk-tests__shots > * { grid-area: 1 / 1; }
+.lk-tests__shots .lk-guess-col .ph-slide__display { text-align: center; }
+.ph-slide .lk-tests__shots > [data-shot="nurse"] .ph-media__frame > img { width: calc(600 * var(--u)); height: auto; }
+.ph-slide .lk-tests__shots .lk-guess-col .ph-media__frame > img { width: calc(680 * var(--u)); height: auto; max-width: none; }
+.ph-slide .lk-tests__shots > .ph-media:not([data-shot]) .ph-media__frame > img { height: calc(744 * var(--u)); width: auto; max-width: none; max-height: none; }
+.ph-slide .lk-close .lk-words { gap: calc(28 * var(--u)); }
+.ph-slide .lk-close .lk-next { display: block; width: 100%; height: auto; border-radius: calc(24 * var(--u)); }
+.lk-catsdogs .lk-swap { justify-items: center; }
+.ph-slide .lk-catsdogs [data-shot="meme"] .ph-media__frame > img { width: calc(740 * var(--u)); }
+/* Muffins and chihuahuas: the plot stays, the photos join it on the right. Same height for both. */
+.lk-sidebyside { display: flex; justify-content: center; align-items: center; gap: calc(40 * var(--u)); }
+.ph-slide .lk-sidebyside .ph-media__frame > img { height: calc(662 * var(--u)); width: auto; max-width: none; max-height: none; }
+
+/* ---- Lesson 2 additions ---- */
+/* A word that replaces a blank in the same place. */
+.lk-slot { display: inline-grid; vertical-align: baseline; }
+.lk-slot > * { grid-area: 1 / 1; }
+.lk-sentences { display: grid; gap: calc(72 * var(--u)); }
+
+/* Placeholder for a screenshot David still has to capture. Shown until the file exists in media/. */
+.lk-ph { display: grid; align-content: center; gap: calc(16 * var(--u)); padding: calc(40 * var(--u)); border: calc(5 * var(--u)) dashed var(--heather); border-radius: calc(19 * var(--u)); background: var(--lilac-soft); color: var(--navy); }
+.lk-ph b { font-size: calc(36 * var(--u)); font-weight: 800; letter-spacing: 0.02em; }
+.lk-ph p { margin: 0; font-size: calc(28 * var(--u)); line-height: 1.35; }
+.lk-ph code { font-size: calc(24 * var(--u)); color: var(--text-muted); }
+
+/* Two screenshots side by side, same height. */
+.lk-two-shots { display: flex; justify-content: center; align-items: flex-start; gap: calc(48 * var(--u)); }
+.ph-slide .lk-two-shots .ph-media__frame > img { height: calc(var(--h, 560) * var(--u)); width: auto; max-width: none; max-height: none; }
+.ph-slide .lk-two-shots .lk-ph { height: calc(var(--h, 560) * var(--u)); width: calc(var(--w, 560) * var(--u)); box-sizing: border-box; }
+.lk-shot-label { margin: 0 0 calc(12 * var(--u)); font-size: calc(30 * var(--u)); font-weight: 800; }
+.lk-col { display: grid; align-content: start; }
+
+/* Chat bubbles typed on the slide. */
+.lk-bubble { justify-self: end; max-width: 100%; padding: calc(24 * var(--u)) calc(32 * var(--u)); border-radius: calc(28 * var(--u)); background: var(--lilac); color: var(--navy); font-size: calc(34 * var(--u)); line-height: 1.3; font-weight: 600; }
+.lk-bubble mark { background: var(--apricot); color: inherit; border-radius: calc(6 * var(--u)); padding: 0 calc(4 * var(--u)); }
+.lk-chats { display: grid; grid-template-columns: 1fr 1fr; gap: calc(56 * var(--u)); align-items: start; }
+.lk-chats .lk-col { gap: calc(24 * var(--u)); }
+.ph-slide .lk-chats .lk-ph { height: calc(300 * var(--u)); }
+
+/* Was the answer in the chat? Two columns. */
+.lk-table { display: grid; grid-template-columns: 1fr 1fr; gap: calc(40 * var(--u)); }
+.ph-slide .lk-table .ph-card { gap: calc(18 * var(--u)); padding: calc(36 * var(--u)) calc(44 * var(--u)); }
+.lk-table dl { margin: 0; display: grid; gap: calc(14 * var(--u)); }
+.lk-table dt { font-size: calc(24 * var(--u)); color: var(--text-muted); font-weight: 700; }
+.lk-table dd { margin: 0 0 calc(8 * var(--u)); font-size: calc(32 * var(--u)); line-height: 1.3; }
+.lk-table .lk-fix { font-weight: 800; }
+.lk-table h3 { margin: 0; }
+
+/* Three pickers in a row. */
+.lk-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(40 * var(--u)); }
+.ph-slide .lk-three .lk-ph { height: calc(520 * var(--u)); }
+.lk-three.is-four { grid-template-columns: repeat(4, 1fr); gap: calc(32 * var(--u)); }
+.ph-slide .lk-three .ph-media__frame > img { width: 100%; height: calc(520 * var(--u)); object-fit: contain; max-height: none; }
+.lk-sentences[style*="--fs"] .lk-sentence { font-size: calc(var(--fs) * var(--u)); }
+.lk-two-shots.is-wide { align-items: flex-start; }
+.lk-two-shots.is-wide > .lk-col { flex: 1 1 0; min-width: 0; }
+.ph-slide .lk-two-shots.is-wide .ph-media__frame > img { width: 100%; height: auto; }
+/* A screenshot David drops in later fills the same box its placeholder had, whatever its shape. */
+.ph-slide .lk-two-shots [data-box] .ph-media__frame > img { width: calc(var(--w, 560) * var(--u)); height: calc(var(--h, 560) * var(--u)); object-fit: contain; max-width: 100%; max-height: none; }
+.ph-slide .lk-chats [data-box] .ph-media__frame > img { width: 100%; height: calc(300 * var(--u)); object-fit: contain; object-position: top center; max-height: none; }
+
+/* Two screenshots stacked, each as wide as it needs at a fixed height. */
+.lk-rows { display: grid; gap: calc(28 * var(--u)); justify-items: start; }
+.lk-row .lk-shot-label { margin-bottom: calc(8 * var(--u)); }
+.ph-slide .lk-rows .ph-media__frame > img { height: calc(230 * var(--u)); width: auto; max-width: calc(1700 * var(--u)); max-height: none; object-fit: contain; }
+
+/* A role prompt on the left, its answer on the right, both in fixed boxes. */
+.lk-role { display: grid; grid-template-columns: 1fr 1fr; gap: calc(40 * var(--u)); align-items: start; }
+.lk-role .ph-media__frame { width: 100%; }
+.ph-slide .lk-role .ph-media__frame > img { width: 100%; height: auto; max-height: calc(660 * var(--u)); object-fit: contain; object-position: top; }
+.ph-slide .lk-chats [data-box] .ph-media__frame > img { height: calc(500 * var(--u)); }
+.ph-slide .lk-role .ph-media__frame > img { max-height: calc(600 * var(--u)); }
+
+/* Three portrait cards that come in one at a time: the whale, Memento, 50 First Dates. */
+.lk-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(28 * var(--u)); align-items: start; }
+.lk-cards .ph-media__frame { width: 100%; }
+.ph-slide .lk-cards .ph-media__frame > img { width: 100%; height: calc(450 * var(--u)); max-height: none; object-fit: cover; }
+.ph-slide .lk-cards .ph-media__caption { font-size: calc(22 * var(--u)); }
+
+/* Was the answer in the chat? Two big, plain verdicts. */
+.lk-verdict { display: grid; grid-template-columns: 1fr 1fr; gap: calc(56 * var(--u)); }
+.lk-v { display: grid; justify-items: start; gap: calc(20 * var(--u)); padding: calc(56 * var(--u)); background: var(--white); border: 1px solid var(--line); border-radius: calc(24 * var(--u)); }
+.lk-v__q { margin: 0; padding: calc(8 * var(--u)) calc(32 * var(--u)); border-radius: 999px; background: var(--navy); color: var(--white); font-size: calc(36 * var(--u)); font-weight: 800; }
+.lk-v__h { margin: calc(8 * var(--u)) 0 0; font-size: calc(72 * var(--u)); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); }
+.lk-v__p { margin: 0; font-size: calc(34 * var(--u)); line-height: 1.3; color: var(--text-muted); }
+.lk-v__fix { margin: calc(16 * var(--u)) 0 0; padding: calc(16 * var(--u)) calc(32 * var(--u)); border-radius: calc(16 * var(--u)); background: var(--cobalt); color: var(--white); font-size: calc(38 * var(--u)); font-weight: 800; }
+
+/* Same question: both bubbles the same size, so the two answers line up. */
+.lk-chats .lk-bubble { justify-self: stretch; box-sizing: border-box; min-height: calc(184 * var(--u)); margin: 0; }
+
+/* Today's news: search off, then search on beside it. */
+.lk-news { display: grid; grid-template-columns: 1fr 1fr; gap: calc(28 * var(--u)); align-items: start; }
+.lk-news .ph-media__frame { width: 100%; }
+.ph-slide .lk-news .ph-media__frame > img { width: 100%; height: auto; max-height: calc(620 * var(--u)); object-fit: contain; object-position: top; }
+.ph-slide .lk-stack [data-tall] .ph-media__frame { justify-self: center; width: auto; }
+.ph-slide .lk-stack [data-tall] .ph-media__frame > svg { height: calc(690 * var(--u)); width: auto; display: block; }
+.ph-slide .lk-stack [data-short] .ph-media__frame { justify-self: center; width: auto; }
+.ph-slide .lk-stack [data-short] .ph-media__frame > svg { height: calc(600 * var(--u)); width: auto; display: block; }
+.ph-slide .lk-stack > [data-fit] { justify-items: center; }
+.ph-slide .lk-stack > [data-fit] .ph-media__frame { width: auto; }
+.ph-slide .lk-stack > [data-fit] .ph-media__frame > img { width: auto; height: calc(560 * var(--u)); max-width: 100%; }
+.ph-slide .lk-three .ph-media__frame > img[src*="quotes-"] { height: calc(500 * var(--u)); }
+.ph-slide .lk-have { display: flex; align-items: center; flex-wrap: wrap; gap: calc(28 * var(--u)); max-width: none; }
+.lk-chip { display: inline-flex; align-items: center; gap: calc(14 * var(--u)); font-weight: 700; }
+.ph-slide .lk-chip .ph-glass__mark { width: calc(48 * var(--u)); height: calc(48 * var(--u)); font-size: calc(24 * var(--u)); margin: 0; }
+.ph-slide .lk-more { margin-top: 0; }
+.ph-slide .lk-have { flex-wrap: nowrap; width: max-content; white-space: nowrap; }
+/* Lesson 3 slide 4: two weeks side by side, picture above two ruled points */
+.lk-recap { display: grid; grid-template-columns: 1fr 1fr; gap: calc(64 * var(--u)); align-items: start; }
+.ph-slide .lk-recap .ph-media { margin: 0 0 calc(20 * var(--u)); }
+.ph-slide .lk-recap .ph-media__frame { height: calc(330 * var(--u)); display: flex; align-items: center; justify-content: center; }
+.ph-slide .lk-recap .ph-media__frame > img, .ph-slide .lk-recap .ph-media__frame > svg { max-height: 100%; width: auto; max-width: 100%; }
+/* Lesson 3: a small hill in the top right of the climbing slides, showing how far up we are */
+.ph-slide__main:has(> .lk-climb) { position: relative; }
+.lk-climb { position: absolute; top: calc(-6 * var(--u)); right: calc(8 * var(--u)); margin: 0; width: calc(240 * var(--u)); }
+.lk-climb img { display: block; width: 100%; height: auto; border-radius: calc(10 * var(--u)); box-shadow: 0 calc(4 * var(--u)) calc(14 * var(--u)) rgba(30, 30, 60, .18); }
+
+/* ---------------- Lesson 4 additions ---------------- */
+/* A big illustration beside the words, sized for the email-course line art (3:2) */
+.ph-slide .lk-beside .ph-media__frame > img[src*="art/"] { width: 100%; height: auto; }
+/* The tenant email: a fact table with the supporting words beside each fact */
+.lk-facts { width: 100%; border-collapse: collapse; font-size: calc(26 * var(--u)); line-height: 1.3; background: var(--white); border-radius: calc(19 * var(--u)); overflow: hidden; }
+.lk-facts th { text-align: left; padding: calc(14 * var(--u)) calc(20 * var(--u)); color: var(--cobalt); font-weight: 800; border-bottom: calc(3 * var(--u)) solid var(--navy); }
+.lk-facts td { padding: calc(12 * var(--u)) calc(20 * var(--u)); border-bottom: 1px solid var(--line); vertical-align: top; }
+.lk-facts td:last-child { color: var(--text-muted); }
+.lk-tenant .lk-mail { padding: calc(32 * var(--u)); background: var(--white); border: 1px solid var(--line); border-radius: calc(19 * var(--u)); font-size: calc(26 * var(--u)); line-height: 1.4; }
+.lk-tenant .lk-mail b { display: block; margin-bottom: calc(12 * var(--u)); color: var(--cobalt); }
+.lk-tenant { display: grid; grid-template-columns: calc(520 * var(--u)) minmax(0, 1fr); gap: calc(40 * var(--u)); align-items: start; }
+/* A file shown on screen: rules.md, a prompt, a folder listing */
+.lk-file { margin: 0; padding: calc(28 * var(--u)) calc(36 * var(--u)); background: var(--white); border: 1px solid var(--line); border-radius: calc(16 * var(--u)); font-size: calc(26 * var(--u)); line-height: 1.4; color: var(--navy); }
+.lk-file > b:first-child { display: block; margin-bottom: calc(10 * var(--u)); font-size: calc(22 * var(--u)); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.lk-file ol, .lk-file ul { margin: 0; padding-left: 1.2em; display: grid; gap: calc(6 * var(--u)); }
+.lk-file .is-new { background: var(--apricot); border-radius: calc(6 * var(--u)); padding: 0 calc(6 * var(--u)); }
+.lk-file.is-ai { border-left-color: var(--heather); background: var(--lilac-soft); }
+/* Urgency chips for the reply finder */
+.lk-urg { display: grid; gap: calc(18 * var(--u)); }
+.lk-urg p { margin: 0; display: grid; grid-template-columns: calc(150 * var(--u)) 1fr; gap: calc(20 * var(--u)); align-items: center; font-size: calc(32 * var(--u)); line-height: 1.3; }
+.lk-urg i { font-style: normal; text-align: center; padding: calc(6 * var(--u)) 0; border-radius: 999px; font-weight: 800; font-size: calc(26 * var(--u)); }
+.lk-urg .r { background: var(--error-soft); color: var(--error); }
+.lk-urg .a { background: var(--warning-soft); color: var(--warning); }
+.lk-urg .g { background: var(--disabled); color: var(--muted); }
+/* The five stages of the reply finder, as a small progress strip */
+.lk-stages { display: flex; gap: calc(12 * var(--u)); margin: 0 0 calc(24 * var(--u)); padding: 0; list-style: none; }
+.lk-stages li { padding: calc(6 * var(--u)) calc(20 * var(--u)); border-radius: 999px; background: var(--disabled); color: var(--muted); font-size: calc(22 * var(--u)); font-weight: 700; }
+.lk-stages li.is-on { background: var(--cobalt); color: var(--white); }
+.lk-stages li.is-done { background: var(--lilac); color: var(--navy); }
+/* Two columns of words, or words beside a shot, with the shot given most room */
+.lk-wide { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: calc(48 * var(--u)); align-items: start; }
+.lk-wide .ph-media__frame { width: 100%; }
+.lk-even { display: grid; grid-template-columns: 1fr 1fr; gap: calc(48 * var(--u)); align-items: start; }
+.lk-even .ph-media__frame { width: 100%; }
+/* Placeholder slots a little shorter, so a slide with words still fits */
+.lk-ph.is-short { min-height: calc(320 * var(--u)); }
+.lk-ph { min-height: calc(420 * var(--u)); }
+/* Close: four lessons in four cards */
+.ph-slide .ph-slide__cols[data-cols="4"] .ph-glass__text { font-size: calc(26 * var(--u)); }
+/* QR pair on the what-next slide */
+.lk-qrs { display: flex; gap: calc(64 * var(--u)); justify-content: center; align-items: start; }
+.lk-qrs > .lk-qr { width: calc(560 * var(--u)); }
+/* A caption under a placeholder on a dusk slide stays readable */
+.ph-slide--dusk .ph-media__caption { color: var(--ivory); }
+
+/* ---------------- Lesson 4, David's notes of 10 Dec ---------------- */
+/* No short last lines anywhere: Chrome rebalances, and pdf.cjs reports what's left */
+.ph-slide li, .ph-slide p, .ph-slide td, .ph-slide figcaption, .ph-slide .lk-mail { text-wrap: pretty; }
+/* Bio: portrait, career, then the LinkedIn code on the right */
+.lk-bio { grid-template-columns: calc(340 * var(--u)) minmax(0, 1fr) calc(300 * var(--u)); gap: calc(56 * var(--u)); }
+.ph-slide .lk-bio .lk-qr figcaption { font-size: calc(20 * var(--u)); }
+.ph-slide .lk-bio .lk-qr b { font-size: calc(26 * var(--u)); }
+/* Slide 5: four columns on shared rows, so labels, pictures and the ruled lines all line up */
+.lk-recap4 { grid-template-columns: 1fr 1fr 1fr 0.82fr; grid-template-rows: auto auto auto; column-gap: calc(56 * var(--u)); row-gap: 0; }
+.lk-recap4 > .lk-col { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: stretch; }
+.lk-recap4 .lk-shot-label { align-self: end; }
+.ph-slide .lk-recap4 .ph-media__frame > img[src*="qr-"] { height: 100%; width: auto; }
+.ph-slide .lk-recap4 .ph-rules > li { overflow-wrap: anywhere; }
+/* Definition slides: a big ruled list on its own */
+.lk-define { max-width: calc(1400 * var(--u)); }
+.ph-slide .lk-define .ph-rules > li { font-size: calc(38 * var(--u)); padding: calc(22 * var(--u)) 0; }
+/* Slide 19: when the table is in, its source words are tinted; hover a row and its words light up */
+.lk-src { border-radius: calc(4 * var(--u)); transition: background-color .15s ease; }
+.lk-tenant:has(.lk-facts-in:not(.rz-step-hidden)) .lk-src { background: var(--lilac); }
+.lk-facts tbody tr { transition: background-color .15s ease; cursor: default; }
+.lk-facts tbody tr:hover { background: #fff3a8; }
+.lk-tenant:has(tr[data-k="0"]:hover) .lk-src[data-k="0"],
+.lk-tenant:has(tr[data-k="1"]:hover) .lk-src[data-k="1"],
+.lk-tenant:has(tr[data-k="2"]:hover) .lk-src[data-k="2"],
+.lk-tenant:has(tr[data-k="3"]:hover) .lk-src[data-k="3"],
+.lk-tenant:has(tr[data-k="4"]:hover) .lk-src[data-k="4"],
+.lk-tenant:has(tr[data-k="5"]:hover) .lk-src[data-k="5"] { background: #ffe14d; box-shadow: 0 0 0 calc(3 * var(--u)) #ffe14d; }
+/* The boiler flowchart */
+.ph-slide [data-flow] .ph-media__frame { background: transparent; border: 0; padding: 0; }
+.lk-flow { display: block; width: 100%; height: auto; font-family: inherit; }
+/* Lists, captions, cells and card text: balanced lines, so a wrap is always worth it */
+.ph-slide li, .ph-slide figcaption, .ph-slide td, .ph-slide h3, .ph-slide .ph-glass__text, .ph-slide .lk-bubble, .ph-slide .ph-slide__lede { text-wrap: balance; }
+.ph-slide .ph-card p, .ph-slide .lk-urg p { text-wrap: balance; }
+.ph-slide .lk-career .ph-rules .ph-rules > li { font-size: calc(26 * var(--u)); padding-top: calc(6 * var(--u)); padding-bottom: 0; }
+.lk-facts th:nth-child(1) { width: 17%; } .lk-facts th:nth-child(2) { width: 36%; }
+
+/* "Is it a cog?" checklist marks (13 Dec) */
+.ph-slide .lk-mk { display: inline-grid; place-items: center; width: calc(56 * var(--u)); height: calc(56 * var(--u)); margin-right: calc(22 * var(--u)); border-radius: 999px; font-style: normal; font-weight: 800; font-size: calc(32 * var(--u)); vertical-align: middle; }
+.ph-slide .lk-mk.yes { background: var(--success-soft); color: var(--success); }
+.ph-slide .lk-mk.maybe { background: var(--warning-soft); color: var(--warning); }
+.ph-slide .lk-mk.do { background: var(--lilac-soft); color: var(--navy); }
+.ph-slide .lk-qr-side { justify-self: center; width: calc(420 * var(--u)); }
+.lk-beside.lk-beside-qr { grid-template-columns: minmax(0, 1fr) calc(480 * var(--u)); }
+.ph-slide .lk-checklist .ph-rules > li { display: grid; grid-template-columns: auto 1fr; align-items: center; }
+/* Two ChatGPT screenshots side by side on the cog slides (13 Dec) */
+.ph-slide .lk-cog2 .ph-media__frame, .ph-slide .lk-wide .ph-media[data-box] .ph-media__frame { width: fit-content; justify-self: start; }
+.ph-slide .lk-cog2 .ph-media__frame > img { height: calc(560 * var(--u)); width: auto; max-width: 100%; max-height: none; }
+.ph-slide .lk-wide .ph-media[data-box] .ph-media__frame > img { height: calc(620 * var(--u)); width: auto; max-width: 100%; max-height: none; }
+.ph-slide .lk-stack > [data-fit] .ph-media__frame > img[src*="cog-my-tasks"] { height: calc(780 * var(--u)); }
+.ph-slide .lk-cog2 .lk-shot-label { font-size: calc(26 * var(--u)); }
+/* Screenshots as pictures: no white box, a soft shadow, centred (13 Dec) */
+.ph-slide .lk-wide .ph-media[data-box], .ph-slide .lk-cog2 .ph-media[data-box] { justify-items: center; background: none; }
+.ph-slide .lk-wide .ph-media[data-box] .ph-media__frame, .ph-slide .lk-cog2 .ph-media[data-box] .ph-media__frame { background: none; border: 0; padding: 0; box-shadow: none; width: fit-content; justify-self: center; overflow: visible; }
+.ph-slide .lk-wide .ph-media[data-box] .ph-media__frame > img, .ph-slide .lk-cog2 .ph-media[data-box] .ph-media__frame > img { border-radius: calc(14 * var(--u)); box-shadow: 0 calc(18 * var(--u)) calc(48 * var(--u)) rgba(16, 22, 56, .20), 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(16, 22, 56, .10); }
+.ph-slide .lk-wide .ph-media[data-box] .ph-media__caption, .ph-slide .lk-cog2 .ph-media[data-box] .ph-media__caption { justify-self: center; margin-top: calc(18 * var(--u)); }
+.ph-slide .lk-swapshots { justify-items: center; }
+/* Slide 26: the ChatGPT accounts screenshot, big enough to read, shown as a picture (13 Dec) */
+.ph-slide .lk-beside:has(img:is([src*="accounts-upload"], [src*="folder-questions"])) { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+.ph-slide .lk-stack > [data-fit] .ph-media__frame:has(> img:is([src*="accounts-upload"], [src*="folder-questions"])) { background: none; border: 0; padding: 0; box-shadow: none; overflow: visible; }
+.ph-slide .lk-stack > [data-fit] .ph-media__frame > img:is([src*="accounts-upload"], [src*="folder-questions"]) { width: 100%; height: auto; max-height: calc(720 * var(--u)); object-fit: contain; border-radius: calc(14 * var(--u)); box-shadow: 0 calc(18 * var(--u)) calc(48 * var(--u)) rgba(16, 22, 56, .20), 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(16, 22, 56, .10); }
+/* Lenny slides 36-37: the ChatGPT answers big enough to read (13 Dec) */
+.ph-slide .lk-wide:has(img[src*="lenny-"]) { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr); }
+.ph-slide .lk-wide .ph-media[data-box] .ph-media__frame > img:is([src*="lenny-answer"], [src*="lenny-contrast"], [src*="lenny-frameworks"]) { height: calc(700 * var(--u)); }
+.ph-slide .lk-wide:has(img[src*="lenny-contrast"]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ph-slide .lk-wide:has(img[src*="lenny-contrast"]) .lk-bubble, .ph-slide .lk-wide:has(img[src*="lenny-contrast"]) [class*="bubble"] { font-size: calc(30 * var(--u)); }
+
+/* Work cog, click 2 and 3: lookup notes on the facts table, and the line underneath */
+.lk-facts .lk-lookup { display: block; margin-top: calc(4 * var(--u)); color: #c8261c; font-weight: 700; font-size: calc(21 * var(--u)); white-space: nowrap; }
+.lk-facts .lk-lookup::before { content: "\2190\00a0"; font-weight: 800; }
+.lk-checknote { grid-column: 1 / -1; margin: calc(28 * var(--u)) 0 0; text-align: center; font-size: calc(34 * var(--u)); font-weight: 800; color: var(--cobalt); }
+.lk-tenant .lk-checknote { grid-column: 1 / -1; }
+
+/* rules.md in two lists (14 Dec) */
+.lk-file .lk-rules-head { margin: 0 0 calc(6 * var(--u)); font-weight: 800; font-size: calc(26 * var(--u)); color: var(--navy); }
+.lk-file ul + .lk-rules-head { margin-top: calc(22 * var(--u)); }
+.ph-slide--dusk .ph-slide__main > .ph-slide__statement.lk-one-line { max-width: none; white-space: nowrap; }
