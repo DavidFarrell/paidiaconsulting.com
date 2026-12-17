@@ -33,17 +33,17 @@
 @media (min-width:960px){
  .hl-media::before{display:none}
  .hl-copy{max-width:740px}
- .hl-media::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(16,22,56,.62) 0,rgba(16,22,56,.42) 40%,rgba(16,22,56,.12) 75%,rgba(16,22,56,.05) 100%)}
- .hl-copy h1,.hl-copy h1 *{color:#fff!important}
- .hl-copy h1 .rot,.hl-copy h1 .rot *{color:#F8BE93!important}
- .hl-copy h1,.hl-intro{text-shadow:0 1px 18px rgba(16,22,56,.35)}
- .hl-intro{color:rgba(255,255,255,.94)!important}
- .hl-actions .mo-link{color:#fff!important}
+ .hl-media::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(17,29,52,0.62) 0,rgba(17,29,52,0.42) 40%,rgba(17,29,52,0.12) 75%,rgba(17,29,52,0.05) 100%)}
+ .hl-copy h1,.hl-copy h1 *{color:#ffffff!important}
+ .hl-copy h1 .rot,.hl-copy h1 .rot *{color:#ffffff!important}
+ .hl-copy h1,.hl-intro{text-shadow:0 1px 18px rgba(17,29,52,0.35)}
+ .hl-intro{color:#ffffff!important}
+ .hl-actions .mo-link{color:#ffffff!important}
 }
 </style>
 <style id="ws-2026-11-06">
 .mv-cd{display:none!important}
-.mv-fit{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid #d8cde0;display:grid;gap:8px;font-size:.9375rem;line-height:1.45;color:var(--navy)}
+.mv-fit{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid #ebe7fd;display:grid;gap:8px;font-size:.9375rem;line-height:1.45;color:var(--navy)}
 .mv-fit b{font-weight:700;margin-right:4px}
 .faq-cta{margin:32px 0 0}
 </style>
@@ -75,7 +75,7 @@
 <style id="qs-centre-2026-12-03">.mv-qs li::before{top:50%!important;transform:translateY(-50%)}.mv-week summary img{flex:none;width:48px;height:48px;display:block}</style>
 <style id="card-ticks-2026-12-03">.mv-ticks{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.mv-ticks li{border-bottom:0!important;padding:0 0 0 24px!important;font-size:.9375rem;white-space:nowrap}.mv-ticks li::before{top:3px!important;left:3px!important}.mv-incl-h{margin-bottom:2px!important}</style>
 </head>
-<body>
+<body data-page="workshop">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap bar">
   <a class="brand" href="./" aria-label="Paidia Consulting home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">paidia<small>Consulting</small></span></a>
@@ -155,7 +155,7 @@
 <section class="section mv-cal-sec" aria-labelledby="cal-h"><div class="wrap mv-cal-wrap">
   <div class="mv-cal-copy"><h2 class="display h-l" id="cal-h">When it runs</h2>
     <p class="mv-lead">Three weeks, from 9 to 28 February. Each week, a live teaching session and a live interactive seminar, online. Live sessions on Tuesdays, 2 to 4pm UK time.</p></div>
-  <figure class="mv-cal" aria-label="Calendar: the course runs from 9 February to 28 February 2027">
+  <figure class="mv-cal" aria-label="Calendar: the course runs from 9 February to 28 February 2027, with live sessions on Tuesday 9, 16 and 23 February">
     <figcaption class="mv-cal-h"><b>February</b> 2027</figcaption>
     <div class="mv-cal-grid" aria-hidden="true">
       <span class="mv-cal-dow">M</span>
@@ -173,27 +173,28 @@
       <span class="mv-cal-d">6</span>
       <span class="mv-cal-d">7</span>
       <span class="mv-cal-d">8</span>
-      <span class="mv-cal-d is-on is-first">9</span>
+      <span class="mv-cal-d is-on is-first is-session">9</span>
       <span class="mv-cal-d is-on">10</span>
       <span class="mv-cal-d is-on">11</span>
       <span class="mv-cal-d is-on">12</span>
       <span class="mv-cal-d is-on">13</span>
       <span class="mv-cal-d is-on is-last">14</span>
       <span class="mv-cal-d is-on is-first">15</span>
-      <span class="mv-cal-d is-on">16</span>
+      <span class="mv-cal-d is-on is-session">16</span>
       <span class="mv-cal-d is-on">17</span>
       <span class="mv-cal-d is-on">18</span>
       <span class="mv-cal-d is-on">19</span>
       <span class="mv-cal-d is-on">20</span>
       <span class="mv-cal-d is-on is-last">21</span>
       <span class="mv-cal-d is-on is-first">22</span>
-      <span class="mv-cal-d is-on">23</span>
+      <span class="mv-cal-d is-on is-session">23</span>
       <span class="mv-cal-d is-on">24</span>
       <span class="mv-cal-d is-on">25</span>
       <span class="mv-cal-d is-on">26</span>
       <span class="mv-cal-d is-on">27</span>
       <span class="mv-cal-d is-on is-last">28</span>
     </div>
+    <p class="mv-cal-key" aria-hidden="true"><span>Course weeks</span><span class="is-session">Live sessions</span></p>
   </figure>
 </div></section>
 
@@ -259,7 +260,7 @@
 
 <div class="w-sticky" aria-hidden="true"><div class="wrap w-sticky-in"><span class="w-sticky-t"><b class="st-l">Design a robust software factory for your team</b><b class="st-s">Software factory course</b><span>Starts 9 Feb, £1,299 + VAT</span></span><a class="btn" href="https://maven.com/paidia/ai-factory?utm_source=website" tabindex="-1">Sign up for this course</a></div></div>
 </main>
-<footer class="site-footer"><div class="wrap">
+<footer class="site-footer"><img class="d4s-fox d4s-fox--foot" src="assets/brand/fox-still.png" alt="" width="218" height="104" loading="lazy" decoding="async"><div class="wrap">
   <div class="foot-bottom"><span>© 2026 Paidia Consulting Ltd, London, UK. <a href="mailto:info@paidiaconsulting.com">info@paidiaconsulting.com</a></span><span style="display:inline-flex;flex-wrap:wrap;gap:8px 24px"><a href="updates.html">Free updates</a><a href="privacy.html">Privacy</a></span></div>
 </div></footer>
 <script src="assets/site.min.js"></script>
