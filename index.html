@@ -6,7 +6,7 @@
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#ffffff;color:#111d34}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Paidia Consulting | AI consultancy</title>
 <meta name="description" content="You are using AI like everyone else? Good, here's what's next. We show you what&rsquo;s possible, and get you there: the newest ways to work with AI, whatever your department, beyond generic prompting.">
-<meta name="theme-color" content="#fdf5f0">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paidia Consulting">
 <meta property="og:title" content="Paidia Consulting | AI consultancy">
@@ -196,6 +196,19 @@ html body mark { background:linear-gradient(transparent 55%, var(--d4-wash) 55%)
 html body .mv-cal-d.is-on, html body .mv-cal-d.is-on.is-first, html body .mv-cal-d.is-on.is-last { background:var(--d4-soft) !important; border:0 !important; border-radius:8px !important; color:var(--d4-navy) !important; font-weight:600 !important; }
 html body .mv-cal-d.is-session, html body .mv-cal-d.is-on.is-session { background:var(--d4-violet) !important; color:var(--d4-white) !important; font-weight:800 !important; }
 html body .mv-cal-key span.is-session::before { background:var(--d4-violet); }
+
+
+
+html body[data-page="about"] .page-hero { gap:0 !important; }
+html body[data-page="about"] .page-hero .lede { max-width:32em !important; text-wrap:balance; }
+
+@media (max-width: 600px) {
+  html body[data-page="about"] .team .person > img { max-width:210px !important; } }
+html body[data-page="about"] div.wrap > div.team > div.person > span.r { color:var(--d4-violet) !important; font-weight:600; }
+
+@media (min-width: 601px) {
+  html body[data-page="about"] .team { align-items:stretch !important; }
+  html body[data-page="about"] .team > .person { grid-template-rows:auto auto auto 1fr auto; } }
 
 
 

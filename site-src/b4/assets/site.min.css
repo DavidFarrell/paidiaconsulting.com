@@ -285,6 +285,37 @@ html body .mv-cal-key span.is-session::before { background:var(--d4-violet); }
 
 
 
+html body[data-page="about"] .page-hero { gap:0 !important; }
+html body[data-page="about"] .page-hero h1.ab-h1 { margin:0 0 28px !important; }
+html body[data-page="about"] .page-hero h1.ab-h1 .ab-em { color:var(--d4-violet); }
+html body[data-page="about"] .page-hero .lede { max-width:32em !important; text-wrap:balance; }
+@media (max-width: 900px) { html body[data-page="about"] .page-hero h1.ab-h1 { margin-bottom:24px !important; } }
+
+@media (min-width: 601px) and (max-width: 860px) {
+  html body[data-page="about"] .founder .bio > details.ab-more { grid-column:1 / -1; min-width:0; } }
+
+@media (max-width: 600px) {
+  html body[data-page="about"] .founder > img { max-width:240px !important; }
+  html body[data-page="about"] .team .person > img { max-width:210px !important; } }
+
+html body[data-page="about"] div.wrap > div.team > div.person > h3.tm-name { margin:0; font-family:Manrope, system-ui, sans-serif; font-size:var(--d4-fs-subtitle) !important; font-weight:600; line-height:1.6; letter-spacing:normal; color:var(--d4-navy); }
+html body[data-page="about"] div.wrap > div.team > div.person > span.r { color:var(--d4-violet) !important; font-weight:600; }
+
+@media (min-width: 601px) {
+  html body[data-page="about"] .team { align-items:stretch !important; }
+  html body[data-page="about"] .team > .person { grid-template-rows:auto auto auto 1fr auto; }
+  html body[data-page="about"] .team > .person > .tm-li { align-self:end; } }
+
+html body[data-page="about"] .pull > blockquote .q-open { color:var(--d4-violet); font-weight:800; }
+html body[data-page="about"] .pull > blockquote .q-key { font-weight:600; }
+
+html body[data-page="about"] .cats-row > .cat { align-items:start !important; }
+@media (min-width: 721px) {
+  html body[data-page="about"] #team.about-team { padding-bottom:168px !important; }
+  html body[data-page="about"] #team.about-team::after { height:132px; } }
+
+
+
 html body.home { --d4-sky:#d6e0fc; --d4-sun:#ffffff; }
 
 
