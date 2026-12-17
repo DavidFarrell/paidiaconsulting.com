@@ -338,6 +338,53 @@ html body.home[data-page] #what .wd > li > .wd-mark { display:block; width:56px;
 @media (max-width: 900px) { html body.home[data-page] #what .wd > li > .wd-mark { width:48px; height:48px; margin-bottom:8px; } }
 
 
+html body.home[data-page] section#work { position:relative; isolation:isolate; overflow:hidden; background:var(--d4-night) !important;
+  background-image:radial-gradient(70% 90% at 80% -10%, rgb(86 67 184 / .55), transparent 65%) !important; padding-block:88px 220px !important; }
+html body.home[data-page] section#work::before { display:none !important; }
+html body.home[data-page] section#work::after { content:"" !important; display:block !important; position:absolute; left:0; right:0; bottom:-1px; top:auto !important; height:220px !important; z-index:0 !important; pointer-events:none;
+  -webkit-mask-image:none !important; mask-image:none !important; opacity:1 !important;
+  background:no-repeat center bottom / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 220' preserveAspectRatio='none'%3E%3Cpath d='M0 120C180 92 330 70 520 84S860 60 1040 40 1320 30 1440 22V220H0Z' fill='%231d2a52'/%3E%3Cpath d='M0 160C200 132 380 120 600 132S940 104 1120 92 1360 86 1440 80V220H0Z' fill='%232c2f6a'/%3E%3Cpath d='M0 196C220 176 420 166 640 174S1000 156 1180 150 1380 146 1440 144V220H0Z' fill='%23ebe7fd'/%3E%3C/svg%3E") !important; }
+html body.home[data-page] section#work > .wrap { position:relative; z-index:1; }
+html body.home[data-page] section#work .cs-head h2 { color:var(--d4-white) !important; }
+html body.home[data-page] section#work .cs-head .tlink, html body.home[data-page] section#work .cs-head .tlink * { color:var(--d4-wash) !important; }
+html body.home[data-page] section#work .cs-grid { position:relative; gap:0 !important; margin-top:56px !important; }
+
+html body.home[data-page] section#work .cs-grid::before { content:""; position:absolute; top:-24px; left:calc(50% - 50vw); width:100vw; height:48px; pointer-events:none;
+  background:no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M-20 38C200 34 300 30 420 31S700 32 820 30 1120 24 1460 10' stroke='%23ae7eff' stroke-opacity='.7' stroke-width='2' stroke-dasharray='2 8' stroke-linecap='round' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+html body.home[data-page] section#work .cs-card { position:relative; background:transparent !important; box-shadow:none !important; border:0 !important; border-radius:0 !important; padding:44px 28px 8px 0 !important; color:var(--d4-cloud, #e6e9f4) !important; }
+html body.home[data-page] section#work .cs-grid > li + li .cs-card { padding-left:28px !important; border-left:1px solid rgb(220 211 251 / .18) !important; }
+html body.home[data-page] section#work .cs-card::before { content:""; position:absolute; top:0; left:0; width:13px; height:13px; border-radius:50%; background:var(--d4-night); border:3px solid #ae7eff; box-sizing:border-box; }
+html body.home[data-page] section#work .cs-grid > li + li .cs-card::before { left:22px; }
+html body.home[data-page] section#work a.cs-card:focus-visible { outline:2px solid var(--d4-wash) !important; outline-offset:6px; }
+html body.home[data-page] section#work .cs-logo { filter:brightness(0) invert(1) !important; opacity:.85 !important; }
+html body.home[data-page] section#work .cs-logo-svg svg { fill:var(--d4-white) !important; }
+html body.home[data-page] section#work .cs-fig { color:var(--d4-wash) !important; font-size:var(--d4-fs-display) !important; line-height:1 !important; letter-spacing:-0.04em !important; margin-top:18px !important; }
+html body.home[data-page] section#work .cs-unit { color:var(--d4-white) !important; }
+html body.home[data-page] section#work .cs-t { color:rgb(230 233 244 / .85) !important; }
+
+html body.home[data-page] section#what { background:var(--d4-soft) !important; background-image:none !important; margin-top:-1px; }
+html body.home[data-page] section#what::before, html body.home[data-page] section#what::after { display:none !important; }
+
+html body.home[data-page] section#say .ws-grid > figure.ws-q.is-featured { background:var(--d4-soft) !important; color:var(--d4-navy) !important; }
+html body.home[data-page] section#say .ws-grid > figure.ws-q.is-featured blockquote, html body.home[data-page] section#say .ws-grid > figure.ws-q.is-featured figcaption b { color:var(--d4-navy) !important; }
+html body.home[data-page] section#say .ws-grid > figure.ws-q.is-featured figcaption { color:var(--d4-muted) !important; }
+html body.home[data-page] section#say .ws-grid > figure.ws-q.is-featured .ws-mark { color:var(--d4-violet) !important; }
+html body.home[data-page] section#say .ws-grid > figure.ws-q.is-featured .ws-logo { background:transparent !important; padding:0 !important; filter:grayscale(1) !important; }
+
+html body.home[data-page] main a.tlink > span[aria-hidden], html body.home[data-page] main a.svr-more > span[aria-hidden], html body.home[data-page] main .hl-actions a > span[aria-hidden] { display:none !important; }
+@media (max-width: 900px) {
+  html body.home[data-page] section#work { padding-block:64px 160px !important; }
+  html body.home[data-page] section#work::after { height:140px !important; }
+  html body.home[data-page] section#work .cs-grid { margin-top:40px !important; }
+  
+  html body.home[data-page] section#work .cs-grid::before { top:6px; bottom:0; left:5px; width:3px; height:auto;
+    background:repeating-linear-gradient(to bottom, rgb(174 126 255 / .7) 0 2px, transparent 2px 10px) !important; }
+  html body.home[data-page] section#work .cs-card, html body.home[data-page] section#work .cs-grid > li + li .cs-card { padding:0 0 36px 36px !important; border-left:0 !important; }
+  html body.home[data-page] section#work .cs-card::before, html body.home[data-page] section#work .cs-grid > li + li .cs-card::before { top:2px; left:0; }
+  html body.home[data-page] section#work .cs-fig { font-size:var(--d4-fs-stat) !important; margin-top:12px !important; } }
+@media (forced-colors: active) { html body.home[data-page] section#work::after, html body.home[data-page] section#work .cs-grid::before { display:none !important; } }
+
+
 
 
 :root { --d4-fs-display: 64px; --d4-fs-stat: 60px; --d4-fs-heading: 44px; --d4-fs-title: 28px; --d4-fs-lede: 22px; --d4-fs-subtitle: 20px; --d4-fs-body: 17px; --d4-fs-small: 15px; --d4-fs-caption: 14px; }

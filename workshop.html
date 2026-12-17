@@ -298,6 +298,38 @@ html body.home[data-page] #say .ws-q.is-featured .ws-logo { background:var(--d4-
 @media (forced-colors: active) {  html body.home #say::after, html body.home #work::after, html body.home .hl-media::before { display:none; } }
 
 
+html body.home[data-page] section#work { position:relative; isolation:isolate; overflow:hidden; background:var(--d4-night) !important;
+  background-image:radial-gradient(70% 90% at 80% -10%, rgb(86 67 184 / .55), transparent 65%) !important; padding-block:88px 220px !important; }
+html body.home[data-page] section#work::before { display:none !important; }
+html body.home[data-page] section#work::after { content:"" !important; display:block !important; position:absolute; left:0; right:0; bottom:-1px; top:auto !important; height:220px !important; z-index:0 !important; pointer-events:none;
+  -webkit-mask-image:none !important; mask-image:none !important; opacity:1 !important;
+  background:no-repeat center bottom / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 220' preserveAspectRatio='none'%3E%3Cpath d='M0 120C180 92 330 70 520 84S860 60 1040 40 1320 30 1440 22V220H0Z' fill='%231d2a52'/%3E%3Cpath d='M0 160C200 132 380 120 600 132S940 104 1120 92 1360 86 1440 80V220H0Z' fill='%232c2f6a'/%3E%3Cpath d='M0 196C220 176 420 166 640 174S1000 156 1180 150 1380 146 1440 144V220H0Z' fill='%23ebe7fd'/%3E%3C/svg%3E") !important; }
+html body.home[data-page] section#work > .wrap { position:relative; z-index:1; }
+html body.home[data-page] section#work .cs-grid { position:relative; gap:0 !important; margin-top:56px !important; }
+
+html body.home[data-page] section#work .cs-grid::before { content:""; position:absolute; top:-24px; left:calc(50% - 50vw); width:100vw; height:48px; pointer-events:none;
+  background:no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M-20 38C200 34 300 30 420 31S700 32 820 30 1120 24 1460 10' stroke='%23ae7eff' stroke-opacity='.7' stroke-width='2' stroke-dasharray='2 8' stroke-linecap='round' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+
+html body.home[data-page] section#what { background:var(--d4-soft) !important; background-image:none !important; margin-top:-1px; }
+html body.home[data-page] section#what::before, html body.home[data-page] section#what::after { display:none !important; }
+
+html body.home[data-page] section#say .ws-grid > figure.ws-q.is-featured { background:var(--d4-soft) !important; color:var(--d4-navy) !important; }
+html body.home[data-page] section#say .ws-grid > figure.ws-q.is-featured blockquote, html body.home[data-page] section#say .ws-grid > figure.ws-q.is-featured figcaption b { color:var(--d4-navy) !important; }
+html body.home[data-page] section#say .ws-grid > figure.ws-q.is-featured figcaption { color:var(--d4-muted) !important; }
+html body.home[data-page] section#say .ws-grid > figure.ws-q.is-featured .ws-mark { color:var(--d4-violet) !important; }
+html body.home[data-page] section#say .ws-grid > figure.ws-q.is-featured .ws-logo { background:transparent !important; padding:0 !important; filter:grayscale(1) !important; }
+
+ html body.home[data-page] main .hl-actions a > span[aria-hidden] { display:none !important; }
+@media (max-width: 900px) {
+  html body.home[data-page] section#work { padding-block:64px 160px !important; }
+  html body.home[data-page] section#work::after { height:140px !important; }
+  html body.home[data-page] section#work .cs-grid { margin-top:40px !important; }
+  
+  html body.home[data-page] section#work .cs-grid::before { top:6px; bottom:0; left:5px; width:3px; height:auto;
+    background:repeating-linear-gradient(to bottom, rgb(174 126 255 / .7) 0 2px, transparent 2px 10px) !important; } }
+@media (forced-colors: active) { html body.home[data-page] section#work::after, html body.home[data-page] section#work .cs-grid::before { display:none !important; } }
+
+
 
 
 :root { --d4-fs-display: 64px; --d4-fs-stat: 60px; --d4-fs-heading: 44px; --d4-fs-title: 28px; --d4-fs-lede: 22px; --d4-fs-subtitle: 20px; --d4-fs-body: 17px; --d4-fs-small: 15px; --d4-fs-caption: 14px; }
