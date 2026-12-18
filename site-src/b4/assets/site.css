@@ -3954,7 +3954,7 @@ html body.home[data-page] #say .ws-grid > figure.ws-q > figcaption, html body.ho
 html body.home[data-page] #say .ws-grid > figure.ws-q > figcaption b { color:var(--d4-navy) !important; }
 html body.home[data-page] #say .ws-grid > figure.ws-q .ws-logo { position:absolute !important; top:28px !important; right:24px !important; left:auto !important; transform:none !important;
   height:34px !important; width:auto !important; max-width:104px !important; object-fit:contain; object-position:right top; background:none !important; padding:0 !important; filter:grayscale(1) !important; opacity:.85 !important; }
-@media (max-width: 1099px) { html body.home[data-page] #say .ws-grid { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 1199px) { html body.home[data-page] #say .ws-grid { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; } }
 @media (max-width: 600px) { html body.home[data-page] #say .ws-grid { grid-template-columns:minmax(0, 1fr) !important; }
   html body.home[data-page] #say .ws-grid > figure.ws-q { padding:24px 20px 20px !important; }
   html body.home[data-page] #say .ws-grid > figure.ws-q .ws-logo { top:24px !important; right:20px !important; height:30px !important; } }
