@@ -3930,6 +3930,41 @@ html body.home[data-page] section.logos .trow > img.lg-adobe { height:26px !impo
 
 
 
+@media (min-width: 1100px) {
+  html body.home[data-page] #mo .hl-copy { max-width:1000px !important; }
+  html body.home[data-page] #mo-h1 .h1-l { display:block; white-space:nowrap; }
+  html body.home[data-page] #mo .hl-intro, html body.home[data-page] #mo .hl-actions { max-width:620px; } }
+
+@media (min-width: 901px) {
+  html body.home[data-page] section#about .ab { grid-template-rows:auto auto; row-gap:40px; }
+  html body.home[data-page] section#about #about-h { grid-column:1 / -1 !important; grid-row:1 !important; max-width:none !important; text-wrap:balance; }
+  html body.home[data-page] section#about .ab-photo { grid-column:1 !important; grid-row:2 !important; align-self:start; }
+  html body.home[data-page] section#about .ab-copy { grid-column:2 !important; grid-row:2 !important; align-self:start; }
+  html body.home[data-page] section#about .ab-copy .ab-lede, html body.home[data-page] section#about .ab-copy > p { max-width:none !important; } }
+
+html body.home[data-page] #say .ws-grid { grid-template-columns:repeat(3, minmax(0, 1fr)) !important; grid-auto-rows:auto !important; align-items:stretch !important; }
+html body.home[data-page] #say .ws-grid > figure.ws-q { grid-column:auto !important; grid-row:auto !important; }
+html body.home[data-page] #say .ws-grid > figure.ws-q.is-featured { grid-column:1 / -1 !important; grid-row:1 !important; grid-template-rows:auto auto auto !important; padding:36px 44px 32px !important; }
+html body.home[data-page] #say .ws-grid > figure.ws-q.is-featured blockquote { align-self:start !important; margin:16px 0 28px !important; max-width:42ch; text-wrap:balance; }
+html body.home[data-page] #say .ws-grid > figure.ws-q.is-featured figcaption:has(.ws-logo) { padding-right:190px; }
+html body.home[data-page] #say .ws-grid > figure.ws-q.is-featured .ws-logo { height:72px !important; max-width:170px !important; opacity:1 !important; filter:none !important; }
+html body.home[data-page] #say .ws-grid > figure.ws-q:not(.is-featured) .ws-logo { height:28px !important; max-width:104px !important; }
+@media (max-width: 900px) {
+  html body.home[data-page] #say .ws-grid { grid-template-columns:minmax(0, 1fr) !important; }
+  html body.home[data-page] #say .ws-grid > figure.ws-q.is-featured { padding:28px 24px !important; }
+  html body.home[data-page] #say .ws-grid > figure.ws-q.is-featured figcaption:has(.ws-logo) { padding-right:120px; }
+  html body.home[data-page] #say .ws-grid > figure.ws-q.is-featured .ws-logo { height:40px !important; max-width:110px !important; } }
+
+
+@media (min-width: 601px) and (max-width: 900px) {
+  html body.home[data-page] section#about .ab { display:block !important; }
+  html body.home[data-page] section#about .ab > * + * { margin-top:24px !important; }
+  html body.home[data-page] section#about .ab-photo { display:block; width:300px !important; max-width:100% !important; }
+  html body.home[data-page] section#about .ab-copy { display:block !important; width:auto !important; }
+  html body.home[data-page] section#about .ab-copy > * + * { margin-top:16px; } }
+
+
+
 
 :root { --d4-fs-display: 64px; --d4-fs-stat: 60px; --d4-fs-heading: 44px; --d4-fs-title: 28px; --d4-fs-lede: 22px; --d4-fs-subtitle: 20px; --d4-fs-body: 17px; --d4-fs-small: 15px; --d4-fs-caption: 14px; }
 @media (max-width: 900px) { :root { --d4-fs-display: 36px; --d4-fs-stat: 44px; --d4-fs-heading: 28px; --d4-fs-title: 22px; --d4-fs-lede: 20px; --d4-fs-subtitle: 18px; --d4-fs-body: 17px; --d4-fs-small: 15px; --d4-fs-caption: 14px; } }
