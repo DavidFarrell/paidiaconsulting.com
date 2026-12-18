@@ -357,6 +357,28 @@ html body.home[data-page] section#say .ws-grid > figure.ws-q.is-featured .ws-log
 
 
 
+@media (min-width: 1100px) {
+  html body.home[data-page] #mo .hl-copy { max-width:1000px !important; }
+  html body.home[data-page] #mo .hl-intro, html body.home[data-page] #mo .hl-actions { max-width:620px; } }
+
+html body.home[data-page] #say .ws-grid { grid-template-columns:repeat(4, minmax(0, 1fr)) !important; grid-auto-rows:auto !important; gap:20px !important; align-items:stretch !important; }
+html body.home[data-page] #say .ws-grid > figure.ws-q, html body.home[data-page] #say .ws-grid > figure.ws-q.is-featured { position:relative; grid-column:auto !important; grid-row:auto !important; display:grid !important;
+  grid-template-columns:minmax(0, 1fr) !important; grid-template-rows:auto 1fr auto !important; padding:28px 24px 24px !important; margin:0 !important; cursor:default !important;
+  background:var(--d4-white) !important; color:var(--d4-navy) !important; transform:none !important; }
+html body.home[data-page] #say .ws-grid > figure.ws-q > .ws-mark { display:block !important; color:var(--d4-violet) !important; font-size:56px !important; line-height:1 !important; height:38px !important; overflow:visible; margin:0 0 16px !important; padding-right:120px; }
+html body.home[data-page] #say .ws-grid > figure.ws-q > blockquote { align-self:start !important; margin:0 0 24px !important; max-width:none !important; color:var(--d4-navy) !important;
+  font-size:var(--d4-fs-subtitle) !important; line-height:1.4 !important; font-weight:500 !important; letter-spacing:normal !important; }
+html body.home[data-page] #say .ws-grid > figure.ws-q > figcaption, html body.home[data-page] #say .ws-grid > figure.ws-q > figcaption:has(.ws-logo) { position:static !important; align-self:end; padding-right:0 !important; color:var(--d4-muted) !important; }
+html body.home[data-page] #say .ws-grid > figure.ws-q > figcaption b { color:var(--d4-navy) !important; }
+html body.home[data-page] #say .ws-grid > figure.ws-q .ws-logo { position:absolute !important; top:28px !important; right:24px !important; left:auto !important; transform:none !important;
+  height:34px !important; width:auto !important; max-width:104px !important; object-fit:contain; object-position:right top; background:none !important; padding:0 !important; filter:grayscale(1) !important; opacity:.85 !important; }
+@media (max-width: 1099px) { html body.home[data-page] #say .ws-grid { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 600px) { html body.home[data-page] #say .ws-grid { grid-template-columns:minmax(0, 1fr) !important; }
+  html body.home[data-page] #say .ws-grid > figure.ws-q { padding:24px 20px 20px !important; }
+  html body.home[data-page] #say .ws-grid > figure.ws-q .ws-logo { top:24px !important; right:20px !important; height:30px !important; } }
+
+
+
 
 :root { --d4-fs-display: 64px; --d4-fs-stat: 60px; --d4-fs-heading: 44px; --d4-fs-title: 28px; --d4-fs-lede: 22px; --d4-fs-subtitle: 20px; --d4-fs-body: 17px; --d4-fs-small: 15px; --d4-fs-caption: 14px; }
 @media (max-width: 900px) { :root { --d4-fs-display: 36px; --d4-fs-stat: 44px; --d4-fs-heading: 28px; --d4-fs-title: 22px; --d4-fs-lede: 20px; --d4-fs-subtitle: 18px; --d4-fs-body: 17px; --d4-fs-small: 15px; --d4-fs-caption: 14px; } }
