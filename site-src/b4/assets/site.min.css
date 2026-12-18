@@ -552,6 +552,13 @@ html body.home[data-page] main a.tlink > span[aria-hidden], html body.home[data-
  html body.home[data-page] section#what ol.wd > li > p { grid-column:3; grid-row:2; margin:6px 0 0 !important; max-width:56ch; } }
 
 
+html body.home[data-page] section.logos .trow > img.lg-wg { height:52px !important; }
+html body.home[data-page] section.logos .trow > img.lg-adobe { height:26px !important; }
+@media (max-width: 900px) {
+  html body.home[data-page] section.logos .trow > img.lg-wg { height:42px !important; }
+  html body.home[data-page] section.logos .trow > img.lg-adobe { height:21px !important; } }
+
+
 
 
 :root { --d4-fs-display: 64px; --d4-fs-stat: 60px; --d4-fs-heading: 44px; --d4-fs-title: 28px; --d4-fs-lede: 22px; --d4-fs-subtitle: 20px; --d4-fs-body: 17px; --d4-fs-small: 15px; --d4-fs-caption: 14px; }
