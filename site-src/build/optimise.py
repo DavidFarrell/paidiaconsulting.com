@@ -18,7 +18,7 @@ SRC = PROJECT / "B4 unzipped"
 OUT = PROJECT / "B4 optimised"
 VENDOR = Path(__file__).resolve().parent / "vendor"
 
-ALL_STEPS = ["shell", "fixes", "privacy", "formnotes", "newlogo", "fonts", "css", "preload", "gsap", "favicons", "social", "integrations", "prune", "notfound"]
+ALL_STEPS = ["shell", "fixes", "privacy", "formnotes", "newlogo", "fonts", "css", "preload", "gsap", "favicons", "social", "integrations", "prune", "notfound", "counter"]
 
 
 def fresh_copy():
@@ -380,7 +380,7 @@ def step_fixes():
 # 10 Dec 2026 (Nikki): free updates by topic (updates page and the contact form's tick boxes); 2.5 says
 # what we collect for them (email, topics chosen, role and name if given) and that people confirm by email.
 
-PRIVACY_DATE = "10 December 2026"
+PRIVACY_DATE = "21 December 2026"
 PRIVACY_EDITS = [
     ("Last updated 4 May 2026.", f"Last updated {PRIVACY_DATE}."),
     ("<h3>2.2 Business Enquiries</h3>\n        <p>When you contact us via email, we collect:</p>",
@@ -394,7 +394,15 @@ PRIVACY_EDITS = [
      "Where you have given explicit consent (e.g., for research participation, or to receive our email course and updates)"),
     ("email services, and accounting software,",
      "email services, website form handling (Formspark), email course and mailing list (MailerLite), "
-     "and accounting software,"),
+     "counting website visits (GoatCounter), and accounting software,"),
+    # 21 Dec 2026: visits and link clicks are counted with GoatCounter (see step_counter).
+    ("Our main website (paidiaconsulting.com) does not use cookies, analytics, or tracking technologies. "
+     "We do not collect any personal data from casual website visitors.",
+     "Our main website (paidiaconsulting.com) does not use cookies and stores nothing on your device. "
+     "To see which pages and links are used, we count visits with GoatCounter, a privacy-friendly analytics service. "
+     "It records the page you view, the site that sent you, which of our links and buttons you click, and your browser, "
+     "type of device and country. It does not record your IP address or anything else that identifies you, and it does "
+     "not follow you across other websites. We do not collect any personal data from casual website visitors."),
     ("<li><strong>Research data:</strong> As specified by the research institution's ethics approval and data management plan</li>",
      "<li><strong>Research data:</strong> As specified by the research institution's ethics approval and data management plan</li>\n"
      "          <li><strong>Email course and update subscribers:</strong> Until you unsubscribe</li>"),
@@ -533,9 +541,79 @@ def step_notfound():
     page.write_text(html.replace("</body>", fix + "\n</body>"))
 
 
+# --- Step: count visits and clicks with GoatCounter (21 Dec 2026) -----------------
+# GoatCounter (paidia.goatcounter.com) counts page views without cookies or anything stored on
+# the visitor's device; the privacy step says so in 2.1. The script tag goes before </body> on every
+# page, and the links and buttons worth counting get a data-goatcounter-click name here, by address,
+# so Nikki's next export needs no change. A click shows in GoatCounter as an event under that name,
+# with the page it was on as its referrer. Set "goatcounter" in config.json to "" to switch it off.
+
+# Readable names for known videos and lessons; anything new falls back to its id.
+CLICK_LABELS = {
+    "pHAtwgXYkEg": "non-techies-1", "wyfmtByl8Jw": "non-techies-2", "fdpDyLW3eZk": "non-techies-3",
+    "DNXDW81Em30": "non-techies-4", "AM115AQ9JxA": "factory-1",
+    "eb1b31": "factory-1", "ffe13a": "factory-2", "2266d6": "factory-3", "51d235": "factory-4",
+}
+
+
+def click_name(href):
+    m = re.match(r"https://www\.youtube\.com/watch\?v=([\w-]+)", href)
+    if m:
+        return "youtube-" + CLICK_LABELS.get(m.group(1), m.group(1))
+    m = re.match(r"https://maven\.com/p/(\w+)", href)
+    if m:
+        return "maven-lesson-" + CLICK_LABELS.get(m.group(1), m.group(1))
+    if href.startswith("https://maven.com/paidia/"):
+        return "maven-course-" + href.split("/")[4].split("?")[0]
+    if href.startswith("https://maven.com/paidia"):
+        return "maven-school"
+    if href.startswith("mailto:"):
+        return "email"
+    if "linkedin.com" in href:
+        return "linkedin"
+    if re.match(r"(/|)contact(\.html)?([?#].*)?$", href):
+        return "contact"
+    if re.match(r"(/|)updates(\.html)?([?#].*)?$", href):
+        return "updates"
+    return None
+
+
+SUBMIT_NAMES = {r'class="[^"]*\bup-form\b[^"]*"': "signup-updates", r'id="form"': "send-contact"}
+
+
+def step_counter():
+    import json
+    cfg = json.loads(CONFIG_FILE.read_text()) if CONFIG_FILE.exists() else {}
+    url = cfg.get("goatcounter", "")
+    if not url:
+        print("  no goatcounter address in config.json - no counting")
+        return
+    tag = f'<script data-goatcounter="{url}" async src="//gc.zgo.at/count.js"></script>'
+    named = 0
+    for page in pages():
+        html = page.read_text()
+        assert html.count("</body>") >= 1, f"{page.name}: </body> not found"
+
+        def name_link(m):
+            nonlocal named
+            a, href = m.group(0), m.group(1)
+            n = click_name(href)
+            if not n or "data-goatcounter-click" in a:
+                return a
+            named += 1
+            return a[:-1] + f' data-goatcounter-click="{n}">'
+        html = re.sub(r'<a\b[^>]*?\bhref="([^"]+)"[^>]*>', name_link, html)
+        for attr, n in SUBMIT_NAMES.items():
+            html = re.sub(r'(<form\b[^>]*' + attr + r'[^>]*>.*?<button\b[^>]*type="submit")',
+                          lambda m: m.group(1) + f' data-goatcounter-click="{n}"', html, count=1, flags=re.S)
+        i = html.rfind("</body>")
+        page.write_text(html[:i] + tag + "\n" + html[i:])
+    print(f"  goatcounter on every page, {named} links named")
+
+
 STEPS = {"shell": step_shell, "fixes": step_fixes, "privacy": step_privacy, "formnotes": step_formnotes, "newlogo": step_newlogo, "fonts": step_fonts, "css": step_css, "preload": step_preload,
          "gsap": step_gsap, "favicons": step_favicons, "social": step_social, "integrations": step_integrations,
-         "prune": step_prune, "notfound": step_notfound}
+         "prune": step_prune, "notfound": step_notfound, "counter": step_counter}
 
 
 def main():

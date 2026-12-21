@@ -26,5 +26,6 @@
     "pick_topic": "Please tick at least one topic."
   },
   "_help_course": "For MailerLite (recommended newsletter tool): course_endpoint = the action URL of your MailerLite embed form (https://assets.mailerlite.com/jsonp/ACCOUNT/forms/FORM/subscribe), course_field_names = {\"email\": \"fields[email]\"}, course_extra_fields = {\"ml-submit\": \"1\", \"anticsrf\": \"true\"}, course_no_cors = false (its endpoint allows cross-site replies, so failures show). Test with a dummy address first.",
-  "_help_updates": "10 Dec 2026: updates_endpoint is the MailerLite form \"Stay in touch\" (reCAPTCHA off, so our own forms can post to it). Everyone who signs up joins the group Updates; updates_groups maps each topic tick box (value) to its MailerLite interest group id (Everyday AI, AI for engineers). The updates page (form.up-form) and the contact form's topic boxes both send here. A filled-in hidden 'website' field means a bot: the form says thank you and sends nothing."
+  "_help_updates": "10 Dec 2026: updates_endpoint is the MailerLite form \"Stay in touch\" (reCAPTCHA off, so our own forms can post to it). Everyone who signs up joins the group Updates; updates_groups maps each topic tick box (value) to its MailerLite interest group id (Everyday AI, AI for engineers). The updates page (form.up-form) and the contact form's topic boxes both send here. A filled-in hidden 'website' field means a bot: the form says thank you and sends nothing.",
+  "goatcounter": "https://paidia.goatcounter.com/count"
 }
