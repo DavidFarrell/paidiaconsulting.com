@@ -402,11 +402,22 @@ PRIVACY_EDITS = [
      "To see which pages and links are used, we count visits with GoatCounter, a privacy-friendly analytics service. "
      "It records the page you view, the site that sent you, which of our links and buttons you click, and your browser, "
      "type of device and country. It does not record your IP address or anything else that identifies you, and it does "
-     "not follow you across other websites. We do not collect any personal data from casual website visitors."),
+     "not follow you across other websites. We keep only the totals, and we do not share or sell them. GoatCounter&rsquo;s "
+     "own <a href=\"https://www.goatcounter.com/privacy\">privacy policy</a> explains exactly what it collects. "
+     "Links on our site to Maven, YouTube or LinkedIn take you to those sites, which have their own privacy policies and "
+     "may use cookies. We do not collect any personal data from casual website visitors."),
+    ("<li><strong>Legitimate interests:</strong> To respond to business enquiries and manage our business operations</li>",
+     "<li><strong>Legitimate interests:</strong> To respond to business enquiries and manage our business operations, "
+     "and to count visits to our website so we can see which pages and links are useful</li>"),
     ("<li><strong>Research data:</strong> As specified by the research institution's ethics approval and data management plan</li>",
      "<li><strong>Research data:</strong> As specified by the research institution's ethics approval and data management plan</li>\n"
      "          <li><strong>Email course and update subscribers:</strong> Until you unsubscribe</li>"),
 ]
+# Runs after the research data line above has added the subscribers line.
+PRIVACY_EDITS.append(
+    ("<li><strong>Email course and update subscribers:</strong> Until you unsubscribe</li>",
+     "<li><strong>Email course and update subscribers:</strong> Until you unsubscribe</li>\n"
+     "          <li><strong>Website visit counts:</strong> Kept only as totals, with nothing that identifies you</li>"))
 PRIVACY_25 = (
     "\n        <h3>2.5 Email Course and Updates</h3>\n"
     "        <p>If you sign up for our free email course, or ask to receive updates or new blog posts, we collect your "
