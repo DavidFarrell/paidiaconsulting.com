@@ -18,7 +18,7 @@ SRC = PROJECT / "B4 unzipped"
 OUT = PROJECT / "B4 optimised"
 VENDOR = Path(__file__).resolve().parent / "vendor"
 
-ALL_STEPS = ["shell", "fixes", "privacy", "formnotes", "newlogo", "fonts", "css", "preload", "gsap", "favicons", "social", "integrations", "prune", "notfound", "counter"]
+ALL_STEPS = ["shell", "fixes", "privacy", "formnotes", "newlogo", "fonts", "css", "preload", "gsap", "favicons", "social", "integrations", "prune", "notfound", "counter", "popup"]
 
 
 def fresh_copy():
@@ -627,9 +627,127 @@ def step_counter():
     print(f"  goatcounter on every page, {named} links named")
 
 
+# --- Step: the free updates sign-up box (21 Dec 2026) --------------------------
+# Nikki's design (Claude Design canvas "Paidia subscription pop-up", design system 2.0) and timing:
+# once a visit, at 40% of a page or after 40 seconds, never on Contact, Free updates or Privacy,
+# away for 30 days after "No thanks", never again after signing up. The behaviour is in
+# build/signup-popup.js; this step adds the box, its styles and the script, so Nikki's next export
+# needs no change. On wide screens it is a box at the bottom right; at 600px or narrower a slim bar
+# linking to the updates page. The box's form is an updates form (up-form), so integrations.js
+# sends it to MailerLite like the updates page. It runs after the css and counter steps, so its
+# styles are not purged and the counter does not rename its buttons (they carry their own
+# data-goatcounter-click names). The script goes on every page, the box only on the others: the
+# script also notes a sign-up made on the updates or contact page, so the box stays away after it.
+# The logo is Nikki's December 2026 fox round the ball (as on the videos), in vendor/popup/.
+
+POPUP_SKIP = {"contact.html", "updates.html", "privacy.html", "404.html"}
+POPUP_LOGOS = ["paidia-logo-ball-144.webp", "paidia-logo-ball-88.webp"]
+POPUP_X = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+           'stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>')
+POPUP_HTML = f"""<div class="pu" id="signup-box" hidden>
+<section class="pu-box" role="dialog" aria-labelledby="pu-title">
+<div class="pu-top"><img src="assets/brand/paidia-logo-ball-144.webp" width="69" height="72" alt="Paidia Consulting">
+<button type="button" class="pu-x" data-pu-close aria-label="Close" data-goatcounter-click="popup-close">{POPUP_X}</button></div>
+<form class="up-form pu-form" data-mail data-subject="Free updates sign-up (box)" aria-labelledby="pu-title">
+<h2 id="pu-title" class="pu-h">Stay in touch.</h2>
+<p class="pu-line">Stay up to date with new lessons or insights</p>
+<label class="pu-field">Email<input type="email" name="email" required autocomplete="email"></label>
+<fieldset class="pu-topics"><legend>What would you like to hear about?</legend>
+<label class="pu-check"><input type="checkbox" name="topic" value="everyday">Using AI in Your Everyday Work</label>
+<label class="pu-check"><input type="checkbox" name="topic" value="engineering">AI for Engineering and Product Teams</label>
+</fieldset>
+<label class="pu-trap" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+<div class="pu-actions"><button class="pu-btn" type="submit" data-goatcounter-click="signup-box">Keep me posted</button>
+<button type="button" class="pu-ghost" data-pu-close data-goatcounter-click="popup-no-thanks">No thanks</button></div>
+<p class="pu-note">We only use your email to send these updates. Unsubscribe any time. <a href="privacy.html">Privacy policy</a>.</p>
+<p class="pu-note form-msg" hidden></p>
+</form>
+<button type="button" class="pu-ghost pu-back" data-pu-close hidden>Back to the page</button>
+</section>
+<section class="pu-bar" aria-label="Free updates">
+<img src="assets/brand/paidia-logo-ball-88.webp" width="42" height="44" alt="">
+<div class="pu-bar-t"><b>Free updates</b><span>Stay up to date with new lessons or insights</span></div>
+<a class="pu-btn" href="updates.html" data-goatcounter-click="popup-bar-sign-up">Sign up</a>
+<button type="button" class="pu-x" data-pu-close aria-label="Close" data-goatcounter-click="popup-close">{POPUP_X}</button>
+</section>
+</div>
+"""
+# Design system 2.0 colours (the site's d4 tokens, with their values as fallbacks) and type scale.
+POPUP_CSS = """<style id="signup-box-css">
+.pu{position:fixed;z-index:90;right:32px;bottom:32px;color:var(--d4-navy,#182b4a);font-family:inherit;text-align:left}
+.pu[hidden]{display:none}
+.pu-box{width:400px;max-width:calc(100vw - 32px);max-height:calc(100vh - 64px);max-height:calc(100svh - 64px);overflow:auto;box-sizing:border-box;padding:24px 28px;background:#fff;border:1px solid var(--d4-line,#dbe2ed);border-radius:16px;box-shadow:0 3px 7px rgba(48,39,107,.14),0 18px 34px -6px rgba(48,39,107,.22);display:flex;flex-direction:column;gap:16px;opacity:0;transform:translateY(24px);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
+.pu.is-in .pu-box,.pu.is-in .pu-bar{opacity:1;transform:none}
+.pu-top{display:flex;align-items:flex-start;justify-content:space-between}
+.pu-top img{width:69px;height:72px;display:block}
+.pu .pu-x{width:44px;height:44px;margin:-8px -12px 0 0;padding:0;border:0;border-radius:999px;background:transparent;color:var(--d4-navy,#182b4a);cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.pu .pu-x:hover{background:var(--d4-soft,#ebe7fd)}
+.pu-form{display:flex;flex-direction:column;gap:16px;margin:0}
+.pu-form .pu-h{margin:0;font-size:28px;line-height:1.2;font-weight:800;color:inherit}
+.pu-form .pu-line{margin:-8px 0 0;font-size:17px;line-height:1.5;color:var(--d4-muted,#364966)}
+.pu .pu-field{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600;color:inherit}
+.pu .pu-field input{height:48px;box-sizing:border-box;padding:0 14px;font:inherit;font-size:17px;font-weight:400;color:var(--d4-navy,#182b4a);border:1px solid var(--d4-navy,#182b4a);border-radius:8px;background:#fff;width:100%}
+.pu-topics{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column}
+.pu-topics legend{padding:0;margin-bottom:4px;font-size:15px;font-weight:600}
+.pu .pu-check{display:flex;flex-direction:row;align-items:center;gap:12px;min-height:44px;font-size:17px;line-height:1.35;font-weight:400}
+.pu .pu-check input{width:22px;height:22px;margin:0;flex:0 0 auto;accent-color:var(--d4-violet,#5643b8)}
+.pu-trap{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pu-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.pu .pu-btn{height:48px;padding:0 22px;border:0;border-radius:8px;background:var(--d4-violet,#5643b8);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.pu .pu-btn:hover{background:var(--d4-violet-h,#44349c);color:#fff}
+.pu .pu-btn:disabled{opacity:.6;cursor:default}
+.pu .pu-ghost{height:44px;padding:0 4px;border:0;background:transparent;color:var(--d4-muted,#364966);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.pu .pu-ghost:hover{text-decoration:underline}
+.pu .pu-back{align-self:flex-start;color:var(--d4-violet,#5643b8);font-size:17px;font-weight:700}
+.pu .pu-back[hidden]{display:none}
+.pu-note{margin:0;font-size:14px;line-height:1.5;color:var(--d4-muted,#364966)}
+.pu-note a{color:var(--d4-violet,#5643b8)}
+.pu-note[hidden]{display:none}
+.pu-form.is-sent>:not(.form-msg):not(h2){display:none!important}
+.pu-form .form-msg{font-size:17px;color:var(--d4-navy,#182b4a)}
+.pu-form.is-sent .form-msg{font-size:20px;line-height:1.45;font-weight:600}
+.pu-form.is-sent .form-msg::before{content:"\\2713\\00a0";color:var(--d4-violet,#5643b8)}
+.pu-form .form-msg:focus{outline:none!important;box-shadow:none!important}
+.pu :focus-visible{outline:3px solid var(--d4-violet,#5643b8);outline-offset:2px}
+.pu-bar{display:none}
+@media (max-width:600px){
+.pu{left:12px;right:12px;bottom:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+.pu-box{display:none}
+.pu-bar{display:flex;align-items:center;gap:12px;box-sizing:border-box;padding:12px 6px 12px 12px;background:#fff;border:1px solid var(--d4-line,#dbe2ed);border-radius:16px;box-shadow:0 3px 7px rgba(48,39,107,.14),0 18px 34px -6px rgba(48,39,107,.22);opacity:0;transform:translateY(24px);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
+.pu-bar img{width:42px;height:44px;flex:0 0 auto;display:block}
+.pu-bar-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pu-bar-t b{font-size:17px;line-height:1.3;font-weight:800}
+.pu-bar-t span{font-size:14px;line-height:1.4;color:var(--d4-muted,#364966)}
+.pu-bar .pu-btn{padding:0 16px;font-size:15px;flex:0 0 auto}
+.pu-bar .pu-x{margin:0}
+}
+@media (max-width:360px){.pu-bar img,.pu-bar-t span{display:none}}
+@media (prefers-reduced-motion:reduce){.pu-box,.pu-bar{transition:none;transform:none}}
+</style>
+"""
+
+
+def step_popup():
+    js = (Path(__file__).resolve().parent / "signup-popup.js").read_text()
+    (OUT / "assets" / "signup-popup.js").write_text(js)
+    for name in POPUP_LOGOS:
+        shutil.copy2(VENDOR / "popup" / name, OUT / "assets" / "brand" / name)
+    import hashlib
+    ver = hashlib.sha256(js.encode()).hexdigest()[:8]
+    script = f'<script src="assets/signup-popup.js?v={ver}" defer></script>\n'
+    boxes = 0
+    for page in pages():
+        html = page.read_text()
+        assert html.count("</body>") == 1, f"{page.name}: </body> not found once"
+        add = script if page.name in POPUP_SKIP else POPUP_CSS + POPUP_HTML + script
+        boxes += page.name not in POPUP_SKIP
+        page.write_text(html.replace("</body>", add + "</body>"))
+    print(f"  sign-up box on {boxes} pages (not on {', '.join(sorted(POPUP_SKIP))})")
+
+
 STEPS = {"shell": step_shell, "fixes": step_fixes, "privacy": step_privacy, "formnotes": step_formnotes, "newlogo": step_newlogo, "fonts": step_fonts, "css": step_css, "preload": step_preload,
          "gsap": step_gsap, "favicons": step_favicons, "social": step_social, "integrations": step_integrations,
-         "prune": step_prune, "notfound": step_notfound, "counter": step_counter}
+         "prune": step_prune, "notfound": step_notfound, "counter": step_counter, "popup": step_popup}
 
 
 def main():
