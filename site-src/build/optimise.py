@@ -395,10 +395,15 @@ PRIVACY_EDITS = [
     ("email services, and accounting software,",
      "email services, website form handling (Formspark), email course and mailing list (MailerLite), "
      "counting website visits (GoatCounter), and accounting software,"),
-    # 21 Dec 2026: visits and link clicks are counted with GoatCounter (see step_counter).
+    # 21 Dec 2026: visits and link clicks are counted with GoatCounter (see step_counter), and the sign-up box
+    # (step_popup, Nikki, 21 Dec) keeps a note in the browser's local and session storage, said here.
     ("Our main website (paidiaconsulting.com) does not use cookies, analytics, or tracking technologies. "
      "We do not collect any personal data from casual website visitors.",
-     "Our main website (paidiaconsulting.com) does not use cookies and stores nothing on your device. "
+     "Our main website (paidiaconsulting.com) does not use cookies. "
+     "So that our free updates sign-up box does not appear more often than it should, your browser keeps a small note on your device: "
+     "that the box has been shown on this visit (cleared when you close the tab) and, if you close the box or sign up, the date you "
+     "closed it or that you have signed up, so it stays away for 30 days or for good. This note never leaves your device, we cannot "
+     "see it, and you can remove it at any time by clearing your browser&rsquo;s data for our site. "
      "To see which pages and links are used, we count visits with GoatCounter, a privacy-friendly analytics service. "
      "It records the page you view, the site that sent you, which of our links and buttons you click, and your browser, "
      "type of device and country. It does not record your IP address or anything else that identifies you, and it does "
